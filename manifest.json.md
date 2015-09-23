@@ -74,11 +74,20 @@ The file format and options available in the **manifest.json** file are as follo
       }
     },
     {
-      // ServiceBus trigger example
+      // ServiceBus trigger example (queue)
       "source": "serviceBusTrigger.js",
       "trigger": {
         "type": "serviceBus",
         "queueName": "samples-workitems"
+      }
+    },
+    {
+      // ServiceBus trigger example (topic)
+      "source": "serviceBusTrigger.js",
+      "trigger": {
+        "type": "serviceBus",
+        "topicName": "samples-topic",
+        "subscriptionName": "samples-subscription"
       }
     }
   ]
