@@ -6,17 +6,17 @@ The main concept in this library is a **ScriptHost**. A ScriptHost is responsibl
 If you're familiar with JobHost and it's use in a continuous WebJob console app, the hosting model for ScriptHost will very familiar (ScriptHost is a subclass of JobHost):
 
 ```csharp
-        static void Main(string[] args)
-        {
-            ScriptConfiguration config = new ScriptConfiguration()
-            {
-                ApplicationRootPath = Environment.CurrentDirectory,
-                HostAssembly = Assembly.GetExecutingAssembly()
-            };
+static void Main(string[] args)
+{
+    ScriptHostConfiguration config = new ScriptHostConfiguration()
+    {
+        ApplicationRootPath = Environment.CurrentDirectory,
+        HostAssembly = Assembly.GetExecutingAssembly()
+    };
 
-            ScriptHost host = NodeScriptHost.Create(config);
-            host.RunAndBlock();
-        }
+    ScriptHost host = NodeScriptHost.Create(config);
+    host.RunAndBlock();
+}
 ```
 
 ### Samples
