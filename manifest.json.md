@@ -38,15 +38,23 @@ The file format and options available in the **manifest.json** file are as follo
   "functions": [
     {
       // Queue trigger example
-      "source": "processWorkItem.js",
+      "source": "queueTrigger.js",
       "trigger": {
         "type": "queue",
         "queueName": "samples-workitems"
       }
     },
     {
+      // Blob trigger example
+      "source": "blobTrigger.js",
+      "trigger": {
+        "type": "blob",
+        "blobPath": "samples-workitems"
+      }
+    },
+    {
       // Timer (Cron) example
-      "source": "scheduledJob.js",
+      "source": "timerTrigger.js",
       "trigger": {
         "type": "timer",
         "schedule": "*/10 * * * * *"
@@ -54,7 +62,7 @@ The file format and options available in the **manifest.json** file are as follo
     },
     {
       // WebHook example
-      "source": "webHook.js",
+      "source": "webHookTrigger.js",
       "trigger": {
         "type": "webHook"
       }
