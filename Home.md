@@ -20,7 +20,15 @@ static void Main(string[] args)
 ```
 
 ### Samples
-In the 'sample' directory there are two sample console apps that you can run to see things in action. Just run the console apps to exercise their functions. Both samples include a timer based scheduled job, so you will see the 
+In the 'sample' directory there are two sample console apps that you can run to see things in action. Just run the console apps to exercise their functions. Both samples include a timer based scheduled job, so you will see the functions running and producing output in the console window. Each sample also includes a Queue and WebHook sample that you can invoke.
 
 * **Host.Node** - A Node.js script host example.
 * **Host** - A C# script host example.
+
+### Deployment
+The deployment model for a ScriptHost based job is to deploy:
+
+1. A **console app exe** that references the corresponding Script library (either *WebJobs.Script* or *WebJobs.Script.Node*)
+2. A **script** directory containing your manifest.json and scripts. This folder should be in the root job directory, peer to the exe host.
+
+You deploy all this to a Continuous WebJob as you would normally for a regular WebJobs SDK job.
