@@ -1,0 +1,9 @@
+### Overview
+Please see the [ReadMe](https://github.com/Azure/azure-webjobs-sdk-script/blob/master/README.md) for an overview of this project.
+
+The main concept in this library is a **ScriptHost**. A ScriptHost is responsible for loading one or more script files (either Node.js or C# files) along with a companion **manifest.json** file, and bootstrapping those functions into a running [Azure WebJobs SDK](https://github.com/Azure/azure-webjobs-sdk) JobHost.
+
+### Samples
+In the 'sample' directory there are two sample console apps that you can run to see things in action.
+* **Host.Node** - A Node.js script host example.
+* **Host** - A C# script host example.
