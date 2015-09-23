@@ -27,6 +27,12 @@ The file format and options available in the **manifest.json** file are as follo
       // to facilitate running locally. The default value is 65000.
       "port": 65000
     },
+    // Configuration settings for 'serviceBus' triggers
+    "serviceBus": {
+      // The maximum number of concurrent calls to the callback the message
+      // pump should initiate. The default is 16.
+      "maxConcurrentCalls": 16
+    },
     // Configuration settings for logging/tracing behavior.
     "tracing": {
       // The tracing level used for console logging.
@@ -65,6 +71,14 @@ The file format and options available in the **manifest.json** file are as follo
       "source": "webHookTrigger.js",
       "trigger": {
         "type": "webHook"
+      }
+    },
+    {
+      // ServiceBus trigger example
+      "source": "serviceBusTrigger.js",
+      "trigger": {
+        "type": "serviceBus",
+        "queueName": "samples-workitems"
       }
     }
   ]
