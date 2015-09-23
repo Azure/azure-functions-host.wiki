@@ -74,7 +74,7 @@ The file format and options available in the **manifest.json** file are as follo
       }
     },
     {
-      // ServiceBus trigger example (queue)
+      // ServiceBus trigger example (Queue)
       "source": "serviceBusQueueTrigger.js",
       "trigger": {
         "type": "serviceBus",
@@ -82,7 +82,7 @@ The file format and options available in the **manifest.json** file are as follo
       }
     },
     {
-      // ServiceBus trigger example (topic)
+      // ServiceBus trigger example (Topic)
       "source": "serviceBusTopicTrigger.js",
       "trigger": {
         "type": "serviceBus",
