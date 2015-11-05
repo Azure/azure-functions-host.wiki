@@ -2,10 +2,13 @@ The file format and options available in the **manifest.json** file are as follo
 
 ```javascript
 {
-  // (Optional) Configuration section allowing you to configure various
+  // Configuration section allowing you to configure various
   // settings per feature area.
   "config": {
-    // Configuration settings for 'queue' triggers.
+    // The unique ID for this job host. Can be a lower case GUID
+    // with dashes removed (Required)
+    "id": "9f4ea53c5136457d883d685e57164f08",
+    // Configuration settings for 'queue' triggers. (Optional)
     "queues": {
       // The maximum interval in milliseconds between
       // queue polls. The default is 1 minute.
@@ -20,26 +23,26 @@ The file format and options available in the **manifest.json** file are as follo
       // The default is batchSize/2.
       "newBatchThreshold": 8
     },
-    // Configuration settings for 'webHook' triggers.
+    // Configuration settings for 'webHook' triggers. (Optional)
     "webHooks": {
       // The port that the WebHook HTTP listener should listen on. When running
       // in Azure Web Apps, you shouldn't set this explicitly. This setting exists
       // to facilitate running locally. The default value is 65000.
       "port": 65000
     },
-    // Configuration settings for 'serviceBus' triggers
+    // Configuration settings for 'serviceBus' triggers. (Optional)
     "serviceBus": {
       // The maximum number of concurrent calls to the callback the message
       // pump should initiate. The default is 16.
       "maxConcurrentCalls": 16
     },
-    // Configuration settings for logging/tracing behavior.
+    // Configuration settings for logging/tracing behavior. (Optional)
     "tracing": {
       // The tracing level used for console logging.
       // The default is 'Info'. Options are: { Off, Error, Warning, Info, Verbose }
       "consoleLevel": "Verbose"
     },
-    // Configuration settings for Singleton lock behavior.
+    // Configuration settings for Singleton lock behavior. (Optional)
     "singleton": {
       // The period that listener locks are taken for (default is 60 seconds)
       "listenerLockPeriod":  "00:00:15"
