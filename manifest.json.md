@@ -38,6 +38,11 @@ The file format and options available in the **manifest.json** file are as follo
       // The tracing level used for console logging.
       // The default is 'Info'. Options are: { Off, Error, Warning, Info, Verbose }
       "consoleLevel": "Verbose"
+    },
+    // Configuration settings for Singleton lock behavior.
+    "singleton": {
+      // The period that listener locks are taken for (default is 60 seconds)
+      "listenerLockPeriod":  "00:00:15"
     }
   },
   // Section declaring an array of all function definitions
@@ -63,7 +68,8 @@ The file format and options available in the **manifest.json** file are as follo
       "source": "timerTrigger.js",
       "trigger": {
         "type": "timer",
-        "schedule": "*/10 * * * * *"
+        "schedule": "*/10 * * * * *",
+        "runOnStartup": true
       }
     },
     {
