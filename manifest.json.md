@@ -46,9 +46,10 @@ The file format and options available in the **manifest.json** file are as follo
     "singleton": {
       // The period that function level locks are taken for (they will auto renew)
       "lockPeriod": "00:00:15",
-      // The period that listener locks are taken for (default is 60 seconds)
+      // The period that listener locks are taken for
       "listenerLockPeriod": "00:01:00",
-      // The time interval used for listener lock recovery
+      // The time interval used for listener lock recovery if a listener lock
+      // couldn't be acquired on startup
       "listenerLockRecoveryPollingInterval": "00:01:00",
       // The maximum amount of time the runtime will try to acquire a lock
       "lockAcquisitionTimeout": "00:01:00",
