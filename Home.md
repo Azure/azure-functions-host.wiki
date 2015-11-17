@@ -21,11 +21,11 @@ static void Main(string[] args)
 The ScriptHost expects a certain file layout. There should be an individual folder **per function** containing all the scripts and metadata for the function. Function folders can contain a single script, or multiple scripts (e.g. if the function is a Node module, includes companion files that it loads, etc.) Each function folder should also include a **function.json** metadata file describing the function, how it should be triggered, etc. See the sample referenced below for an [example scripts directory](http://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample).
 
 ### Samples
-In the [sample](https://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample) directory there are example functions that can be run to see things in action. For some of the script types, there is additional configuration needed to run locally. In Azure, all of the script types will run automatically.
+In the [sample](https://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample) directory there are example functions that can be run to see things in action. For some of the script types, there is additional configuration needed if you want to be able to run them locally. In Azure, all of the script types will run automatically.
 
-* BASH: Add an environment variable named **AzureWebJobs_BashPath** that points to the directory containing bash.exe. If you have GitHub installed, it should be in that bin dir
-* Python: You need to install Python, and add it to your PATH environment variable
-* PHP: You need to install PHP, and add it to your PATH environment variable
+* **BASH**: Add an environment variable named **AzureWebJobs_BashPath** that points to the directory containing bash.exe. If you have GitHub installed, it should be in that bin dir
+* **Python**: You need to install Python, and add it to your PATH environment variable
+* **PHP**: You need to install PHP, and add it to your PATH environment variable
 
 To run the samples:
 
