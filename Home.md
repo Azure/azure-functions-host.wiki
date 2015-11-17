@@ -14,12 +14,12 @@ static void Main(string[] args)
 ```
 
 ### Samples
-In the [sample](https://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample) directory there is a sample console app (**Host.Script**) that you can run to see things in action. The sample includes a timer based scheduled job, so you will see the functions running and producing output in the console window. The sample also includes a Queue/Blob/WebHook samples that you can also invoke.
+In the [sample](https://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample) directory there is a sample console app (**Host.Script**) that you can run to see things in action. The sample includes a timer based scheduled job, so you will see the functions running and producing output in the console window and WebJobs Dashboard. The sample also includes a Queue/Blob/WebHook functions that you can also trigger.
 
 ### Deployment
 The deployment model for a ScriptHost based job is to deploy:
 
 1. A **console app exe** that references the corresponding Script library (either **WebJobs.Script** or **WebJobs.Script.Node**)
-2. A **script** directory containing your manifest.json and scripts. This folder should be in the root job directory, peer to the exe host.
+2. A **scripts** directory your scripts and metadata files. This folder should be in the root job directory, peer to the exe host.
 
 You deploy all this to a Continuous WebJob as you would normally for a regular WebJobs SDK job.
