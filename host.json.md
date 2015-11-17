@@ -1,4 +1,4 @@
-The file format and options available in the **host.json** global configuration file are as follows. The Script runtime will map these settings into their corresponding WebHobs SDK JobHostConfiguration settings when initializing the host.
+In the root script directory, there should be a **host.json** metadata file that contains the global configuration options affecting all functions. The Script runtime will map these settings into their corresponding WebHobs SDK JobHostConfiguration settings when initializing the host.
 
 ```javascript
 {
