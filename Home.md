@@ -30,7 +30,7 @@ In the [sample](https://github.com/Azure/azure-webjobs-sdk-script/tree/master/sa
 To run the samples:
 
 * set **WebJobs.Script.Host** as the startup project
-* Point the host to the sample script directory by opening the project settings and in the Debug\"Start Options" section add the command line argument ..\\..\\..\\..\\sample
+* Point the host to the sample script directory by opening the project settings and in the Debug\"Start Options" section add the command line argument **..\\..\\..\\..\\sample**
 * F5 to run
 
 The sample includes a timer based scheduled job, so you will see the functions running and producing output in the console window and WebJobs Dashboard. The sample also includes Queue/Blob/WebHook functions that you can also trigger.
