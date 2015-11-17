@@ -1,10 +1,7 @@
-The file format and options available in the **manifest.json** file are as follows. The Script runtime will map these settings into their corresponding WebHobs SDK JobHostConfiguration settings when initializing the host.
+The file format and options available in the **host.json** global configuration file are as follows. The Script runtime will map these settings into their corresponding WebHobs SDK JobHostConfiguration settings when initializing the host.
 
 ```javascript
 {
-  // Configuration section allowing you to configure various
-  // settings per feature area.
-  "config": {
     // The unique ID for this job host. Can be a lower case GUID
     // with dashes removed (Required)
     "id": "9f4ea53c5136457d883d685e57164f08",
@@ -56,58 +53,5 @@ The file format and options available in the **manifest.json** file are as follo
       // The interval between lock acquisition attempts
       "lockAcquisitionPollingInterval": "00:00:03"
     }
-  },
-  // Section declaring an array of all function definitions
-  "functions": [
-    {
-      // Queue trigger example
-      "source": "queueTrigger.js",
-      "trigger": {
-        "type": "queue",
-        "queueName": "samples-workitems"
-      }
-    },
-    {
-      // Blob trigger example
-      "source": "blobTrigger.js",
-      "trigger": {
-        "type": "blob",
-        "blobPath": "samples-workitems"
-      }
-    },
-    {
-      // Timer (Cron) example
-      "source": "timerTrigger.js",
-      "trigger": {
-        "type": "timer",
-        "schedule": "*/10 * * * * *",
-        "runOnStartup": true
-      }
-    },
-    {
-      // WebHook example
-      "source": "webHookTrigger.js",
-      "trigger": {
-        "type": "webHook"
-      }
-    },
-    {
-      // ServiceBus trigger example (Queue)
-      "source": "serviceBusQueueTrigger.js",
-      "trigger": {
-        "type": "serviceBus",
-        "queueName": "samples-workitems"
-      }
-    },
-    {
-      // ServiceBus trigger example (Topic)
-      "source": "serviceBusTopicTrigger.js",
-      "trigger": {
-        "type": "serviceBus",
-        "topicName": "samples-topic",
-        "subscriptionName": "samples-subscription"
-      }
-    }
-  ]
 }
 ```
