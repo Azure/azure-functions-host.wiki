@@ -13,6 +13,8 @@ static void Main(string[] args)
 }
 ```
 
+The ScriptHost expects a certain file layout. All scripts and metadata should be in a **scripts** folder. The scripts folder should have a sub-folder for each function. Function folders can contain a single script, or multiple scripts (e.g. if the function is a Node module, includes companion files that it loads, etc.) Each function folder should also include a **function.json** metadata file describing the function, how it should be triggered, etc. See the sample app referenced below for an example scripts directory.
+
 ### Samples
 In the [sample](https://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample) directory there is a sample console app (**Host.Script**) that you can run to see things in action. The sample includes a timer based scheduled job, so you will see the functions running and producing output in the console window and WebJobs Dashboard. The sample also includes Queue/Blob/WebHook functions that you can also trigger.
 
