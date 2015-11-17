@@ -14,10 +14,7 @@ static void Main(string[] args)
 ```
 
 ### Samples
-In the [sample](https://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample) directory there are two sample console apps that you can run to see things in action. Just run the console apps to exercise their functions. Both samples include a timer based scheduled job, so you will see the functions running and producing output in the console window. Each sample also includes a Queue and WebHook sample that you can invoke.
-
-* **Host.Node** - A Node.js script host example.
-* **Host** - A C# script host example.
+In the [sample](https://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample) directory there is a sample console app (**Host.Script**) that you can run to see things in action. The sample includes a timer based scheduled job, so you will see the functions running and producing output in the console window. The sample also includes a Queue/Blob/WebHook samples that you can also invoke.
 
 ### Deployment
 The deployment model for a ScriptHost based job is to deploy:
