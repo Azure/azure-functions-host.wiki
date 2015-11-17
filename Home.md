@@ -1,20 +1,14 @@
 ### Overview
 Please see the [ReadMe](https://github.com/Azure/azure-webjobs-sdk-script/blob/master/README.md) for an overview of this project.
 
-The main concept in this library is a **ScriptHost**. A ScriptHost is responsible for loading one or more script files (either Node.js or C# files) along with a companion [manifest.json](https://github.com/Azure/azure-webjobs-sdk-script/wiki/manifest.json) file, and bootstrapping those functions into a running [Azure WebJobs SDK](https://github.com/Azure/azure-webjobs-sdk) JobHost.
+The main concept in this library is a **ScriptHost**. A ScriptHost is responsible for loading one or more script files (either Node.js or C# files) along with a companion [function.json](https://github.com/Azure/azure-webjobs-sdk-script/wiki/function.json) file, and bootstrapping those functions into a running [Azure WebJobs SDK](https://github.com/Azure/azure-webjobs-sdk) JobHost.
 
 If you're familiar with JobHost and it's use in a continuous WebJob console app, the hosting model for ScriptHost will very familiar (ScriptHost is a subclass of JobHost):
 
 ```csharp
 static void Main(string[] args)
 {
-    ScriptHostConfiguration config = new ScriptHostConfiguration()
-    {
-        ApplicationRootPath = Environment.CurrentDirectory,
-        HostAssembly = Assembly.GetExecutingAssembly()
-    };
-
-    ScriptHost host = NodeScriptHost.Create(config);
+    ScriptHost host = ScriptHost.Create();
     host.RunAndBlock();
 }
 ```
