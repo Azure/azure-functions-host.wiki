@@ -19,7 +19,7 @@ In the [sample](https://github.com/Azure/azure-webjobs-sdk-script/tree/master/sa
 ### Deployment
 The deployment model for a ScriptHost based job is to deploy:
 
-1. A **console app exe** that references the corresponding Script library (either **WebJobs.Script** or **WebJobs.Script.Node**)
-2. A **scripts** directory your scripts and metadata files. This folder should be in the root job directory, peer to the exe host.
+1. A **console app exe** that references the **Microsoft.Azure.WebJobs.Script** library
+2. A **scripts** directory containing your scripts and metadata files. This folder should be in the root job directory, peer to the exe host.
 
 You deploy all this to a Continuous WebJob as you would normally for a regular WebJobs SDK job.
