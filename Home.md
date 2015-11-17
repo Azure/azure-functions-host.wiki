@@ -8,20 +8,26 @@ If you're familiar with **JobHost** and it's use in a continuous WebJob console 
 ```csharp
 static void Main(string[] args)
 {
-    ScriptHost host = ScriptHost.Create();
+    ScriptHostConfiguration config = new ScriptHostConfiguration()
+    {
+        // path to root function script directory
+        RootPath = Environment.CurrentDirectory
+    };
+    ScriptHost host = ScriptHost.Create(config);
     host.RunAndBlock();
 }
 ```
 
-The ScriptHost expects a certain file layout. All scripts and metadata should be in a **scripts** folder. The scripts folder should have a sub-folder for each function. Function folders can contain a single script, or multiple scripts (e.g. if the function is a Node module, includes companion files that it loads, etc.) Each function folder should also include a **function.json** metadata file describing the function, how it should be triggered, etc. See the sample app referenced below for an [example scripts directory](http://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample/Host.Script/scripts).
+The ScriptHost expects a certain file layout. There should be an individual folder **per function** containing all the scripts and metadata for the function. Function folders can contain a single script, or multiple scripts (e.g. if the function is a Node module, includes companion files that it loads, etc.) Each function folder should also include a **function.json** metadata file describing the function, how it should be triggered, etc. See the sample referenced below for an [example scripts directory](http://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample).
 
 ### Samples
-In the [sample](https://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample) directory there is a sample console app (**Host.Script**) that you can run to see things in action. The sample includes a timer based scheduled job, so you will see the functions running and producing output in the console window and WebJobs Dashboard. The sample also includes Queue/Blob/WebHook functions that you can also trigger.
+In the [sample](https://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample) directory there are example functions that can be run to see things in action. To run the samples, set **WebJobs.Script.Host** as the startup project and run it. The sample includes a timer based scheduled job, so you will see the functions running and producing output in the console window and WebJobs Dashboard. The sample also includes Queue/Blob/WebHook functions that you can also trigger.
 
 ### Deployment
 The deployment model for a ScriptHost based job is to deploy:
 
-1. A **console app exe** that references the **Microsoft.Azure.WebJobs.Script** library
-2. A **scripts** directory containing your scripts and metadata files. This folder should be in the root job directory, peer to the exe host.
+1. One or more function directories containing scripts and metadata files for each function
+2. A host.json metadata file containing global configuration
+3. A **console app exe** that references the **Microsoft.Azure.WebJobs.Script** library
 
 You deploy all this to a Continuous WebJob as you would normally for a regular WebJobs SDK job.
