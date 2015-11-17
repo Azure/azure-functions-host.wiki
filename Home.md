@@ -29,6 +29,11 @@ In the [sample](https://github.com/Azure/azure-webjobs-sdk-script/tree/master/sa
 
 The sample includes a timer based scheduled job, so you will see the functions running and producing output in the console window and WebJobs Dashboard. The sample also includes Queue/Blob/WebHook functions that you can also trigger.
 
+Note: For some of the script types, there is additional configuration needed to run locally. In Azure, all of the script types will run automatically.
+* BASH: Add an environment variable named **AzureWebJobs_BashPath** that points to the directory containing bash.exe. If you have GitHub installed, it should be in that bin dir
+* Python: You need to install Python, and add it to your PATH environment variable
+* PHP: You need to install PHP, and add it to your PATH environment variable
+
 ### Deployment
 The deployment model for a ScriptHost based job is to deploy:
 
