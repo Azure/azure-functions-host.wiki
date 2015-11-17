@@ -2,11 +2,11 @@ In a script function directory, there should be a companion **function.json** fi
 
 QueueTrigger Example:
 ```javascript
-  // Queue trigger example
+{
   "trigger": {
     "type": "queue",
     "queueName": "samples-workitems"
-  }
+}
 ```
 
 BlobTrigger Example:
