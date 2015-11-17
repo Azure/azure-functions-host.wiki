@@ -21,7 +21,13 @@ static void Main(string[] args)
 The ScriptHost expects a certain file layout. There should be an individual folder **per function** containing all the scripts and metadata for the function. Function folders can contain a single script, or multiple scripts (e.g. if the function is a Node module, includes companion files that it loads, etc.) Each function folder should also include a **function.json** metadata file describing the function, how it should be triggered, etc. See the sample referenced below for an [example scripts directory](http://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample).
 
 ### Samples
-In the [sample](https://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample) directory there are example functions that can be run to see things in action. To run the samples, set **WebJobs.Script.Host** as the startup project and run it. The sample includes a timer based scheduled job, so you will see the functions running and producing output in the console window and WebJobs Dashboard. The sample also includes Queue/Blob/WebHook functions that you can also trigger.
+In the [sample](https://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample) directory there are example functions that can be run to see things in action. To run the samples:
+
+* set **WebJobs.Script.Host** as the startup project
+* Point the host to the sample script directory by opening the project settings for WebJobs.Script.Host and in the Debug\"Start Options" section add the command line argument ..\..\..\..\sample
+* F5 to run
+
+The sample includes a timer based scheduled job, so you will see the functions running and producing output in the console window and WebJobs Dashboard. The sample also includes Queue/Blob/WebHook functions that you can also trigger.
 
 ### Deployment
 The deployment model for a ScriptHost based job is to deploy:
