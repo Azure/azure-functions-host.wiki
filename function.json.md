@@ -18,37 +18,44 @@ BlobTrigger Example:
   }
 }
 ```
-    {
-      // Timer (Cron) example
-      "source": "timerTrigger.js",
-      "trigger": {
-        "type": "timer",
-        "schedule": "*/10 * * * * *",
-        "runOnStartup": true
-      }
-    },
-    {
-      // WebHook example
-      "source": "webHookTrigger.js",
-      "trigger": {
-        "type": "webHook"
-      }
-    },
-    {
-      // ServiceBus trigger example (Queue)
-      "source": "serviceBusQueueTrigger.js",
-      "trigger": {
-        "type": "serviceBus",
-        "queueName": "samples-workitems"
-      }
-    },
-    {
-      // ServiceBus trigger example (Topic)
-      "source": "serviceBusTopicTrigger.js",
-      "trigger": {
-        "type": "serviceBus",
-        "topicName": "samples-topic",
-        "subscriptionName": "samples-subscription"
-      }
-    }
-  ]
+
+TimerTrigger Example:
+```javascript
+{
+  "trigger": {
+    "type": "timer",
+    "schedule": "*/10 * * * * *",
+    "runOnStartup": true
+  }
+}
+```
+
+WebHookTrigger Example:
+```javascript
+{
+  "trigger": {
+    "type": "webHook"
+  }
+}
+```
+
+ServiceBusTrigger Example (Queue):
+```javascript
+{
+  "trigger": {
+    "type": "serviceBus",
+    "queueName": "samples-workitems"
+  }
+}
+```
+
+ServiceBusTrigger Example (Topic):
+```javascript
+{
+  "trigger": {
+    "type": "serviceBus",
+    "topicName": "samples-topic",
+    "subscriptionName": "samples-subscription"
+  }
+}
+```
