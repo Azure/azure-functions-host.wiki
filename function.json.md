@@ -115,4 +115,4 @@ Here's a canonical example for a function that receives a queue message, reads a
 }
 ```
 
-The `type` value must be one of the supported output binding types (e.g. "queue", "blob", "table", etc.). The `name` value defines the identifier that the script will use to write to the binding. The remaining properties are binding type specific. For a blob binding there is a `path` property, for a queue binding a queueName property, etc.
+For all bindings, the `type` value must be one of the supported binding types (e.g. "queue", "queueTrigger", "blob", "blobTrigger", "table", etc.). The `name` value defines the identifier that the script will use to write to the binding. The remaining properties are binding type specific. For a blob binding there is a `path` property, for a queue binding a `queueName` property, etc.
