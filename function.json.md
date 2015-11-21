@@ -59,3 +59,21 @@ ServiceBusTrigger Example (Topic):
   }
 }
 ```
+
+Functions can also declare **output bindings**. Here's an example function declaring a single blob output binding:
+
+```javascript
+{
+  "trigger": {
+    "type": "queue",
+    "queueName": "samples-batch"
+  },
+  "outputs": [{
+      "type": "blob",
+      "name": "output",
+      "path": "samples-output/{id}"
+    }]
+}
+```
+
+The `type` value must be one of the supported output binding types (e.g. "queue", "blob", "table", etc.). The `name` value defines the identifier that the script will use to write to the binding. The remaining properties are binding type specific. For a blob binding there is a `path` property, for a queue binding a queueName property, etc.
