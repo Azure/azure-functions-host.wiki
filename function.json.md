@@ -3,18 +3,28 @@ In a script function directory, there should be a companion **function.json** fi
 QueueTrigger Example:
 ```javascript
 {
-  "trigger": {
-    "type": "queue",
-    "queueName": "testqueue"
+  "bindings": {
+    "input": [
+      {
+        "type": "queueTrigger",
+        "name": "workItem",
+        "queueName": "samples-workitems"
+      }
+    ]
+  }
 }
 ```
 
 BlobTrigger Example:
 ```javascript
 {
-  "trigger": {
-    "type": "blob",
-    "blobPath": "testcontainer"
+  "bindings": {
+    "input": [
+      {
+        "type": "blobTrigger",
+        "path": "samples-workitems"
+      }
+    ]
   }
 }
 ```
@@ -22,10 +32,14 @@ BlobTrigger Example:
 TimerTrigger Example:
 ```javascript
 {
-  "trigger": {
-    "type": "timer",
-    "schedule": "*/10 * * * * *",
-    "runOnStartup": true
+  "bindings": {
+    "input": [
+      {
+        "type": "timerTrigger",
+        "schedule": "*/15 * * * * *",
+        "runOnStartup": true
+      }
+    ]
   }
 }
 ```
@@ -33,8 +47,12 @@ TimerTrigger Example:
 WebHookTrigger Example:
 ```javascript
 {
-  "trigger": {
-    "type": "webHook"
+  "bindings": {
+    "input": [
+      {
+        "type": "webHookTrigger"
+      }
+    ]
   }
 }
 ```
@@ -42,9 +60,13 @@ WebHookTrigger Example:
 ServiceBusTrigger Example (Queue):
 ```javascript
 {
-  "trigger": {
-    "type": "serviceBus",
-    "queueName": "testqueue"
+  "bindings": {
+    "input": [
+      {
+        "type": "serviceBusTrigger",
+        "queueName": "testqueue"
+      }
+    ]
   }
 }
 ```
@@ -52,27 +74,44 @@ ServiceBusTrigger Example (Queue):
 ServiceBusTrigger Example (Topic):
 ```javascript
 {
-  "trigger": {
-    "type": "serviceBus",
-    "topicName": "testtopic",
-    "subscriptionName": "testsubscription"
+  "bindings": {
+    "input": [
+      {
+        "type": "serviceBusTrigger",
+        "topicName": "testtopic",
+        "subscriptionName": "testsubscription"
+      }
+    ]
   }
 }
 ```
 
-Functions can also declare **output bindings**. Here's an example function declaring a single blob output binding:
+Function bindings can get pretty sophisticated. In addition to trigger **input bindings**, they can also declare non-trigger input bindings which can be used to read objects from storage and make them available to script. They can also declare **output bindings** that can write result objects to storage.
+
+Here's a canonical example for a function that receives a queue message, reads an input blob, processes that blob and writes the result to another blob:
 
 ```javascript
 {
-  "trigger": {
-    "type": "queue",
-    "queueName": "testqueue"
-  },
-  "outputs": [{
-      "type": "blob",
-      "name": "output",
-      "path": "testcontainer/{id}"
-    }]
+  "bindings": {
+    "input": [
+      {
+        "type": "queueTrigger",
+        "queueName": "image-resize"
+      },
+      {
+        "type": "blob",
+        "name": "original",
+        "path": "images-input/{name}"
+      }
+    ],
+    "output": [
+      {
+        "type": "blob",
+        "name": "resized",
+        "path": "images-output/{name}"
+      }
+    ]
+  }
 }
 ```
 
