@@ -5,7 +5,7 @@ QueueTrigger Example:
 {
   "trigger": {
     "type": "queue",
-    "queueName": "samples-workitems"
+    "queueName": "testqueue"
 }
 ```
 
@@ -14,7 +14,7 @@ BlobTrigger Example:
 {
   "trigger": {
     "type": "blob",
-    "blobPath": "samples-workitems"
+    "blobPath": "testcontainer"
   }
 }
 ```
@@ -44,7 +44,7 @@ ServiceBusTrigger Example (Queue):
 {
   "trigger": {
     "type": "serviceBus",
-    "queueName": "samples-workitems"
+    "queueName": "testqueue"
   }
 }
 ```
@@ -54,8 +54,8 @@ ServiceBusTrigger Example (Topic):
 {
   "trigger": {
     "type": "serviceBus",
-    "topicName": "samples-topic",
-    "subscriptionName": "samples-subscription"
+    "topicName": "testtopic",
+    "subscriptionName": "testsubscription"
   }
 }
 ```
@@ -66,12 +66,12 @@ Functions can also declare **output bindings**. Here's an example function decla
 {
   "trigger": {
     "type": "queue",
-    "queueName": "samples-batch"
+    "queueName": "testqueue"
   },
   "outputs": [{
       "type": "blob",
       "name": "output",
-      "path": "samples-output/{id}"
+      "path": "testcontainer/{id}"
     }]
 }
 ```
