@@ -28,7 +28,7 @@ In the [sample](https://github.com/Azure/azure-webjobs-sdk-script/tree/master/sa
 * **Python**: You need to install Python, and add it to your PATH environment variable
 * **PHP**: You need to install PHP, and add it to your PATH environment variable
 
-When running the samples you'll see output in the console window, but it's recommended that you also open the WebJobs Dashboard to view your invocations. You can also use the Dashboard to replay/run functions. To run the samples:
+When running the samples you'll see output in the Console window, but it's recommended that you also open the WebJobs **Dashboard **to view your invocations. You can also use the Dashboard to replay/run functions, etc. To run the samples:
 
 * set **WebJobs.Script.Host** as the startup project
 * make sure you've set up your **AzureWebJobsStorage** and **AzureWebJobsDashboard** connection strings either as app.config connection strings, or as environment variables
