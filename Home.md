@@ -50,6 +50,6 @@ The Azure deployment model for ScriptHost is a work in progress. Eventually the 
 1. One or more **function folders** containing scripts and a single **function.json** metadata file for each function
 2. A **host.json** metadata file containing global configuration. This file should be in the root directory, peer to all the function folders.
 3. A bin directory containing the **WebJobs.Script.Host** binaries.
-4. A **run.cmd** file in the root directory that invokes WebJobs.ScriptHost.exe (e.g. ".\bin\WebJobs.Script.Host.exe"). The ScriptHost will start up, load all the function scripts and begin running your functions.
+4. A **run.cmd** file in the root directory that invokes WebJobs.ScriptHost.exe (e.g. `.\bin\WebJobs.Script.Host.exe`). The ScriptHost will start up, load all the function scripts and begin running your functions.
 
 You deploy all this to a Continuous WebJob as you would normally for a regular WebJobs SDK job.
