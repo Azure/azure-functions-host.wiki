@@ -35,12 +35,12 @@ To run the samples:
 * Point the host to the sample script directory by opening the project settings and in the Debug\"Start Options" section add the command line argument **..\\..\\..\\..\\sample**
 * F5 to run
 
-The sample includes a timer based scheduled job, so you will see the functions running and producing output in the console window and WebJobs Dashboard. The sample also includes Queue/Blob/WebHook functions that you can also trigger. Details below.
+The sample includes a timer based scheduled job, so you will see the functions running and producing output in the console window and WebJobs Dashboard. The sample also includes Queue/Blob/WebHook functions that you can also trigger. Details on a few of the samples below.
 
 * **QueueTrigger** - A Node.js function that is triggered on queue messages added to `samples-workitems`. Create this queue and add a message in the format `{ "id": 12345, "category": "Maintenance", "description": "Change the light bulb" }`. The function will write the message to an output blob at path `samples-workitems/{id}` (where `{id}` is the id value of the message.
 * **BlobTrigger** - A Node.js function that is triggered on new blobs written to container `samples-workitems`. You can try this by writing a blob yourself. However, the above QueueTrigger function also writes its output to this container, so these functions are chained.
 * **QueueTrigger-Batch** - A Windows batch script that is triggered on queue messages written to `samples-batch` and writes the messages as output blobs to the `samples-output` container. It uses the same message format as above (expects an `id` property).
-* 
+* **ResizeImage** - A full end to end example demonstrating a Windows Batch script that is triggered on incoming image resize queue messages in queue `image-resize`, loads the image to be resized from blob container `images-original`, resizes the image (using a companion exe), and writes the resulting resized image to blob container `images-resized'. The message format is `{ "name": "harley.jpg" }` and the `name` property should match the name of a blob in `images-original`.
 
 ### Deployment
 The deployment model for a ScriptHost based job is to deploy:
