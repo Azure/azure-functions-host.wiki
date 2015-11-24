@@ -37,6 +37,7 @@ To run the samples:
 
 The sample includes a timer based scheduled job, so you will see the functions running and producing output in the console window and WebJobs Dashboard. The sample also includes Queue/Blob/WebHook functions that you can also trigger. Details on a few of the samples below.
 
+* **TimerTrigger** - A Node.js function that is triggered every 15 seconds (via CRON expression `*/15 * * * * *`).
 * **QueueTrigger** - A Node.js function that is triggered on queue messages added to `samples-workitems`. Create this queue and add a message in the format `{ "id": 12345, "category": "Maintenance", "description": "Change the light bulb" }`. The function will write the message to an output blob at path `samples-workitems/{id}` (where `{id}` is the id value of the message.
 * **BlobTrigger** - A Node.js function that is triggered on new blobs written to container `samples-workitems`. You can try this by writing a blob yourself. However, the above QueueTrigger function also writes its output to this container, so these functions are chained.
 * **QueueTrigger-Batch** - A Windows batch script that is triggered on queue messages written to `samples-batch` and writes the messages as output blobs to the `samples-output` container. It uses the same message format as above (expects an `id` property).
