@@ -52,4 +52,4 @@ The Azure deployment model for ScriptHost is a work in progress. Eventually the 
 3. A **bin** directory containing the **WebJobs.Script.Host** binaries. You can get those binaries from our [releases page](http://github.com/Azure/azure-webjobs-sdk-script/releases).
 4. A **run.cmd** file in the root directory that invokes WebJobs.ScriptHost.exe (e.g. `.\bin\WebJobs.Script.Host.exe`). The ScriptHost will start up, load all the function scripts and begin running your functions.
 
-You deploy all this to a Continuous WebJob as you would normally for a regular WebJobs SDK job.
+You deploy all this to a Continuous WebJob as you would normally for a regular WebJobs SDK job. After constructing a job directory as above, you can run it locally before deploying it to Azure.
