@@ -31,10 +31,13 @@ In the [sample](https://github.com/Azure/azure-webjobs-sdk-script/tree/master/sa
 To run the samples:
 
 * set **WebJobs.Script.Host** as the startup project
+* make sure you've set up your **AzureWebJobsStorage** and **AzureWebJobsDashboard** connection strings either as app.config connection strings, or as environment variables
 * Point the host to the sample script directory by opening the project settings and in the Debug\"Start Options" section add the command line argument **..\\..\\..\\..\\sample**
 * F5 to run
 
-The sample includes a timer based scheduled job, so you will see the functions running and producing output in the console window and WebJobs Dashboard. The sample also includes Queue/Blob/WebHook functions that you can also trigger.
+The sample includes a timer based scheduled job, so you will see the functions running and producing output in the console window and WebJobs Dashboard. The sample also includes Queue/Blob/WebHook functions that you can also trigger. Details below.
+
+* **QueueTrigger** - A Node.js function that is triggered on queue messages added to **samples-workitems**. Create this queue and add a message in the format "{ "id": 12345, "category": "Maintenance", "description": "Change the light bulb" }".
 
 ### Deployment
 The deployment model for a ScriptHost based job is to deploy:
