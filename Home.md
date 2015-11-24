@@ -45,10 +45,11 @@ The sample includes a timer based scheduled job, so you will see the functions r
 * **WebHookTrigger** - A Node.js function that is triggered based on incoming HTTP POST requests to `http://localhost:46001/webhooks/test`. The port number 46001 is configured in host.json - you can change it as you wish. The request body is expected to be JSON. When running in Azure, the port will be assigned for you. See the [WebJobs SDK WebHooks walkthrough](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/WebHooks-Walkthrough) here for more info.
 
 ### Deployment
-The deployment model for a ScriptHost based job is to deploy:
+The Azure deployment model for ScriptHost is a work in progress. Eventually the ScriptHost will be installed automatically on all Azure WebApp workers, so you'll only need to deploy your scripts. However, for now, in addition to your scripts, you also have to deploy the ScriptHost binaries. So to your continuous WebJob folder, you need to deploy:
 
-1. One or more **function folders** containing scripts and metadata files for each function
-2. A **host.json** metadata file containing global configuration
-3. A **console app exe** that references the **Microsoft.Azure.WebJobs.Script** library and starts a ScriptHost.
+1. One or more **function folders** containing scripts and a single **function.json** metadata file for each function
+2. A **host.json** metadata file containing global configuration. This file should be in the root directory, peer to all the function folders.
+3. A bin directory containing the **WebJobs.Script.Host** binaries.
+4. A **run.cmd** file in the root directory that invokes WebJobs.ScriptHost.exe (e.g. ".\bin\WebJobs.Script.Host.exe"). The ScriptHost will start up, load all the function scripts and begin running your functions.
 
 You deploy all this to a Continuous WebJob as you would normally for a regular WebJobs SDK job.
