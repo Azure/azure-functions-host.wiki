@@ -49,7 +49,12 @@ The Azure deployment model for ScriptHost is a work in progress. Eventually the 
 
 1. One or more **function folders** containing scripts and a single **function.json** metadata file for each function.
 2. A **host.json** metadata file containing global configuration. This file should be in the root directory, peer to all the function folders. Your script layout should follow the pattern shown in [the sample](http://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample).
-3. A **bin** directory containing the **WebJobs.Script.Host** binaries. You can get those binaries from our [releases page](http://github.com/Azure/azure-webjobs-sdk-script/releases).
+3. A **bin** directory containing the **WebJobs.Script.Host** binaries. You can get those binaries from our [releases page](http://github.com/Azure/azure-webjobs-sdk-script/releases). Unzip the WebJobs.Script.Host.zip contents and put in your bin dir. There is an alternative to this (see below).
 4. A **run.cmd** file in the root directory that invokes WebJobs.ScriptHost.exe (e.g. `.\bin\WebJobs.Script.Host.exe`). The ScriptHost will start up, load all the function scripts and begin running your functions.
 
 You deploy all this to a Continuous WebJob as you would normally for a regular WebJobs SDK job. After constructing a job directory as above, you can run it locally before deploying it to Azure.
+
+**Bin alternative**: Instead of deploying the ScriptHost binaries to your job folder as in the steps above, you can opt to use the [Kudu Admin Site feature](http://github.com/projectkudu/kudu/wiki/Admin-site) which is a way of deploying bits to the Program Files directory of the sites in your App Service Plan. To use this approach:
+
+* Deploy the WebJobs.Script.Host.zip using the Admin Site instructions linked above
+* In your run.cmd file, point to the correct location (e.g. "%ProgramFiles%\AdminExtensions\%WEBSITE_ADMIN_SITEID%\WebJobs.Script.Host\1.0.0\WebJobs.Script.Host.exe")
