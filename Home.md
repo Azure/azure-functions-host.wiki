@@ -54,7 +54,7 @@ The Azure deployment model for ScriptHost is a work in progress. Eventually the 
 
 You deploy all this to a Continuous WebJob as you would normally for a regular WebJobs SDK job. After constructing a job directory as above, you can run it locally before deploying it to Azure.
 
-**Bin alternative**: Instead of deploying the ScriptHost binaries to your job folder as in the steps above, you can opt to use the [Kudu Admin Site feature](http://github.com/projectkudu/kudu/wiki/Admin-site) which is a way of deploying bits to the Program Files directory of the sites in your App Service Plan. To use this approach:
+**Alternative**: Instead of deploying the ScriptHost binaries to your job folder as in the steps above, you can opt to use the [Kudu Admin Site feature](http://github.com/projectkudu/kudu/wiki/Admin-site) which is a way of deploying bits to the Program Files directory of the sites in your App Service Plan. To use this approach:
 
 * Deploy the WebJobs.Script.Host.zip using the Admin Site instructions linked above
 * In your run.cmd file, point to the correct location (e.g. "%ProgramFiles%\AdminExtensions\%WEBSITE_ADMIN_SITEID%\WebJobs.Script.Host\1.0.0\WebJobs.Script.Host.exe")
