@@ -44,19 +44,6 @@ TimerTrigger Example:
 }
 ```
 
-WebHookTrigger Example:
-```javascript
-{
-  "bindings": {
-    "input": [
-      {
-        "type": "webHookTrigger"
-      }
-    ]
-  }
-}
-```
-
 ServiceBusTrigger Example (Queue):
 ```javascript
 {
