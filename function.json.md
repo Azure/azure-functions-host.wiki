@@ -6,7 +6,8 @@ HttpTrigger Example:
   "bindings": {
     "input": [
       {
-        "type": "httpTrigger"
+        "type": "httpTrigger",
+        "route" "orders"
       }
     ]
   }
