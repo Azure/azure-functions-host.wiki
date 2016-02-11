@@ -8,7 +8,7 @@ HttpTrigger Example:
       {
         "type": "httpTrigger",
         "route" "orders",
-        "authLevel" "orders"
+        "authLevel" "anonymous"
       }
     ]
   }
