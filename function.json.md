@@ -1,5 +1,23 @@
 In a script function directory, there should be a companion **function.json** file that contains the configuration metadata for the function. Below are examples for each of the trigger types.
 
+HttpTrigger Example:
+```javascript
+{
+  "bindings": {
+    "input": [
+      {
+        "type": "httpTrigger"
+      }
+    ],
+    "output": [
+      {
+        "type": "http"
+      }
+    ]
+  }
+}
+```
+
 QueueTrigger Example:
 ```javascript
 {
@@ -67,6 +85,19 @@ ServiceBusTrigger Example (Topic):
         "type": "serviceBusTrigger",
         "topicName": "testtopic",
         "subscriptionName": "testsubscription"
+      }
+    ]
+  }
+}
+```
+
+ManualTrigger Example (Can only be run by invoking via WebHost admin API):
+```javascript
+{
+  "bindings": {
+    "input": [
+      {
+        "type": "manualTrigger"
       }
     ]
   }
