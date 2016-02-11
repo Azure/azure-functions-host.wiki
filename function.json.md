@@ -15,6 +15,20 @@ HttpTrigger Example:
 }
 ```
 
+WebHook Example:
+```javascript
+{
+  "bindings": {
+    "input": [
+      {
+        "type": "httpTrigger",
+        "webHookType": "github"
+      }
+    ]
+  }
+}
+```
+
 QueueTrigger Example:
 ```javascript
 {
