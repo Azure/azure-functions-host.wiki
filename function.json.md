@@ -8,11 +8,6 @@ HttpTrigger Example:
       {
         "type": "httpTrigger"
       }
-    ],
-    "output": [
-      {
-        "type": "http"
-      }
     ]
   }
 }
