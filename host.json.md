@@ -20,13 +20,6 @@ In the root script directory, there should be a **host.json** metadata file that
       // The default is batchSize/2.
       "newBatchThreshold": 8
     },
-    // Configuration settings for 'webHook' triggers. (Optional)
-    "webHooks": {
-      // The port that the WebHook HTTP listener should listen on. When running
-      // in Azure Web Apps, you shouldn't set this explicitly. This setting exists
-      // to facilitate running locally. The default value is 65000.
-      "port": 65000
-    },
     // Configuration settings for 'serviceBus' triggers. (Optional)
     "serviceBus": {
       // The maximum number of concurrent calls to the callback the message
