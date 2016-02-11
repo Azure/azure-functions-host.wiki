@@ -7,7 +7,8 @@ HttpTrigger Example:
     "input": [
       {
         "type": "httpTrigger",
-        "route" "orders"
+        "route" "orders",
+        "authLevel" "orders"
       }
     ]
   }
