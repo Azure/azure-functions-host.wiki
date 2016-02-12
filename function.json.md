@@ -155,9 +155,11 @@ In addition to binding level config, there is also function level config that ca
     "input": [
       {
         "type": "timerTrigger",
-        "schedule": "05:00"00"
+        "schedule": "05:00:00"
       }
     ]
   }
 }
 ```
+
+When marked as `disabled`, a function will not run. A timer function will not fire, a queue function will trigger on new queue messages, etc.
