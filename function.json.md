@@ -36,7 +36,6 @@ QueueTrigger Example:
     "input": [
       {
         "type": "queueTrigger",
-        "name": "workItem",
         "queueName": "samples-workitems"
       }
     ]
