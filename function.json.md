@@ -145,7 +145,7 @@ Here's a canonical example for a function that receives a queue message, reads a
 
 For all bindings, the `type` value must be one of the supported binding types (e.g. "queue", "queueTrigger", "blob", "blobTrigger", "table", etc.). The `name` value defines the identifier that the script will use to write to the binding. The remaining properties are binding type specific. For a blob binding there is a `path` property, for a queue binding a `queueName` property, etc.
 
-In addition to binding level config, there is also function level config that can be specified. For example, here is a timer function that uses the `disabled`:
+In addition to binding level config, there is also **function level config** that can be specified. For example, here is a timer function that uses the `disabled`:
 
 ```javascript
 {
