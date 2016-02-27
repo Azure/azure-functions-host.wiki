@@ -49,6 +49,7 @@ To build everything, run the tests, and produce the output packages (Nugets and 
 ### Deployment
 The Azure deployment model for ScriptHost is a work in progress. Eventually the ScriptHost will be installed automatically on all Azure WebApp workers, so you'll only need to deploy your scripts. However, for now, in addition to your scripts, you also have to deploy the ScriptHost binaries. There are two ways you can deploy things, depending on whether you want HTTP function/WebHooks support, or just want to run standard WebJobs SDK type functions (e.g. Queue triggered functions, etc.)
 
+#### Option 1
 If you don't want HTTP function support, then to your continuous WebJob folder, you need to deploy:
 
 1. One or more **function folders** containing scripts and a single **function.json** metadata file for each function.
@@ -62,3 +63,14 @@ You deploy all this to a Continuous WebJob as you would normally for a regular W
 
 * Deploy the WebJobs.Script.Host.zip using the Admin Site instructions linked above
 * In your run.cmd file, point to the correct location (e.g. "%ProgramFiles%\AdminExtensions\%WEBSITE_ADMIN_SITEID%\WebJobs.Script.Host\1.0.0\WebJobs.Script.Host.exe")
+
+#### Option 2
+
+If you don't want HTTP function support, then to your WebApp you need to deploy the following. You can use Kudu or FTP to do this. The high level here is that you'll be adding the ScriptHost runtime as a private site extension to your site.
+
+1. Add your AzureWebJobsStorage/AzureWebJobsDashboard connection strings in the Ibiza portal AppSettings section
+2. Create a new folder D:\HOME\SiteExtensions in your site
+3. Use Kudu Drag/Drop (or FTP) to deploy the AzureFunctions.zip package to that directory. In Kudu, drag the zip into D:\HOME and it will unzip things properly. You should be left with a folder D:\HOME\SiteExtensions\AzureFunctions
+4. Restart the site so the site extension is picked up
+5. In your wwww root (D:\HOME\SITE\WWWROOT) add your host.json and Function folders
+6. For HTTP functions, you'll need to add secrets files (containing invocation keys) to D:\home\data\Functions\secrets. See the example here in the repo.  
