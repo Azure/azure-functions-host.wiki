@@ -47,7 +47,9 @@ The sample includes a timer based scheduled job, so you will see the functions r
 To build everything, run the tests, and produce the output packages (Nugets and Zips), run **build** from the root. Outputs will be copied to the **bin** dir.
 
 ### Deployment
-The Azure deployment model for ScriptHost is a work in progress. Eventually the ScriptHost will be installed automatically on all Azure WebApp workers, so you'll only need to deploy your scripts. However, for now, in addition to your scripts, you also have to deploy the ScriptHost binaries. So to your continuous WebJob folder, you need to deploy:
+The Azure deployment model for ScriptHost is a work in progress. Eventually the ScriptHost will be installed automatically on all Azure WebApp workers, so you'll only need to deploy your scripts. However, for now, in addition to your scripts, you also have to deploy the ScriptHost binaries. There are two ways you can deploy things, depending on whether you want HTTP function/WebHooks support, or just want to run standard WebJobs SDK type functions (e.g. Queue triggered functions, etc.)
+
+If you don't want HTTP function support, then to your continuous WebJob folder, you need to deploy:
 
 1. One or more **function folders** containing scripts and a single **function.json** metadata file for each function.
 2. A **host.json** metadata file containing global configuration. This file should be in the root directory, peer to all the function folders. Your script layout should follow the pattern shown in [the sample](http://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample).
