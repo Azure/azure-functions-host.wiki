@@ -47,7 +47,7 @@ The sample includes a timer based scheduled job, so you will see the functions r
 To build everything, run the tests, and produce the output packages (Nugets and Zips), run **build** from the root. Outputs will be copied to the **bin** dir.
 
 ### Deployment
-The Azure deployment model for ScriptHost is a work in progress. Eventually the ScriptHost will be installed automatically on all Azure WebApp workers, so you'll only need to deploy your scripts. However, for now, in addition to your scripts, you also have to deploy the ScriptHost binaries. There are **two options** for how you can deploy things, depending on whether you want HTTP function/WebHooks support, or just want to run standard WebJobs SDK type functions (e.g. Queue triggered functions, etc.) You can use Kudu or FTP to do the deploy.
+The Azure deployment model for ScriptHost is a work in progress. Eventually the ScriptHost will be installed automatically on all Azure WebApp workers, so you'll only need to deploy your scripts. However, for now, in addition to your scripts, you also have to deploy the ScriptHost binaries. There are **two options** for how you can deploy things, depending on whether you want HTTP function/WebHooks support, or just want to run standard WebJobs SDK type functions (e.g. Queue triggered functions, etc.) You can use [Kudu](https://github.com/projectkudu/kudu/wiki/Accessing-the-kudu-service) or FTP to do the below deploy operations.
 
 You can get the 'AzureFunctions.zip'/'WebJobs.Script.Host.zip' packages referenced below from the latest release [here](https://github.com/Azure/azure-webjobs-sdk-script/releases).
 
@@ -59,7 +59,7 @@ If want HTTP function support, then to your WebApp you need to deploy the follow
 2. Create a new folder `D:\HOME\SiteExtensions` in your site
 3. Use Kudu Drag/Drop (or FTP) to deploy the `AzureFunctions.zip` package to that directory. In Kudu, drag the zip into D:\HOME and it will unzip things properly. You should be left with a folder `D:\HOME\SiteExtensions\AzureFunctions`
 4. Restart the site so the site extension is picked up
-5. In your wwww root (`D:\HOME\SITE\WWWROOT`) add your `host.json` and Function folders.
+5. In your wwww root (`D:\HOME\SITE\WWWROOT`) add your `host.json` and Function folders. Your script layout should follow the pattern shown in [the sample](http://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample)
 6. For HTTP functions, you'll need to add **secret files** (containing security keys used for securing your functions) to `D:\home\data\Functions\secrets`. See the example [here](https://github.com/Azure/azure-webjobs-sdk-script/tree/master/src/WebJobs.Script.WebHost/App_Data/secrets) in the repo. See the HTTP function example below which shows how a key is passed as a query string param.
 7. Now that you've configured everything, to test it out you can deploy the HttpTrigger sample to your site. Just copy it in to the live site. You'll then be able to invoke your function via a URL like: `http://<your-site>.azurewebsites.net/api/httptrigger?key=9b70f4005c5c7fda292c138fba8cb8a4b3072acc`
 
@@ -67,14 +67,9 @@ If want HTTP function support, then to your WebApp you need to deploy the follow
 
 If you don't want HTTP function support, then to your continuous WebJob folder, you need to deploy:
 
-1. One or more **function folders** containing scripts and a single **function.json** metadata file for each function.
-2. A **host.json** metadata file containing global configuration. This file should be in the root directory, peer to all the function folders. Your script layout should follow the pattern shown in [the sample](http://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample).
-3. A **bin** directory containing the **WebJobs.Script.Host** binaries. You can get those binaries from our [releases page](http://github.com/Azure/azure-webjobs-sdk-script/releases). Unzip the WebJobs.Script.Host.zip contents and put in your bin dir. You can also use the binaries from your own local build (see **Buid/Test** section above). There is an alternative to this (see below).
+1. Add your `AzureWebJobsStorage`/`AzureWebJobsDashboard` connection strings in the Ibiza portal AppSettings section of your WebApp host
+2. In your wwww root (`D:\HOME\SITE\WWWROOT`) add your `host.json` and Function folders. Your script layout should follow the pattern shown in [the sample](http://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample)
+3. A **bin** directory containing the **WebJobs.Script.Host** binaries. These binaries are in the `WebJobs.Script.Host.zip` file.
 4. A **run.cmd** file in the root directory that invokes WebJobs.ScriptHost.exe (e.g. `.\bin\WebJobs.Script.Host.exe`). When the WebJob starts, this will be the entry point, the ScriptHost will start up, load all the function scripts and begin running your functions.
 
 You deploy all this to a Continuous WebJob as you would normally for a regular WebJobs SDK job. After constructing a job directory as above, you can run it locally before deploying it to Azure.
-
-**Alternative**: Instead of deploying the ScriptHost binaries to your job folder as in the steps above, you can opt to use the [Kudu Admin Site feature](http://github.com/projectkudu/kudu/wiki/Admin-site) which is a way of deploying bits to the Program Files directory of the sites in your App Service Plan. To use this approach:
-
-* Deploy the WebJobs.Script.Host.zip using the Admin Site instructions linked above
-* In your run.cmd file, point to the correct location (e.g. "%ProgramFiles%\AdminExtensions\%WEBSITE_ADMIN_SITEID%\WebJobs.Script.Host\1.0.0\WebJobs.Script.Host.exe")
