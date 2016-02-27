@@ -49,7 +49,7 @@ To build everything, run the tests, and produce the output packages (Nugets and 
 ### Deployment
 The Azure deployment model for ScriptHost is a work in progress. Eventually the ScriptHost will be installed automatically on all Azure WebApp workers, so you'll only need to deploy your scripts. However, for now, in addition to your scripts, you also have to deploy the ScriptHost binaries. There are **two options** for how you can deploy things, depending on whether you want HTTP function/WebHooks support, or just want to run standard WebJobs SDK type functions (e.g. Queue triggered functions, etc.) You can use [Kudu](https://github.com/projectkudu/kudu/wiki/Accessing-the-kudu-service) or FTP to do the below deploy operations.
 
-You can get the 'AzureFunctions.zip'/'WebJobs.Script.Host.zip' packages referenced below from the latest release [here](https://github.com/Azure/azure-webjobs-sdk-script/releases).
+You can get the `AzureFunctions.zip`/`WebJobs.Script.Host.zip` packages referenced below from the latest release [here](https://github.com/Azure/azure-webjobs-sdk-script/releases).
 
 #### Option 1 (HTTP Function/WebHook support)
 
