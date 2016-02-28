@@ -72,5 +72,9 @@ If you don't want HTTP function support, then you can deploy the ScriptHost as a
 3. To the same continuous WebJob folder above, add a **bin** directory containing the **WebJobs.Script.Host** binaries. These binaries are in the `WebJobs.Script.Host.zip` file.
 4. A **run.cmd** file in the WebJob folder (peer to the bin dir) that invokes WebJobs.ScriptHost.exe (e.g. `.\bin\WebJobs.Script.Host.exe`). When the WebJob starts, this will be the entry point, the ScriptHost will start up, load all the function scripts and begin running your functions.
 
+The following image shows an example of what your directory should look like ():
+
+![ScriptDir](https://cloud.githubusercontent.com/assets/1056548/13377631/b5552974-dd97-11e5-9467-a3e58da0b681.png)
+
 Note: After constructing a job directory as above, you can run it locally before deploying it to Azure. If you start the ScriptHost locally, it will open a Console window showing the normal WebJobs SDK output.
 
