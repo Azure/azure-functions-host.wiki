@@ -68,8 +68,8 @@ If want HTTP function support, then to your WebApp you need to deploy the follow
 If you don't want HTTP function support, then to your continuous WebJob folder, you need to deploy:
 
 1. Add your `AzureWebJobsStorage`/`AzureWebJobsDashboard` connection strings in the Ibiza portal AppSettings section of your WebApp host
-2. In your wwww root (`D:\HOME\SITE\WWWROOT`) add your `host.json` and Function folders. Your script layout should follow the pattern shown in [the sample](http://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample)
-3. A **bin** directory containing the **WebJobs.Script.Host** binaries. These binaries are in the `WebJobs.Script.Host.zip` file.
-4. A **run.cmd** file in the root directory that invokes WebJobs.ScriptHost.exe (e.g. `.\bin\WebJobs.Script.Host.exe`). When the WebJob starts, this will be the entry point, the ScriptHost will start up, load all the function scripts and begin running your functions.
+2. In your continuous WebJob folder (e.g. `D:\home\site\wwwroot\app_data\jobs\continuous\ScriptHost`) add your `host.json` and Function folders. Your script layout should follow the pattern shown in [the sample](http://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample)
+3. To the same continuous WebJob folder above, add a **bin** directory containing the **WebJobs.Script.Host** binaries. These binaries are in the `WebJobs.Script.Host.zip` file.
+4. A **run.cmd** file in the WebJob folder (peer to the bin dir) that invokes WebJobs.ScriptHost.exe (e.g. `.\bin\WebJobs.Script.Host.exe`). When the WebJob starts, this will be the entry point, the ScriptHost will start up, load all the function scripts and begin running your functions.
 
 You deploy all this to a Continuous WebJob as you would normally for a regular WebJobs SDK job. After constructing a job directory as above, you can run it locally before deploying it to Azure.
