@@ -63,6 +63,10 @@ If want HTTP function support, then to your WebApp you need to deploy the follow
 6. For HTTP functions, you'll need to add **secret files** (containing security keys used for securing your functions) to `D:\home\data\Functions\secrets`. See the example [here](https://github.com/Azure/azure-webjobs-sdk-script/tree/master/src/WebJobs.Script.WebHost/App_Data/secrets) in the repo. See the HTTP function example below which shows how a key is passed as a query string param.
 7. Now that you've configured everything, to test it out you can deploy the HttpTrigger sample to your site. Just copy it in to the live site. You'll then be able to invoke your function via a URL like: `http://<your-site>.azurewebsites.net/api/httptrigger?key=9b70f4005c5c7fda292c138fba8cb8a4b3072acc`
 
+The following image shows an example of what your directory should look like (this is a screen shot of my `D:\home\site\wwwroot` dir):
+
+![WWWRoot](https://cloud.githubusercontent.com/assets/1056548/13377653/c2deb30c-dd98-11e5-8d11-ef969542c2ff.png)
+
 #### Option 2 (No HTTP Function/WebHook Support)
 
 If you don't want HTTP function support, then you can deploy the ScriptHost as a regular continuous WebJob as you would for a regular WebJobs SDK job. Here are the steps:
