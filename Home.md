@@ -53,7 +53,7 @@ You can get the `AzureFunctions.zip`/`WebJobs.Script.Host.zip` packages referenc
 
 #### Option 1 (HTTP Function/WebHook support)
 
-If want HTTP function support, then to your WebApp you need to deploy the following. The high level here is that you'll be adding the ScriptHost runtime as a **private site extension** to your site. This site extension is an HTTP head that will accept and authenticate incoming requests before dispatching them to your functions. It maintains a ScriptHost instance internally which it keeps alive to process non HTTP functions.
+If want HTTP function support, then to your WebApp you need to deploy the following. The high level here is that you'll be adding the ScriptHost runtime as a **private site extension** to your site. This site extension is an HTTP head that will accept and authenticate incoming requests before dispatching them to your functions. It maintains a ScriptHost instance internally which it keeps alive to process non HTTP functions. Your Function script files will be deployed to your **WWWW root**.
 
 1. Add your `AzureWebJobsStorage`/`AzureWebJobsDashboard` connection strings in the Ibiza portal AppSettings section of your WebApp host
 2. Create a new folder `D:\HOME\SiteExtensions` in your site
@@ -69,7 +69,7 @@ The following image shows an example of what your directory should look like (th
 
 #### Option 2 (No HTTP Function/WebHook Support)
 
-If you don't want HTTP function support, then you can deploy the ScriptHost as a regular continuous WebJob as you would for a regular WebJobs SDK job. Here are the steps:
+If you don't want HTTP function support, then you can deploy the ScriptHost as a **regular continuous WebJob** as you would for a normal WebJobs SDK job. Here are the steps:
 
 1. Add your `AzureWebJobsStorage`/`AzureWebJobsDashboard` connection strings in the Ibiza portal AppSettings section of your WebApp host
 2. In your continuous WebJob folder (e.g. `D:\home\site\wwwroot\app_data\jobs\continuous\ScriptHost`) add your `host.json` and Function folders. Your script layout should follow the pattern shown in [the sample](http://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample)
