@@ -7,8 +7,8 @@ HttpTrigger Example:
     {
       "type": "httpTrigger",
       "direction": "in",
-      "route" "orders",
-      "authLevel" "anonymous"
+      "route": "orders",
+      "authLevel": "anonymous"
     },
     {
       "type": "http",
@@ -120,44 +120,43 @@ Here's a canonical example for a function that receives a queue message, reads a
 
 ```javascript
 {
-  "bindings": {
-    "input": [
-      {
-        "type": "queueTrigger",
-        "queueName": "image-resize"
-      },
-      {
-        "type": "blob",
-        "name": "original",
-        "path": "images-input/{name}"
-      }
-    ],
-    "output": [
-      {
-        "type": "blob",
-        "name": "resized",
-        "path": "images-output/{name}"
-      }
-    ]
-  }
+  "bindings": [
+    {
+      "type": "queueTrigger",
+      "direction": "in",
+      "queueName": "image-resize"
+    },
+    {
+      "type": "blob",
+      "name": "original",
+      "direction": "in",
+      "path": "images-original/{name}"
+    },
+    {
+      "type": "blob",
+      "name": "resized",
+      "direction": "out",
+      "path": "images-resized/{name}"
+    }
+  ]
 }
 ```
 
-For all bindings, the `type` value must be one of the supported binding types (e.g. "queue", "queueTrigger", "blob", "blobTrigger", "table", etc.). The `name` value defines the identifier that the script will use to write to the binding. The remaining properties are binding type specific. For a blob binding there is a `path` property, for a queue binding a `queueName` property, etc.
+For all bindings, the `type` value must be one of the supported binding types (e.g. "queue", "queueTrigger", "blob", "blobTrigger", "table", etc.). The `name` value defines the identifier that the script will use to write to the binding. The `direction` must be one of the supported binding directions ("in", "out" or "inout"),  The remaining properties are binding type specific. For a blob binding there is a `path` property, for a queue binding a `queueName` property, etc.
 
-In addition to binding level config, there is also **function level config** that can be specified. For example, here is a timer function that uses the `disabled`:
+In addition to binding level config, there is also **function level config** that can be specified. For example, here is a timer function that uses the `disabled` property:
 
 ```javascript
 {
   "disabled": true,
-  "bindings": {
-    "input": [
-      {
-        "type": "timerTrigger",
-        "schedule": "05:00:00"
-      }
-    ]
-  }
+  "bindings": [
+    {
+      "type": "timerTrigger",
+      "direction": "in",
+      "schedule": "0 0 */5 * * *",
+      "runOnStartup": true
+    }
+  ]
 }
 ```
 
