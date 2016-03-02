@@ -3,43 +3,48 @@ In a script function directory, there should be a companion **function.json** fi
 HttpTrigger Example:
 ```javascript
 {
-  "bindings": {
-    "input": [
-      {
-        "type": "httpTrigger",
-        "route" "orders",
-        "authLevel" "anonymous"
-      }
-    ]
-  }
+  "bindings": [
+    {
+      "type": "httpTrigger",
+      "direction": "in",
+      "route" "orders",
+      "authLevel" "anonymous"
+    },
+    {
+      "type": "http",
+      "direction": "out"
+    }
+  ]
 }
 ```
 
 WebHook Example:
 ```javascript
 {
-  "bindings": {
-    "input": [
-      {
-        "type": "httpTrigger",
-        "webHookType": "github"
-      }
-    ]
-  }
+  "bindings": [
+    {
+      "type": "httpTrigger",
+      "direction": "in",
+      "webHookType": "github"
+    },
+    {
+      "type": "http",
+      "direction": "out"
+    }
+  ]
 }
 ```
 
 QueueTrigger Example:
 ```javascript
 {
-  "bindings": {
-    "input": [
-      {
-        "type": "queueTrigger",
-        "queueName": "samples-workitems"
-      }
-    ]
-  }
+  "bindings": [
+    {
+      "type": "queueTrigger",
+      "direction": "in",
+      "queueName": "samples-workitems"
+    }
+  ]
 }
 ```
 
