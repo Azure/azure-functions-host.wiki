@@ -51,71 +51,66 @@ QueueTrigger Example:
 BlobTrigger Example:
 ```javascript
 {
-  "bindings": {
-    "input": [
-      {
-        "type": "blobTrigger",
-        "path": "samples-workitems"
-      }
-    ]
-  }
+  "bindings": [
+    {
+      "type": "blobTrigger",
+      "direction": "in",
+      "path": "samples-workitems"
+    }
+  ]
 }
 ```
 
 TimerTrigger Example:
 ```javascript
 {
-  "bindings": {
-    "input": [
-      {
-        "type": "timerTrigger",
-        "schedule": "*/15 * * * * *",
-        "runOnStartup": true
-      }
-    ]
-  }
+  "bindings": [
+    {
+      "type": "timerTrigger",
+      "direction": "in",
+      "schedule": "*/15 * * * * *",
+      "runOnStartup": true
+    }
+  ]
 }
 ```
 
 ServiceBusTrigger Example (Queue):
 ```javascript
 {
-  "bindings": {
-    "input": [
-      {
-        "type": "serviceBusTrigger",
-        "queueName": "testqueue"
-      }
-    ]
-  }
+  "bindings": [
+    {
+      "type": "serviceBusTrigger",
+      "direction": "in",
+      "queueName": "testqueue"
+    }
+  ]
 }
 ```
 
 ServiceBusTrigger Example (Topic):
 ```javascript
 {
-  "bindings": {
-    "input": [
-      {
-        "type": "serviceBusTrigger",
-        "topicName": "testtopic",
-        "subscriptionName": "testsubscription"
-      }
-    ]
-  }
+  "bindings": [
+    {
+      "type": "serviceBusTrigger",
+      "direction": "in",
+      "topicName": "testtopic",
+      "subscriptionName": "testsubscription"
+    }
+  ]
 }
 ```
 
 ManualTrigger Example (Can only be run by invoking via WebHost admin API):
 ```javascript
 {
-  "bindings": {
-    "input": [
-      {
-        "type": "manualTrigger"
-      }
-    ]
-  }
+  "bindings": [
+    {
+      "type": "manualTrigger",
+      "direction": "in"
+    }
+  ]
 }
 ```
 
