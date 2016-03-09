@@ -57,7 +57,7 @@ If want HTTP function support (in addition to other triggered functions) then fo
 
 1. Add your `AzureWebJobsStorage`/`AzureWebJobsDashboard` connection strings in the Ibiza portal AppSettings section of your WebApp host
 2. Create a new folder `D:\HOME\SiteExtensions` in your site
-3. Use Kudu Drag/Drop (or FTP) to deploy the `Functions.zip` package to that directory. In Kudu, drag the zip into D:\HOME and it will unzip things properly. You should be left with a folder `D:\HOME\SiteExtensions\AzureFunctions`
+3. Use Kudu Drag/Drop (or FTP) to deploy the `Functions.zip` package to that directory. In Kudu, drag the zip into D:\HOME and it will unzip things properly. You should be left with a folder `D:\HOME\SiteExtensions\Functions`
 4. Restart the site so the site extension is picked up
 5. In your wwww root (`D:\HOME\SITE\WWWROOT`) add your `host.json` and Function folders. Your script layout should follow the pattern shown in [the sample](http://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample)
 6. For HTTP functions, you'll need to add **secret files** (containing security keys used for securing your functions) to `D:\home\data\Functions\secrets`. See the example [here](https://github.com/Azure/azure-webjobs-sdk-script/tree/master/src/WebJobs.Script.WebHost/App_Data/secrets) in the repo. See the HTTP function example below which shows how a key is passed as a query string param.
