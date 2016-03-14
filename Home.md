@@ -53,7 +53,7 @@ You can get the `Functions.Private.zip`/`WebJobs.Script.Host.zip` packages refer
 
 #### Option 1 (HTTP Function/WebHook support)
 
-If want HTTP function support (in addition to other triggered functions) then follow these steps. The high level here is that you'll be adding the ScriptHost runtime as a **private site extension** to your site. This site extension is an HTTP head that will accept and authenticate incoming requests before dispatching them to your functions. It maintains a ScriptHost instance internally which it keeps alive to process non HTTP functions. Your Function script files will be deployed to your **WWWW root**.
+If you want HTTP function support (in addition to other triggered functions) then follow these steps. The high level here is that you'll be adding the ScriptHost runtime as a **private site extension** to your site. This site extension is an HTTP head that will accept and authenticate incoming requests before dispatching them to your functions. It maintains a ScriptHost instance internally which it keeps alive to process non HTTP functions. Your Function script files will be deployed to your **WWWW root**.
 
 1. Add your `AzureWebJobsStorage`/`AzureWebJobsDashboard` connection strings in the Ibiza portal AppSettings section of your WebApp host
 2. Create a new folder `D:\HOME\SiteExtensions` in your site
