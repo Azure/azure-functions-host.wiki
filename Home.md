@@ -54,7 +54,7 @@ The sample includes a timer based scheduled job, so you will see the functions r
 * **ResizeImage** - A full end to end example demonstrating a Windows Batch script that is triggered on incoming image resize queue messages in queue `image-resize`, loads the image to be resized from blob container `images-original`, resizes the image (using a companion exe), and writes the resulting resized image to blob container `images-resized`. The message format is `{ "name": "harley.jpg" }` and the `name` property should match the name of a blob in `images-original`.
 
 ### Build / Test
-To build everything, run the tests, and produce the output packages (Nugets and Zips), run **build** from the root. Outputs will be copied to the **bin** dir.
+To build everything, run the tests, and produce the output packages (Nugets and Zips), you can just use VS, or you can run `msbuild WebJobs.Script.proj` from the root (ideally from an admin VS Developer Command Prompt). Outputs will be copied to the **bin** dir. 
 
 ### Deployment
 The Azure deployment model for ScriptHost is a work in progress. Eventually the ScriptHost will be installed automatically on all Azure WebApp workers, so you'll only need to deploy your scripts. However, for now, in addition to your scripts, you also have to deploy the ScriptHost binaries. There are **two options** for how you can deploy things, depending on whether you want HTTP function/WebHooks support, or just want to run standard WebJobs SDK type functions (e.g. Queue triggered functions, etc.) You can use [Kudu](https://github.com/projectkudu/kudu/wiki/Accessing-the-kudu-service) or FTP to do the below deploy operations. In both cases, you'll want to enable **AlwaysOn** on your site.
