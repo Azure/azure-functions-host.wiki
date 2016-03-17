@@ -21,7 +21,9 @@ static void Main(string[] args)
 The ScriptHost expects a certain file layout. There should be an individual folder **per function** containing all the scripts and metadata for the function. Function folders can contain a single script, or multiple scripts (e.g. if the function is a Node module, includes companion files that it loads, etc.) Each function folder should also include a **function.json** metadata file describing the function, how it should be triggered, etc. See the sample referenced below for an [example scripts directory](http://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample).
 
 ### Samples
-In the [sample](https://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample) directory there are example functions that can be run to see things in action. For some of the script types, there is additional configuration needed if you want to be able to run them locally. In Azure, all of the script types will run automatically.
+In the [sample](https://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample) directory there are example functions that can be run to see things in action. For some of the script types, there is additional configuration needed if you want to be able to run them locally. In Azure, all of the script types will run automatically. Since our test matrix if very large with all the various script languages we support, it's unfortunately a chore to install all the things required to run all the end to end tests successfully. If you're going to be committing code you'll need to ultimately do this, but there are shortcuts (see below) if you just want to be able run a subset of the samples/languages.
+
+First, here are the things you need to set up to run everything:
 
 * **F#**: Add the path where the fsi.exe interactive F# compiler lives (e.g. C:\Program Files (x86)\Microsoft SDKs\F#\4.0\Framework\v4.0). Creating a new F# project from Visual Studio will install F#. 
 * **BASH**: Add an environment variable named **AzureWebJobs_BashPath** that points to the directory containing bash.exe. If you have GitHub installed, it should be in that bin dir
@@ -34,6 +36,11 @@ When running the samples you'll see output in the Console window, but it's recom
 * make sure you've set up your **AzureWebJobsStorage** and **AzureWebJobsDashboard** connection strings either as app.config connection strings, or as environment variables
 * Point the host to the sample script directory by opening the project settings and in the Debug\"Start Options" section add the command line argument **..\\..\\..\\..\\sample**
 * F5 to run
+
+If you don't want to set up all the languages, you can do one of the following:
+
+* Change the sample script directory to point to a script directory of your choosing, which can have just the functions you want to run. Do this by setting the Debug\"Start Options" option as detailed above, just point to your folder.
+* You can also constrain the set of samples to run via the `host.json` file. For example if you add a property `functions: [ "QueueTrigger" ]` it will only initialize/run that single function. You can add an array of functions to run here, omitting any you don't want.
 
 The sample includes a timer based scheduled job, so you will see the functions running and producing output in the console window and WebJobs Dashboard. The sample also includes Queue/Blob/WebHook functions that you can also trigger. Details on a few of the samples below.
 
