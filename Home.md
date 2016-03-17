@@ -32,7 +32,7 @@ First, here are the things you need to set up to run everything:
 * **Python**: You need to install Python, and add it to your PATH environment variable. Install the latest 3.x from https://www.python.org/downloads/windows/
 * **PHP**: You need to install PHP, and add it to your PATH environment variable. Install the Thread-safe version of PHP from http://windows.php.net/download/
 
-When running the samples you'll see output in the Console window, but it's recommended that you also open the WebJobs **Dashboard **to view your invocations. You can also use the Dashboard to replay/run functions, etc. To run the samples:
+When running the samples you'll see output in the Console window, but it's recommended that you also open the WebJobs **Dashboard** to view your invocations. You can also use the Dashboard to replay/run functions, etc. To run the samples:
 
 * set **WebJobs.Script.Host** as the startup project
 * make sure you've set up your **AzureWebJobsStorage** and **AzureWebJobsDashboard** connection strings either as app.config connection strings, or as environment variables
