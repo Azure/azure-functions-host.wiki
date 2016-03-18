@@ -54,6 +54,9 @@ The sample includes a timer based scheduled job, so you will see the functions r
 * **ResizeImage** - A full end to end example demonstrating a Windows Batch script that is triggered when images are added to blob container `images-original`. The function resizes the image (using a companion exe), and writes the resulting resized image to blob container `images-resized`. The output binding binds to the `name` of the input blob and uses the same name for the resized image blob.
 
 ### Build / Test
+
+Prerequisite: first go through the previous section about getting set up to run samples.
+
 To build everything, run the tests, and produce the output packages (Nugets and Zips), you can just use VS, or you can run `msbuild WebJobs.Script.proj` from the root (ideally from an admin VS Developer Command Prompt). Outputs will be copied to the **bin** dir. 
 
 ### Deployment
