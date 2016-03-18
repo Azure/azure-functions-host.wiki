@@ -31,6 +31,8 @@ First, here are the things you need to set up to run everything:
 * **BASH**: Add an environment variable named **AzureWebJobs_BashPath** that points to the directory containing bash.exe. If you have GitHub installed, it should be in that bin dir
 * **Python**: You need to install Python, and add it to your PATH environment variable. Install the latest 3.x from https://www.python.org/downloads/windows/
 * **PHP**: You need to install PHP, and add it to your PATH environment variable. Install the Thread-safe version of PHP from http://windows.php.net/download/
+* **EasyTables**: If running the EasyTables samples, you will need to create a new Azure Mobile App and add an `Item` Easy Table with anonymous access. Then add an **AzureWebJobsMobileAppUri** environment variable that contains the URI of your Mobile App.
+* **DocumentDB**: To run the DocumentDB samples, you'll need to create a DocumentDB account. Then add an **AzureWebJobsDocumentDBConnectionString** environment variable with the connection string to your account. This can be found in the Azure portal. The DocumentDB E2E tests will automatically create a new database and collection for you. The samples will not. You can either change `createIfNotExists` to `true` in those samples or manually create the `ItemDb` database and `ItemCollection` collection in your DocumentDB account.
 
 When running the samples you'll see output in the Console window, but it's recommended that you also open the WebJobs **Dashboard** to view your invocations. You can also use the Dashboard to replay/run functions, etc. To run the samples:
 
