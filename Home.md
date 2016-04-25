@@ -103,3 +103,8 @@ The following image shows an example of what your directory should look like (th
 
 Note: After constructing a job directory as above, you can **run it locally** before deploying it to Azure. If you start the ScriptHost locally, it will open a Console window showing the normal WebJobs SDK output.
 
+### Getting Help
+
+* [Azure Functions Documentation](https://azure.microsoft.com/en-us/documentation/articles/functions-reference/)
+* [Azure Functions MSDN Forum](https://social.msdn.microsoft.com/Forums/en-US/home?forum=AzureFunctions)
+* [Azure Functions on Stack Overflow](http://stackoverflow.com/questions/tagged/azure-functions)
