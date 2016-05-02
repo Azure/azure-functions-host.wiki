@@ -1,4 +1,4 @@
-You can use the following steps to deploy your own function runtime as a private site extension:
+If you already have a Functions app, you can use the following steps to deploy your own Functions runtime as a private site extension:
 
 - In VS, right click the WebJobs.Script.WebHost project and choose Publish
 - Select the existing File System profile and click Publish. This will create the bits under `src\WebJobs.Script.WebHost\Publish`
