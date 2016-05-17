@@ -14,5 +14,5 @@ For planning, the team will hold a planning meeting before starting a new milest
 
 ## Triage
 
-The team meets Monday and Friday to triage issues and significant PRs. 
+The team meets Monday and Thursday to triage issues and significant PRs. 
  
