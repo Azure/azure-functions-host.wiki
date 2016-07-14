@@ -24,7 +24,9 @@ In the root script directory, there should be a **host.json** metadata file that
     "serviceBus": {
       // The maximum number of concurrent calls to the callback the message
       // pump should initiate. The default is 16.
-      "maxConcurrentCalls": 16
+      "maxConcurrentCalls": 16,
+      // The default PrefetchCount that will be used by the underlying MessageReceiver.
+      "prefetchCount": 100,
     },
     // Configuration settings for logging/tracing behavior. (Optional)
     "tracing": {
