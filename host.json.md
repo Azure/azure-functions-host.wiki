@@ -28,6 +28,13 @@ In the root script directory, there should be a **host.json** metadata file that
       // The default PrefetchCount that will be used by the underlying MessageReceiver.
       "prefetchCount": 100,
     },
+    // Configuration settings for 'eventHub' triggers. (Optional)
+    "eventHub": {
+      // The maximum event count received per receive loop. The default is 1000.
+      "maxBatchSize": 1000,
+      // The default PrefetchCount that will be used by the underlying EventProcessorHost.
+      "prefetchCount": 100,
+    },
     // Configuration settings for logging/tracing behavior. (Optional)
     "tracing": {
       // The tracing level used for console logging.
