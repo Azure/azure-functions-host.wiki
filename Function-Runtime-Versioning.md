@@ -8,5 +8,5 @@ When we deploy a new major version, the Functions Portal will give you the optio
 
 ![](https://cloud.githubusercontent.com/assets/1056548/18138748/170c65c6-6f63-11e6-8e35-435e9ebb7bd5.PNG)
 
-All this update button does is set the **FUNCTIONS_EXTENSION_VERSION** app setting to a new value (the next major version specifier).
+All this update button does is set the **FUNCTIONS_EXTENSION_VERSION** app setting to a new value (the next major version specifier). Knowing this allows you to perform test upgrades yourself if you wish in advance of our public releases. Often we'll make a new version available before it becomes the new Portal default. We do this to allow us (and others) to test out the new build in production. All you have to do to move yourself forward to the new version is set **FUNCTIONS_EXTENSION_VERSION** to the new version. E.g. if we make it know that a new version **0.5** has been deployed you set your app setting to **~0.5**. This will cause your Function App to restart and you'll then be on the new version. Note that you can roll back at any time by reverting the setting to the old value.
 
