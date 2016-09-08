@@ -31,13 +31,15 @@ First, here are the things you need to set up to run everything:
 * **BASH**: Add an environment variable named **AzureWebJobs_BashPath** that points to the directory containing bash.exe. If you have GitHub installed, it should be in that bin dir
 * **Python**: You need to install Python, and add it to your PATH environment variable. Install the latest 3.x from https://www.python.org/downloads/windows/
 * **PHP**: You need to install PHP, and add it to your PATH environment variable. Install the Thread-safe version of PHP from http://windows.php.net/download/
-* **MobileTables**: If running the MobileTable samples, you will need to create a new Azure Mobile App and add an `Item` table with anonymous access. Then add an **AzureWebJobsMobileAppUri** environment variable that contains the URI of your Mobile App.
+* **MobileTables**: If running the MobileTable samples, you will need to create a new Azure Mobile App and add an `Item` table with anonymous access. Then add an **AzureWebJobsMobileAppUri** and **AzureWebJobs_MobileTestUri** environment variables that contain the URI of your Mobile App.
 * **DocumentDB**: To run the DocumentDB samples, you'll need to create a DocumentDB account. Then add an **AzureWebJobsDocumentDBConnectionString** environment variable with the connection string to your account. This can be found in the Azure portal. The DocumentDB E2E tests will automatically create a new database and collection for you. The samples will not. You can either change `createIfNotExists` to `true` in those samples or manually create the `ItemDb` database and `ItemCollection` collection in your DocumentDB account.
 * **EventHubs**  See https://github.com/Azure/azure-webjobs-sdk/wiki/EventHub-support for details on EventHub integration.   1) create an event hub. 2) create send and receive rules in the portal. This will produce connection strings.  3) Set environment variables **AzureWebJobsEventHubPath**, **AzureWebJobsEventHubSender** , and **AzureWebJobsEventHubReceiver** to point to the hub. 
 * **NotificationHub**: To run the NotificationHub samples, you'll need to create MobileApp and setup for push notifications following instructions at:  https://azure.microsoft.com/en-us/documentation/articles/app-service-mobile-windows-store-dotnet-get-started-push/, then add following environment variables 
     * **AzureWebJobsNotificationHubsConnectionString**: Environment variable with the connection string to your NotificationHubs. Same as **MS_NotificationHubConnectionString**. This can be found in the Azure portal MobileApp's Application settings. 
     * **AzureWebJobsNotificationHubName**: Environment variable with the name of your NotificationHub. Same as **MS_NotificationHubName**. This can be found in the Azure portal MobileApp's Application settings.
-
+* **Dropbox**: Add **AzureWebJobsDropBox** with `UseLocalFileSystem=true;Path=C:\Users\<user>\AppData\Local\Temp\DropBox`
+* **Dashboard**: Add **AzureWebJobsStorage** and **AzureWebJobsDashboard** with your storage account connection string
+* **ServiceBus**: Add **AzureWebJobsServiceBus** with your service bus connection string
 
 When running the samples you'll see output in the Console window, but it's recommended that you also open the WebJobs **Dashboard** to view your invocations. You can also use the Dashboard to replay/run functions, etc. To run the samples:
 
