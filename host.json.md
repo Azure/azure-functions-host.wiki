@@ -45,8 +45,8 @@ In the root script directory, there should be a **host.json** metadata file that
       // The default is 'Info'. Options are: { Off, Error, Warning, Info, Verbose }
       "consoleLevel": "Verbose"
       // Value determining what level of file logging is enabled.
-      // The default is 'DebugOnly'. Options are: { Never, Always, DebugOnly }
-      "fileLoggingMode": "Verbose"
+      // The default is 'debugOnly'. Options are: { never, always, debugOnly }
+      "fileLoggingMode": "debugOnly"
     },
     // Configuration settings for Singleton lock behavior. (Optional)
     "singleton": {
