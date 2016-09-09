@@ -40,6 +40,9 @@ In the root script directory, there should be a **host.json** metadata file that
       // The tracing level used for console logging.
       // The default is 'Info'. Options are: { Off, Error, Warning, Info, Verbose }
       "consoleLevel": "Verbose"
+      // Value determining what level of file logging is enabled.
+      // The default is 'DebugOnly'. Options are: { Never, Always, DebugOnly }
+      "fileLoggingMode": "Verbose"
     },
     // Configuration settings for Singleton lock behavior. (Optional)
     "singleton": {
