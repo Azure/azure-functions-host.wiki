@@ -42,8 +42,8 @@ In the root script directory, there should be a **host.json** metadata file that
     // Configuration settings for logging/tracing behavior. (Optional)
     "tracing": {
       // The tracing level used for console logging.
-      // The default is 'Info'. Options are: { Off, Error, Warning, Info, Verbose }
-      "consoleLevel": "Verbose"
+      // The default is 'info'. Options are: { off, error, warning, info, verbose }
+      "consoleLevel": "verbose"
       // Value determining what level of file logging is enabled.
       // The default is 'debugOnly'. Options are: { never, always, debugOnly }
       "fileLoggingMode": "debugOnly"
