@@ -5,10 +5,10 @@ In the root script directory, there should be a **host.json** metadata file that
     // The unique ID for this job host. Can be a lower case GUID
     // with dashes removed (Required)
     "id": "9f4ea53c5136457d883d685e57164f08",
-    // Value indicating the timeout duration for all functions. Default is 5 minutes.
-    // In Dynamic SKUs, the valid range is from 1 second to 5 minutes. In Paid SKUs
-    // there is no limit.
-    "timeout": "00:05:00",
+    // Value indicating the timeout duration for all functions.
+    // In Dynamic SKUs, the valid range is from 1 second to 5 minutes and the default value is 5 minutes.
+    // In Paid SKUs there is no limit and the default value is null (indicating no timeout).
+    "functionTimeout": "00:05:00",
     // Configuration settings for 'queue' triggers. (Optional)
     "queues": {
       // The maximum interval in milliseconds between
