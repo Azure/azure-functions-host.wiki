@@ -18,7 +18,7 @@ In the root script directory, there should be a **host.json** metadata file that
       // parallel (per job function). The default is 16 and the maximum is 32.
       "batchSize": 16,
       // The number of times to try processing a message before
-      // moving it to the poison queue. The default is 5
+      // moving it to the poison queue. The default is 5.
       "maxDequeueCount": 5,
       // The threshold at which a new batch of messages will be fetched.
       // The default is batchSize/2.
