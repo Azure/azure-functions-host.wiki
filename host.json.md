@@ -15,7 +15,7 @@ In the root script directory, there should be a **host.json** metadata file that
       // queue polls. The default is 1 minute.
       "maxPollingInterval": 2000,
       // The number of queue messages to retrieve and process in
-      // parallel (per job function). The default is 16.
+      // parallel (per job function). The default is 16 and the maximum is 32.
       "batchSize": 16,
       // The number of times to try processing a message before
       // moving it to the poison queue. The default is 5
