@@ -1,5 +1,7 @@
 In the root script directory, there should be a **host.json** metadata file that contains the global configuration options affecting all functions. The Script runtime will map these settings into their corresponding WebHobs SDK JobHostConfiguration settings when initializing the host.
 
+**Important: even though the sample below has comments to explain the settings, comments are not valid in JSON, and you should exclude them in your actual `host.json`.**
+
 ```javascript
 {
     // The unique ID for this job host. Can be a lower case GUID
