@@ -1,0 +1,24 @@
+# Routing
+
+By default, when you create an HTTP triggered or WebHook function the function is addressable via a route of the form `http://<yourapp>.azurewebsites.net/api/<funcname>`. You can customize this route via the `route` property in your `function.json` file, e.g.:
+
+```javascript
+{
+    "bindings": [
+        {
+            "type": "httpTrigger",
+            "name": "info",
+            "direction": "in",
+            "methods": [ "get" ],
+            "route": "products/{category:alpha}/{id:int?}"
+        },
+        {
+            "type": "http",
+            "name": "res",
+            "direction": "out"
+        }
+    ]
+}
+```
+
+This function will be addressable via url `http://<yourapp>.azurewebsites.net/api/products/electronics/123`. This route also demonstrates our support for **route constraints**. Documentation on the constraint formats supported can be found [here](https://www.asp.net/web-api/overview/web-api-routing-and-actions/attribute-routing-in-web-api-2#constraints).
