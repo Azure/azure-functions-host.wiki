@@ -14,6 +14,7 @@ In the root script directory, there should be a **host.json** metadata file that
     // Configuration settings for 'http' triggers. (Optional)
     "http": {
         // Defines the default route prefix that applies to all routes. Default is 'api'.
+        // Use an empty string to remove the prefix.
         "routePrefix": "api"
     },
     // Configuration settings for 'queue' triggers. (Optional)
