@@ -26,7 +26,8 @@ This function will be addressable via url `http://<yourapp>.azurewebsites.net/ap
 C# code for this function:
 
 ```csharp
-public static Task<HttpResponseMessage> Run(HttpRequestMessage request, string category, int? id, TraceWriter log)
+public static Task<HttpResponseMessage> Run(
+     HttpRequestMessage request, string category, int? id, TraceWriter log)
 {
     ...
 }
