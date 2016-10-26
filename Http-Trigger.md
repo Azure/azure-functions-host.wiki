@@ -43,3 +43,15 @@ module.exports = function (context, req) {
     ...
 }
 ```
+
+By default, all function routes will be prefixed with `api`. You can customize or remove that prefix entirely via the `http.routePrefix` property of `function.json`, e.g.:
+
+```javascript
+{
+    "http": {
+        "routePrefix": ""
+    }
+}
+```
+
+I've set this to an empty string which means that no prefix will be used. So rather than `http://<yourapp>.azurewebsites.net/api/<funcname>` the default route for functions in the app will be `http://<yourapp>.azurewebsites.net/<funcname>`.
