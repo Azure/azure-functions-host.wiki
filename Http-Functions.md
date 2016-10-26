@@ -7,7 +7,7 @@ By default, when you create an HTTP triggered or WebHook function the function i
     "bindings": [
         {
             "type": "httpTrigger",
-            "name": "info",
+            "name": "req",
             "direction": "in",
             "methods": [ "get" ],
             "route": "products/{category:alpha}/{id:int?}"
@@ -21,7 +21,7 @@ By default, when you create an HTTP triggered or WebHook function the function i
 }
 ```
 
-This function will be addressable via url `http://<yourapp>.azurewebsites.net/api/products/electronics/123`. This route also demonstrates our support for **route constraints**. Documentation on the constraint formats supported can be found [here](https://www.asp.net/web-api/overview/web-api-routing-and-actions/attribute-routing-in-web-api-2#constraints).
+This function will be addressable via url `http://<yourapp>.azurewebsites.net/api/products/electronics/123`. This route also demonstrates support for **route constraints**. Documentation on the constraint formats supported can be found [here](https://www.asp.net/web-api/overview/web-api-routing-and-actions/attribute-routing-in-web-api-2#constraints).
 
 In a C# function, you can then define parameters that bind to the route parameters like so:
 
