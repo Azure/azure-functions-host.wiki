@@ -1,4 +1,4 @@
-# Routing
+## Routing
 
 By default, when you create an HTTP triggered or WebHook function the function is addressable via a route of the form `http://<yourapp>.azurewebsites.net/api/<funcname>`. You can customize this route via the `route` property in your `function.json` file, e.g.:
 
