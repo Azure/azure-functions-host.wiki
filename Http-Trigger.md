@@ -32,3 +32,14 @@ public static Task<HttpResponseMessage> Run(
     ...
 }
 ```
+
+Here's the same function definition coded in Node.js, showing how the bound route parameter values can be accessed via `context.bindingData`:
+
+```javascript
+module.exports = function (context, req) {
+    var category = context.bindingData.category;
+    var id = context.bindingData.id;
+
+    ...
+}
+```
