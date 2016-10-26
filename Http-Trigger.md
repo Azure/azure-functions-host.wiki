@@ -54,4 +54,4 @@ By default, all function routes will be prefixed with `api`. You can customize o
 }
 ```
 
-I've set this to an empty string which means that no prefix will be used. So rather than `http://<yourapp>.azurewebsites.net/api/<funcname>` the default route for functions in the app will be `http://<yourapp>.azurewebsites.net/<funcname>`.
+Here we've set this to an empty string which means that no prefix will be used. So rather than `http://<yourapp>.azurewebsites.net/api/<funcname>` the default route for functions in the app will be `http://<yourapp>.azurewebsites.net/<funcname>`.
