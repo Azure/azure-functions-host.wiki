@@ -11,6 +11,11 @@ In the root script directory, there should be a **host.json** metadata file that
     // In Dynamic SKUs, the valid range is from 1 second to 5 minutes and the default value is 5 minutes.
     // In Paid SKUs there is no limit and the default value is null (indicating no timeout).
     "functionTimeout": "00:05:00",
+    // Configuration settings for 'http' triggers. (Optional)
+    "http": {
+        // Defines the default route prefix that applies to all routes. Default is 'api'.
+        "routePrefix": "api"
+    },
     // Configuration settings for 'queue' triggers. (Optional)
     "queues": {
       // The maximum interval in milliseconds between
