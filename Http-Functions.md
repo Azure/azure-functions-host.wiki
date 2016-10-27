@@ -44,7 +44,7 @@ module.exports = function (context, req) {
 }
 ```
 
-By default, all function routes will be prefixed with `api`. You can customize or remove that prefix entirely via the `http.routePrefix` property of `function.json`, e.g.:
+By default, all function routes will be prefixed with `api`. You can customize or remove that prefix entirely via the `http.routePrefix` property of `host.json`, e.g.:
 
 ```javascript
 {
