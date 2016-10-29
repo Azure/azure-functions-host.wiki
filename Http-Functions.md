@@ -54,7 +54,7 @@ By default, all function routes will be prefixed with `api`. You can customize o
 }
 ```
 
-Here we've set this to an empty string which means that no prefix will be used. So rather than `https://<yourapp>.azurewebsites.net/api/<funcname>` the default route for functions in the app will be `http://<yourapp>.azurewebsites.net/<funcname>`.
+Here we've set this to an empty string which means that no prefix will be used. So rather than `https://<yourapp>.azurewebsites.net/api/<funcname>` the default route for functions in the app will be `https://<yourapp>.azurewebsites.net/<funcname>`.
 
 ## Authentication and Authorization
 HTTP triggered functions support API key based athentication, where the API key is passed in one of the following ways:
