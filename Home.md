@@ -27,7 +27,6 @@ Since our test matrix if very large with all the various script languages we sup
 
 First, here are the things you need to set up to run everything:
 
-* **F#**: Add the path where the fsi.exe interactive F# compiler lives (e.g. C:\Program Files (x86)\Microsoft SDKs\F#\4.0\Framework\v4.0). Creating a new F# project from Visual Studio will install F#. 
 * **BASH**: Add an environment variable named **AzureWebJobs_BashPath** that points to the directory containing bash.exe. If you have GitHub installed, it should be in that bin dir
 * **Python**: You need to install Python, and add it to your PATH environment variable. Install the latest 3.x from https://www.python.org/downloads/windows/
 * **PHP**: You need to install PHP, and add it to your PATH environment variable. Install the Thread-safe version of PHP from http://windows.php.net/download/
