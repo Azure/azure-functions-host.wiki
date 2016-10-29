@@ -68,8 +68,6 @@ The following authorization levels are supported:
 
 ### API Keys
 
-To enable the authentication/authorization process 
-
 API keys are may be defined at two distinct levels:
 - **Host:** Also commonly referred to as *Function App Level* keys. Keys defined at this level apply to the entire Function App.
 You have the ability to define *Function Keys* at this level, and they would allow clients to authenticate against any function.
