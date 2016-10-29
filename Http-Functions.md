@@ -57,7 +57,7 @@ By default, all function routes will be prefixed with `api`. You can customize o
 Here we've set this to an empty string which means that no prefix will be used. So rather than `https://<yourapp>.azurewebsites.net/api/<funcname>` the default route for functions in the app will be `https://<yourapp>.azurewebsites.net/<funcname>`.
 
 ## Authentication and Authorization
-HTTP triggered functions support API key based athentication, where the API key is passed in one of the following ways:
+HTTP triggered functions support API key based authentication, where the API key is passed in one of the following ways:
 - **Query string**: The key is passed as a query string parameter named `code` (e.g. <code>https://&lt;yourapp&gt;.azurewebsites.net/api/&lt;funcname&gt;?<b>code=&lt;your api key&gt;</b></code>)
 - **Request header**: Alternatively, you can pass your API key in a request header named `x-functions-key`
 
@@ -99,4 +99,4 @@ The primary way to manage API keys is through the Azure Functions portal.
 In HTTP triggered functions, a key management panel is available in the portal, allowing you to manage (create, refresh and revoke) function and host level keys.
 
 #### Key Management API
-To support programatic key management, the host exposes a key management API. API documentation coming soon.
+To support programmatic key management, the host exposes a key management API. API documentation coming soon.
