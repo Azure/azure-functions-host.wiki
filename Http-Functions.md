@@ -85,7 +85,7 @@ The master key provides administrative access to the runtime APIs. You should ex
 #### WebHooks
 For WebHooks, authentication and authorization are handled by the WebHook receiver for the WebHook type you've selected (e.g. GitHub, Slack, etc.).
 By default, the key that is provided to the WebHook receiver is the default function key (named 'default'). If you want to perform validation using a different key, the WebHook provider
-should provide a client ID (the key name) in of the following ways:
+should provide a client ID (the key name) in one of the following ways:
 - **Query string**: The client id is passed as a query string named `clientid` (e.g. <code>https://&lt;yourapp&gt;.azurewebsites.net/api/&lt;funcname&gt;?<b>clientid=&lt;your key name&gt;</b></code>)
 - **Request header**: Alternatively, the provider can pass the client ID in a request header named `x-functions-clientid`
 
