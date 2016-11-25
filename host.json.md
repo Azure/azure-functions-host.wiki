@@ -17,6 +17,9 @@ In the root script directory, there should be a **host.json** metadata file that
         // Use an empty string to remove the prefix.
         "routePrefix": "api"
     },
+    // Set of shared code directories that should be monitored for changes to ensure that
+    // when code in these directories is changed, it is picked up by your functions
+    "watchDirectories": [ "Shared" ],
     // Configuration settings for 'queue' triggers. (Optional)
     "queues": {
       // The maximum interval in milliseconds between
