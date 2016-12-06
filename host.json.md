@@ -45,10 +45,10 @@ In the root script directory, there should be a **host.json** metadata file that
     },
     // Configuration settings for 'eventHub' triggers. (Optional)
     "eventHub": {
-      // The maximum event count received per receive loop. The default is 1000.
-      "maxBatchSize": 1000,
+      // The maximum event count received per receive loop. The default is 64.
+      "maxBatchSize": 64,
       // The default PrefetchCount that will be used by the underlying EventProcessorHost.
-      "prefetchCount": 100
+      "prefetchCount": 256
     },
     // Configuration settings for logging/tracing behavior. (Optional)
     "tracing": {
