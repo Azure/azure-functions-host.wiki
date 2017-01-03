@@ -1,7 +1,7 @@
-Azure Functions supports pre-compiled functions, which enables the use of .NET assemblies containing the function 
+Azure Functions supports precompiled functions, which enables the use of .NET assemblies containing the function 
 implementation, bypassing the dynamic compilation process.
 
-In order to use pre-compiled functions, your `function.json` file must have the `scriptFile` and `entryPoint` properties set, pointing to the assembly file and fully qualified method name, respectively:
+In order to use precompiled functions, your `function.json` file must have the `scriptFile` and `entryPoint` properties set, pointing to the assembly file and fully qualified method name, respectively:
 
 #### Sample function.json
 
