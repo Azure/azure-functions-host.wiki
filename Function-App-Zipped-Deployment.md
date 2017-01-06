@@ -1,49 +1,53 @@
 # Runtime behavior
 
-When using zipped deployment, a single file named `webcontent.zip` (named to be finalized) is dropped into `d:\home\site\wwwroot`. This zipped file contains everything that would normally exist under the wwwroot folder.
+To enable the feature at runtime, and app setting needs to be set, e.g.
 
-The App Service Infrastructure does all the unzip magic, and points the Function Runtime to a temp local folder that has the unzipped file. The files are only unzipped on demand, which can greatly minimize the startup cost. In particular, when the app has a large npm tree, only the files that actually need to be used (typically a small subset) end up getting copied. 
+    WEBSITE_DYNAMIC_CACHE_ZIP_CONTAINER_PREFIX=web
 
-### How this mode is triggered
+This string is the *prefix* for the name of the container zip files. The full zip file name will look like this:
 
-Ideally, the simple presence of this file triggers zipped mode. If for some reason that is not feasible efficiently (because of the extra check), we can go with a new App Setting that makes this explicit, e.g. `WEBSITE_ZIPPED_DEPLOYMENT=1`.
+    web_2017-01-06T17:14:34.zip
+
+The zip files are deployed to the `d:\home\site\wwwroot` folder. They contains everything that would normally exist expanded under the wwwroot folder.
+
+The App Service Infrastructure always uses the latest version of the zip file (in lexicographic order).
+
+From the point of view of the Functions Runtime, the wwwroot folder appears completely normal, with all the expanded files and no trace of the zip.
+
+Under the cover, the files are only unzipped to a temp folder on demand, which can greatly minimize the startup cost. In particular, when the app has a large npm tree, only the files that actually need to be used (typically a small subset) end up getting copied. 
 
 ### Compressed vs Uncompressed zip file
 
-The initial prototype requires the zip file to be uncompressed. This is just a point in time limitation, and it is important to support regular zip files. The reason is not so much about reducing the file size, but is more about making deployment simple and accessible: everyone knows how to create a regular zipped file, while creating an uncompressed zip file is a very obscure thing. We need to make the publishing bar very low and frictionless.  
+Initially, only **uncompressed** zip files will be supported. In most scenarios, the zip files are created by a tool we provide, so this is mostly a black box to the user.
+
+We could go as far as using some custom extension instead of `.zip`, but I feel there is enough value in staying with the well known extension, even if creating it in a way that works requires special care.
+ 
 
 ### Effects on the Function Runtime
 
-The Function Runtime should be minimally affected by the use of this feature, because all the magic is abstracted in a layer below it. From the Function Runtime's point of view, it gets pointed at some function folder, and that folder contains normal Function files.
+The Function Runtime should not be affected by the use of this feature, because all the magic is abstracted in a layer below it.
 
-The main difference is that this folder is no longer writable. That means that function files can no longer be added/deleted/modified. The Function Runtime itself never does those things anyway (Kudu does), so it shouldn't affect it. 
+The main difference is that this folder is no longer writable. That means that function files can no longer be added/deleted/modified. The Function Runtime itself never does those things anyway (Kudu does), so it shouldn't affect it.
+
+Note: we have the choice between blocking writes altogether, and allowing write but have them be lost on site restart (and not shared between instances). I prefer blocking, as it makes the semantic clearer, and prevents incorrect user assumptions.
 
 ### What happens when the zip file is updated
 
-When the zip file is updated with a newer version, the right magic needs to happen to make the Function Runtime start using the new zip. Ideally, this happens with no downtime to the Function Runtime, allowing a smooth deployment workflow even without the use of site slots (though slots can still be used for more advanced scenarios that require staging).  
+When the zip file is updated with a newer version, the right magic needs to happen to make the Function Runtime start using the new zip. This needs to happen with minimal downtime to the Function Runtime, allowing a smooth deployment workflow even without the use of site slots (though slots can still be used for more advanced scenarios that require staging).  
  
-Here is a possible implementation:
-
-- The App Service Infrastructure (the logic that unzips files into a local folder) listens for changes to the zip file.
-- When a change is detected, it sets up a new temporary local folder for the new zip file. At this point, the Function Runtime is still happily running on the original local folder.
-- When the new folder is ready, the infrastructure signals the function runtime. One possible way is to create a special marker file (in local space) that the Function Runtime is listening for, giving it the new location.
-- When the Function Runtime detects that, it resets itself to point to the new folder. Note that doing this is quite analogous to the switcheroo that happens with the 'Functions Placeholder Sites' feature, where it goes from pointing to dummy files to the real files. A lot of the same logic can be shared between the two scenarios.
-- When the switch is complete, the App Service Infrastructure deletes the old local folder.
+The tentative plan is to rely on overlapped recycling, where a second worker process starts on the new bits while the old one is drained.
 
 
 # Deployment
 
 The previous section discusses how the runtime handles a deployed zip file. This section discusses the various ways that this zip file can be created and deployed to the app.
 
-### Manual deployment
-
-Since the design builds on very simple concepts, deploying can easily be done manually. e.g. a user can zip up a function folder they have locally (e.g. using the standard Windows shell), and upload it to wwwroot using good old FTP. Everything will work perfectly fine. This goes back to the need to support regular zip files as discussed above.
 
 ### 'Function App Packager' tool to build an optimized zipped file from a function folder
 
-While it's possible to build the zip file simply by zipping up a source function folder, there are additional steps that can be taken to optimize it. In particular, C# functions can be precompiled into assemblies to avoid the need to have to do that at runtime. The tool can also restore npm/NuGet packages.
+While it's possible to build the zip file simply by zipping up a source function folder (and disabling compression), there are additional steps that can be taken to optimize it. In particular, C# functions can be precompiled into assemblies to avoid the need to have to do that at runtime. The tool can also restore npm/NuGet packages.
 
-In order to make these steps easily usable from a variety of scenarios, they can be abstracted into a command line tool (as well as a library). That tool (let's call it the Function App Packager) takes a source function folder as input, and produces the optimized zip file. The caller doesn't need to be aware of all the transformations/optimizations that come into play.
+In order to make these steps easily usable from a variety of deployment scenarios, they can be abstracted into a command line tool (as well as a library). That tool (let's call it the Function App Packager) takes a source function folder as input, and produces the optimized zip file, with the proper naming pattern (per above). The caller doesn't need to be aware of all the transformations/optimizations that come into play.
 
 This tool will be made available on NuGet. The following sections discuss some of the scenarios in which it is used. 
 
