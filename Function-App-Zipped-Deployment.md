@@ -6,7 +6,7 @@ To enable the feature at runtime, and app setting needs to be set, e.g.
 
 This string is the *prefix* for the name of the container zip files. The full zip file name will look like this:
 
-    web_2017-01-06T17:14:34.zip
+    web_2017-01-06T17-14-34.zip
 
 The zip files are deployed to the `d:\home\site\wwwroot` folder. They contains everything that would normally exist expanded under the wwwroot folder.
 
