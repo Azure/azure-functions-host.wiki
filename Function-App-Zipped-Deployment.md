@@ -16,6 +16,14 @@ From the point of view of the Functions Runtime, the wwwroot folder appears comp
 
 Under the cover, the files are only unzipped to a temp folder on demand, which can greatly minimize the startup cost. In particular, when the app has a large npm tree, only the files that actually need to be used (typically a small subset) end up getting copied. 
 
+### Why have the date/time in the file name
+
+There are two main reasons to do this.
+
+The first is that it avoids complex locking/conflict issues that could happen if you try to publish to the same file name that's already being served.
+
+The second is that it opens the door for a revision mechanism. By simply deleting the latest file, the runtime will automatically go back to the previous version. We can also have the App Service runtime enforce a limit, like only keep the last 5 files (configurable).
+
 ### Compressed vs Uncompressed zip file
 
 Initially, only **uncompressed** zip files will be supported. In most scenarios, the zip files are created by a tool we provide, so this is mostly a black box to the user.
