@@ -1,6 +1,6 @@
 Azure Functions does not currently have any direct support for running Java Functions. However, you can take advantage of the fact that the JDK in on the machine to hook things up manually.
 
-**Note that what is described below is very experimental and is not supported**. It is only documented here for users to play around with Java in the context of Azure Functions.
+**Note that what is described below is very experimental and is not supported**. It is only documented here for users to play around with Java in the context of Azure Functions (see [https://github.com/Azure/azure-webjobs-sdk-script/issues/224](https://github.com/Azure/azure-webjobs-sdk-script/issues/224)).
 
 ## Sample scenario
 
