@@ -144,11 +144,12 @@ Here's a canonical example for a function that receives a queue message, reads a
 
 For all bindings, the `type` value must be one of the supported binding types (e.g. "queue", "queueTrigger", "blob", "blobTrigger", "table", etc.). The `name` value defines the identifier that the script will use to write to the binding. The `direction` must be one of the supported binding directions ("in", "out" or "inout"),  The remaining properties are binding type specific. For a blob binding there is a `path` property, for a queue binding a `queueName` property, etc.
 
-In addition to binding level config, there is also **function level config** that can be specified. For example, here is a timer function that uses the `disabled` property:
+In addition to binding level config, there is also **function level config** that can be specified. For example, here is a timer function that uses the `disabled` and `scriptFile` properties:
 
 ```javascript
 {
   "disabled": true,
+  "scriptFile": "src/test.js",
   "bindings": [
     {
       "type": "timerTrigger",
@@ -161,3 +162,4 @@ In addition to binding level config, there is also **function level config** tha
 ```
 
 When marked as `disabled`, a function will not run. A timer function will not fire, a queue function will trigger on new queue messages, etc.
+When `scriptFile` is specified a function uses that file as the function entry point
