@@ -149,7 +149,7 @@ In addition to binding level config, there is also **function level config** tha
 ```javascript
 {
   "disabled": true,
-  "scriptFile": "src/test.js",
+  "scriptFile": "test.js",
   "bindings": [
     {
       "type": "timerTrigger",
