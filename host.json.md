@@ -1,5 +1,7 @@
 In the root script directory, there should be a **host.json** metadata file that contains the global configuration options affecting all functions. The Script runtime will map these settings into their corresponding WebHobs SDK JobHostConfiguration settings when initializing the host.
 
+If you're running on Azure Functions, one of the easiest ways to edit your host.json is through App Service Editor. Simply navigate to https://<yourfunctionappname>.scm.azurewebsites.net/dev/wwwroot/host.json in your web browser.
+
 **Important: even though the sample below has comments to explain the settings, comments are not valid in JSON, and you should exclude them in your actual `host.json`.**
 
 ```javascript
