@@ -43,7 +43,9 @@ If you're running on Azure Functions, one of the easiest ways to edit your host.
       // pump should initiate. The default is 16.
       "maxConcurrentCalls": 16,
       // The default PrefetchCount that will be used by the underlying MessageReceiver.
-      "prefetchCount": 100
+      "prefetchCount": 100,
+      // the maximum duration within which the message lock will be renewed automatically
+      "autoRenewTimeout": "<timespan>"
     },
     // Configuration settings for 'eventHub' triggers. (Optional)
     "eventHub": {
