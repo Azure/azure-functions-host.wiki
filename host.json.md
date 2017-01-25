@@ -44,7 +44,7 @@ If you're running on Azure Functions, one of the easiest ways to edit your host.
       "maxConcurrentCalls": 16,
       // The default PrefetchCount that will be used by the underlying MessageReceiver.
       "prefetchCount": 100,
-      // the maximum duration within which the message lock will be renewed automatically
+      // the maximum duration within which the message lock will be renewed automatically.
       "autoRenewTimeout": "00:05:00"
     },
     // Configuration settings for 'eventHub' triggers. (Optional)
