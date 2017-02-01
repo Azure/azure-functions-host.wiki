@@ -96,7 +96,7 @@ If you don't want HTTP function support, then you can deploy the ScriptHost as a
 1. Add your `AzureWebJobsStorage`/`AzureWebJobsDashboard` connection strings in the Ibiza portal AppSettings section of your WebApp host
 2. In your continuous WebJob folder (e.g. `D:\home\site\wwwroot\app_data\jobs\continuous\ScriptHost`) add your `host.json` and Function folders. Your script layout should follow the pattern shown in [the sample](http://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample)
 3. To the same continuous WebJob folder above, add a **bin** directory containing the **WebJobs.Script.Host** binaries. These binaries are in the `WebJobs.Script.Host.zip` file.
-4. A **run.cmd** file in the WebJob folder (peer to the bin dir) that invokes WebJobs.ScriptHost.exe (e.g. `.\bin\Microsoft.Azure.WebJobs.Script.Host.exe`). When the WebJob starts, this will be the entry point, the ScriptHost will start up, load all the function scripts and begin running your functions.
+4. A **run.cmd** file in the WebJob folder (peer to the bin dir) that invokes WebJobs.Script.Host.exe. The run file should contain the line `.\bin\Microsoft.Azure.WebJobs.Script.Host.exe`. When the WebJob starts, this will be the entry point, the ScriptHost will start up, load all the function scripts and begin running your functions.
 
 The following image shows an example of what your directory should look like (this is a screen shot of my `D:\home\site\wwwroot\app_data\jobs\continuous\ScriptHost` dir):
 
