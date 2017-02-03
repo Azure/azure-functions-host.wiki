@@ -104,7 +104,11 @@ The following image shows an example of what your directory should look like (th
 
 ![ScriptDir](https://cloud.githubusercontent.com/assets/1056548/13377631/b5552974-dd97-11e5-9467-a3e58da0b681.png)
 
-Note: After constructing a job directory as above, you can **run it locally** before deploying it to Azure. If you start the ScriptHost locally, it will open a Console window showing the normal WebJobs SDK output.
+Notes:
+
+* After constructing a job directory as above, you can **run it locally** before deploying it to Azure. If you start the ScriptHost locally, it will open a Console window showing the normal WebJobs SDK output.
+* If you are running Node.js functions and you have large NPM trees, or in general if your function content is all just script files (i.e. no binaries that might get loaded and locked), you can increase startup performance by **disabling shadow copy** of the job files. You can do this by placing a **settings.job** file next to your run.cmd file, with the content: `{ "is_in_place": true }`. More details on this in the Kudu wiki [here](https://github.com/projectkudu/kudu/wiki/WebJobs#settingsjobs-reference).
+
 
 ### Getting Help
 
