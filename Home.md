@@ -97,6 +97,7 @@ If you don't want HTTP function support, then you can deploy the ScriptHost as a
 2. In your continuous WebJob folder (e.g. `D:\home\site\wwwroot\app_data\jobs\continuous\ScriptHost`) add your `host.json` and Function folders. Your script layout should follow the pattern shown in [the sample](http://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample)
 3. To the same continuous WebJob folder above, add a **bin** directory containing the **WebJobs.Script.Host** binaries. These binaries are in the `WebJobs.Script.Host.zip` file.
 4. A **run.cmd** file in the WebJob folder (peer to the bin dir) that invokes WebJobs.Script.Host.exe. The run file should contain the line `.\bin\Microsoft.Azure.WebJobs.Script.Host.exe`. When the WebJob starts, this will be the entry point, the ScriptHost will start up, load all the function scripts and begin running your functions. After this, if you look at the Process explorer in Kudu you should see something like this (notice the cmd process labeled "webjob"):
+5. (Optional) If your functions only include script files and no binary files that might get loaded/locked, you can increase your startup performance by **disabling shadow copy**. More on this in the notes below.
 
 ![Process Explorer](https://cloud.githubusercontent.com/assets/1056548/22492537/2d8f8a04-e7df-11e6-9dcc-953890761665.PNG)
 
@@ -108,7 +109,6 @@ Notes:
 
 * After constructing a job directory as above, you can **run it locally** before deploying it to Azure. If you start the ScriptHost locally, it will open a Console window showing the normal WebJobs SDK output.
 * If you are running Node.js functions and you have large NPM trees, or in general if your function content is all just script files (i.e. no binaries that might get loaded and locked), you can increase startup performance by **disabling shadow copy** of the job files. You can do this by placing a **settings.job** file next to your run.cmd file, with the content: `{ "is_in_place": true }`. More details on this in the Kudu wiki [here](https://github.com/projectkudu/kudu/wiki/WebJobs#settingsjobs-reference).
-
 
 ### Getting Help
 
