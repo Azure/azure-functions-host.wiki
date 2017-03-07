@@ -5,3 +5,5 @@ However, if you prefer not to share it publicly on the forum or in a Github issu
 - In the log stream output the invocation will log a message like `2017-03-07T20:44:04.401 Function started (Id=561d7a18-2664-4807-b142-ee3738472667)
 `
 - Share this UTC time and Id value with us - they are enough for us to look up your details
+
+![](https://cloud.githubusercontent.com/assets/1056548/23677333/9439c7cc-0334-11e7-875b-17e69b1b4a77.PNG)
