@@ -7,7 +7,7 @@ If you're running on Azure Functions, one of the easiest ways to edit your host.
 ```javascript
 {
     // The unique ID for this job host. Can be a lower case GUID
-    // with dashes removed. On Azure, the id can be omitted, and one gets generated automatically.
+    // with dashes removed. When running in Azure Functions, the id can be omitted, and one gets generated automatically.
     "id": "9f4ea53c5136457d883d685e57164f08",
     // Value indicating the timeout duration for all functions.
     // In Dynamic SKUs, the valid range is from 1 second to 5 minutes and the default value is 5 minutes.
