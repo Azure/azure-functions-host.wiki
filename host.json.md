@@ -23,6 +23,7 @@ If you're running on Azure Functions, one of the easiest ways to edit your host.
     // when code in these directories is changed, it is picked up by your functions
     "watchDirectories": [ "Shared" ],
     // Array of functions to load. Only functions in this list will be enabled.
+    // If not specified, all functions are enabled.
     "functions": [ "QueueProcessor", "GitHubWebHook" ]
     // Configuration settings for 'queue' triggers. (Optional)
     "queues": {
