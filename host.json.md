@@ -30,6 +30,9 @@ If you're running on Azure Functions, one of the easiest ways to edit your host.
       // The maximum interval in milliseconds between
       // queue polls. The default is 1 minute.
       "maxPollingInterval": 2000,
+      // The visibility timeout that will be applied to messages that fail processing
+      // (i.e. the time interval between retries)
+      "visibilityTimeout" : "00:00:10",
       // The number of queue messages to retrieve and process in
       // parallel (per job function). The default is 16 and the maximum is 32.
       "batchSize": 16,
