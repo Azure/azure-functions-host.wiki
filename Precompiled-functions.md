@@ -62,4 +62,6 @@ namespace PreCompiledFunctionSample
 
 With this approach, functions can be developed as a regular class library, using any .NET language. For the above sample, the function folder contained the `function.json` and the assembly file, `PreCompiledFunctionSample.dll`
 
-A sample project with the above function is available [here](https://github.com/fabiocav/azfunc-precompiled-sample)
+Here are some sample projects:
+- [azfunc-precompiled-sample](https://github.com/fabiocav/azfunc-precompiled-sample)
+- [FunctionsAsWebProject](https://github.com/lindydonna/FunctionsAsWebProject)
