@@ -6,7 +6,7 @@ If you already have a Function App, you can use the following steps to deploy yo
     - In VS, right click the WebJobs.Script.WebHost project and choose Publish
     - Select the existing **FileSystem** profile and click Publish. This will create the bits under `src\WebJobs.Script.WebHost\Publish\SiteExtension`
     - Zip up the SiteExtension folder to produce a Functions.Private.zip file
-- Go to the [Kudu Console](https://github.com/projectkudu/kudu/wiki/Kudu-console) for the Function App that you want to use your bits on. **Make sure you use a Function App on a regular App Service Plan (i.e. not Consumption), or it will not work.**
+- Go to the [Kudu Console](https://github.com/projectkudu/kudu/wiki/Kudu-console) for the Function App that you want to use your bits on. **Make sure you use a Function App on a regular App Service Plan (i.e. not Consumption), or it will not work.**  (You can determine this by looking at the WEBSITE_SKU environment variable in kudu. It should be "standard", not "dynamic". The functions.azure.com portal creates dynamic skus. You can create a standard sku via the Ibiza portal)
 - Drag and drop the Functions.Private.zip into the root of your Kudu Console. i.e. this should create `d:\home\SiteExtensions\Functions`
 - In the Kudu Process Explorer, kill the main site (the w3wp that doesn't say `scm`)
 
