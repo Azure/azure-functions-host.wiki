@@ -98,3 +98,7 @@ In HTTP triggered functions, a key management panel is available in the portal, 
 
 #### Key Management API
 To support programmatic key management, the host exposes a key management API. API documentation coming soon.
+
+## Throttling
+
+There are a few configuration knobs you can use to control throughput and concurrency for your http functions. By default, no throttles are in place - all requests that come to the Function App will be dispatched as in a normal Web App.
