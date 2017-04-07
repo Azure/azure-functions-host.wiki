@@ -101,4 +101,9 @@ To support programmatic key management, the host exposes a key management API. A
 
 ## Throttling
 
-There are a few configuration knobs you can use to control throughput and concurrency for your http functions. By default, no throttles are in place - all requests that come to the Function App will be dispatched as in a normal Web App.
+There are a few configuration knobs you can use to control throughput and concurrency for your http functions. By default, no throttles are in place - all requests that come to the Function App will be dispatched as in a normal Web App. Under extremely heavy load, depending on the details of your specific http functions you might find that request latencies start increasing to unacceptable levels, or you may notice other load issues based on other resources your functions use.
+
+To provide some control over this, the following host level configuration knobs can be used (specified via the `http` configuration section in host.json:
+
+- **maxQueueLength** - the maximum number of pending requests that will be queued up for processing. When this limit is exceeded, further requests will be rejected with a 429 "Too Busy" response. That allows callers to employ time based retry strategies, and also helps control request latencies. The default is unbounded.
+- **maxDegreeOfParallelism** - the maximum number of http functions that will be executed in parallel. This allows you to control concurrency, which can help you to manage resource utilization. For example, you might have an http function that uses a lot of system resources (memory/cpu/sockets) such that it causes issues when concurrency is too high. Or you might have a function that makes outbound requests to a 3rd party service, and those calls need to be rate limited. In these cases, applying a throttle here can help.  The default is unbounded.
