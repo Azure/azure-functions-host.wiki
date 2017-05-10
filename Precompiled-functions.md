@@ -25,6 +25,7 @@ In order to use precompiled functions, your `function.json` file must have the `
     "disabled": false
 }
 ```
+> **NOTE:** You can deploy your assembly to other locations and use a relative path from the function folder in your `scriptFile` path (e.g. `..\\bin\\PreCompiledFunctionSample.dll`)
 
 #### Sample function implementation
 
