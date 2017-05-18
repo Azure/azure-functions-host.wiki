@@ -17,7 +17,13 @@ If you're running on Azure Functions, one of the easiest ways to edit your host.
     "http": {
         // Defines the default route prefix that applies to all routes. Default is 'api'.
         // Use an empty string to remove the prefix.
-        "routePrefix": "api"
+        "routePrefix": "api",
+        // the maximum number of outstanding requests that will be held at any given time. The default is unbounded (-1).
+        "maxOutstandingRequests": 20,
+        // the maximum number of http functions that will be executed in parallel. The default is unbounded (-1).
+        "maxConcurrentRequests": 
+        // The default is false.
+        "dynamicThrottlesEnabled": false
     },
     // Set of shared code directories that should be monitored for changes to ensure that
     // when code in these directories is changed, it is picked up by your functions
