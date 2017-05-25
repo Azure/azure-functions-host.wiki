@@ -1,6 +1,6 @@
 #### NOTE: This feature is only available in Azure Functions versions above 1.0.10945
 
-In some scenarios, information about the currently running function, like the function directory or its name, are needed. Here is how you can access this information in different supported languages:
+In some scenarios, information about the currently running function, like the function directory or its name, are needed. Here is how you can access this information from your function code:
 
 ### .NET Languages (C#, F#, etc.)
 
