@@ -12,9 +12,20 @@ public static void Run(string myQueueItem, ILogger logger)
 ### Structured Logging
 The `ILogger` extensions allow you pass strings with placeholders that are made available to any registered `ILoggerProvider`. This allows a provider to write more detailed, queryable log data (rather than just a simple string). If you look at the example above, the line `logger.LogInformation("C# Queue trigger function processed: {myQueueItem}", myQueueItem)` is not passing a formatted string; rather it is passing a string and an object. Behind-the-scenes, the logger formats the string for you but also provides a dictionary that contains a key `message` with the value from the `myQueueItem` parameter.
 
-What this means for Functions is that the log message will be passed to Application Insights as a Trace message, with the placeholder dictionary added to the `customDimensions` field. The keys will be begin with `prop__` to prevent any collisions with values that the Functions host may add directly to `customDimensions`.
+What this means for Functions is that the log message will be passed to Application Insights as a Trace message, with the placeholder dictionary added to the `customDimensions` field. The keys will be begin with `prop__` to prevent any collisions with values that the Functions host may add directly to `customDimensions`. You can then query for these placeholders in [Application Insights Analytics](https://docs.microsoft.com/en-us/azure/application-insights/app-insights-analytics).
 
-***Note:** Application Insights support is still in Preview, so the exact shape of this data in Application Insights is still being discussed and may change before Application Insights support hits GA*.
+***Note:** Application Insights support is still in Preview, so the exact shape of this data in Application Insights is still being discussed and may change before Application Insights support hits GA.*
 
+```
+{
+  customDimensions: {
+    "prop__{OriginalFormat}":"C# Queue trigger function processed: {message}",
+    "Category":"Function",
+    "prop__message":"c9519cbf-b1e6-4b9b-bf24-cb7d10b1bb89"
+  }
+  // snipping other values
+}
+
+```
 
 
