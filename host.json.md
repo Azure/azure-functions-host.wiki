@@ -64,7 +64,9 @@ If you're running on Azure Functions, one of the easiest ways to edit your host.
       // The maximum event count received per receive loop. The default is 64.
       "maxBatchSize": 64,
       // The default PrefetchCount that will be used by the underlying EventProcessorHost.
-      "prefetchCount": 256
+      "prefetchCount": 256,
+      // The number of event batches to process before creating an EventHub cursor checkpoint.
+      "batchCheckpointFrequency": 1
     },
     // Configuration settings for logging/tracing behavior. (Optional)
     "tracing": {
