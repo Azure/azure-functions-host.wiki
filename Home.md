@@ -27,7 +27,7 @@ Since our test matrix if very large with all the various script languages we sup
 
 First, here are the things you need to set up to run everything:
 
-* **BASH**: Add an environment variable named **AzureWebJobs_BashPath** that points to the directory containing bash.exe. If you have GitHub installed, it should be in that bin dir
+* **BASH**: Add an environment variable named **AzureWebJobs_BashPath** that points to the directory containing bash.exe. If you have [GitHub for Windows](https://desktop.github.com/) installed, it should be in that bin dir (**For reference**, the bash version on Azure is `4.3.42(5)-release` earlier version may not work)
 * **Python**: You need to install Python, and add it to your PATH environment variable. Install the latest 3.x from https://www.python.org/downloads/windows/
 * **PHP**: You need to install PHP, and add it to your PATH environment variable. Install the Thread-safe version of PHP from http://windows.php.net/download/
 * **MobileTables**: If running the MobileTable samples, you will need to create a new Azure Mobile App and add an `Item` table with anonymous access. Then add an **AzureWebJobsMobileAppUri** and **AzureWebJobs_TestMobileUri** environment variables that contain the URI of your Mobile App.
