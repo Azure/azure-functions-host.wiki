@@ -2,6 +2,8 @@ In the root script directory, there should be a **host.json** metadata file that
 
 If you're running on Azure Functions, one of the easiest ways to edit your host.json is through App Service Editor. Simply navigate to `https://<yourfunctionappname>.scm.azurewebsites.net/dev/wwwroot/host.json` in your web browser.
 
+In addition to the below configuration settings, some things are configurable via App Settings / Environment variables. See [here](https://github.com/Azure/azure-webjobs-sdk-script/wiki/Configuration-Settings) for a list of those.
+
 **Important: even though the sample below has comments to explain the settings, comments are not valid in JSON, and you should exclude them in your actual `host.json`.**
 
 ```javascript
