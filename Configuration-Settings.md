@@ -4,4 +4,5 @@ In addition to host level settings that are [configurable via host.json](https:/
 * **FUNCTIONS_EXTENSION_VERSION** - this setting contains the version specifier governing the version of the Azure Functions runtime will be used. The default is `~1` which means always run with the latest version of the specified major version (in this case 1). This can also be set to a version string to pin the app to specific version (e.g. 1.0.12345).
 * **AzureWebJobs_TypeScriptPath** - path to the compiler used for TypeScript. This allows you to override the default if you need to.
 * **AzureWebJobsDotNetReleaseCompilation** - specifies whether to use Release mode when compiling .NET code. The default is Release mode. Set to "false" to force debug compilation.
-* **AzureWebJobsScriptRoot** - specifies the path to the root directory where Functions live (i.e. where the host.json and individual function folders live). When running in Azure, will default to "site\wwwroot".
+* **AzureWebJobsScriptRoot** - specifies the path to the root directory where Functions live (i.e. where the host.json and individual function folders live). When running in Azure, will default to `site\wwwroot`.
+* **APPINSIGHTS_INSTRUMENTATIONKEY** - specifies the Application Insights key if you're using App Insights
