@@ -1,1 +1,3 @@
 In addition to host level settings that are [configurable via host.json](https://github.com/Azure/azure-webjobs-sdk-script/wiki/host.json), there are also various things that you can configure using App Settings, which you can find on the Configure page in the Azure portal. When running locally, these same settings can be configured via environment variables.
+
+* AzureWebJobsDisableHomepage - set to `true` to disable the default landing page shown for the root of the Azure Functions site
