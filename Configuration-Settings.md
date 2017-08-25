@@ -2,9 +2,9 @@ In addition to host level settings that are [configurable via host.json](https:/
 
 | Name  | Default |  Description |
 |:---|---|----|
-|AzureWebJobsDisableHomepage | false  |  Set to "true" to disable the default landing page shown for the root of the Azure Functions site |
-|FUNCTIONS_EXTENSION_VERSION| ~1 | The version specifier governing the version of the Azure Functions runtime will be used. The default is `~1` which means always run with the latest version of the specified major version (in this case 1). This can also be set to a version string to pin the app to specific version (e.g. 1.0.12345).  |
-|AzureWebJobs_TypeScriptPath|   | Path to the compiler used for TypeScript. This allows you to override the default if you need to. |
-|AzureWebJobsDotNetReleaseCompilation|  `true` | Specifies whether to use Release mode when compiling .NET code. The default is Release mode. Set to "false" to force debug compilation.  |
-|AzureWebJobsScriptRoot| On Azure, `%HOME%\site\wwwroot`  | Specifies the path to the root directory where Functions live (i.e. where the host.json and individual function folders live). When running in Azure, will default to `%HOME%\site\wwwroot`. |
-|APPINSIGHTS_INSTRUMENTATIONKEY|   | Specifies the Application Insights key if you're using App Insights |
+|<sub>AzureWebJobsDisableHomepage</sub>| <sub>`false`</sub>|<sub>Set to "true" to disable the default landing page shown for the root of the Azure Functions site |
+|<sub>FUNCTIONS_EXTENSION_VERSION</sub>| <sub>~1</sub>|<sub>The version specifier governing the version of the Azure Functions runtime will be used. The default is `~1` which means always run with the latest version of the specified major version (in this case 1). This can also be set to a version string to pin the app to specific version (e.g. 1.0.12345).</sub>|
+|<sub>AzureWebJobs_TypeScriptPath</sub>|   |<sub>Path to the compiler used for TypeScript. This allows you to override the default if you need to.</sub>|
+| <sub>AzureWebJobsDotNetReleaseCompilation</sub>|  <sub>`true`</sub>|<sub>Specifies whether to use Release mode when compiling .NET code. The default is Release mode. Set to "false" to force debug compilation.  |
+|<sub>AzureWebJobsScriptRoot</sub>| <sub>On Azure, `%HOME%\site\wwwroot`</sub>|<sub>Specifies the path to the root directory where Functions live (i.e. where the host.json and individual function folders live). When running in Azure, will default to `%HOME%\site\wwwroot`.</sub>|
+|<sub>APPINSIGHTS_INSTRUMENTATIONKEY</sub>|   |<sub>Specifies the Application Insights key if you're using App Insights</sub>|
