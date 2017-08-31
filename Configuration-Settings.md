@@ -8,3 +8,4 @@ In addition to host level settings that are [configurable via host.json](https:/
 | <sub>AzureWebJobsDotNetReleaseCompilation</sub>|  <sub>`true`</sub>|<sub>Specifies whether to use Release mode when compiling .NET code. The default is Release mode. Set to "false" to force debug compilation.  |
 |<sub>AzureWebJobsScriptRoot</sub>| <sub>On Azure, `%HOME%\site\wwwroot`</sub>|<sub>Specifies the path to the root directory where Functions live (i.e. where the host.json and individual function folders live). When running in Azure, will default to `%HOME%\site\wwwroot`.</sub>|
 |<sub>APPINSIGHTS_INSTRUMENTATIONKEY</sub>|   |<sub>Specifies the Application Insights key if you're using App Insights</sub>|
+|<sub>WEBSITE_MAX_DYNAMIC_APPLICATION_SCALE_OUT</sub>|   |<sub>Set a maximum number of instances that a function app can scale to.</sub>|
