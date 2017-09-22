@@ -92,6 +92,34 @@ In addition to the below configuration settings, some things are configurable vi
       "lockAcquisitionTimeout": "00:01:00",
       // The interval between lock acquisition attempts
       "lockAcquisitionPollingInterval": "00:00:03"
+    },
+    "logger": {
+        // Filtering for logs written by an ILogger object.
+        "categoryFilter": {
+            "defaultLevel": "Information",
+            // Log level to filter all categories not specified under categoryLevels.
+            "categoryLevels": {
+            // Log level to filter for specific categories.
+                "Host": "Error",
+                // Example: Filter categories that begin with "Host" at Error level, except Host.Aggregator.
+                "Function": "Error",
+                // Example: Filter categories that begin with "Function" at Error level.
+                "Host.Aggregator": "Information"
+                // Example: Overrides the above "Host" item because the category is longer.
+            }
+        }
+    },
+    "aggregator": {
+        // How many function invocations are aggregated when calculating metrics for Application Insights. 
+        "batchSize": 1000,
+        "flushTimeout": "00:00:30"
+    },
+    "applicationInsights": {
+        "sampling": {
+          // Controls sampling feature in Application Insights
+          "isEnabled": true,
+          "maxTelemetryItemsPerSecond" : 5
+        }
     }
 }
 ```
