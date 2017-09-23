@@ -24,4 +24,4 @@ Some of the key issues are:
 - Package restore not fully functional and not yet supporting the correct framework target (package references will move from away the legacy `project.json` format. Please follow [this issue](https://github.com/Azure/azure-webjobs-sdk-script/issues/1928) to track this item)
 - Missing `HttpRequestMessage` extension methods from WebApi client packages (e.g. `GetQueryNameValuePairs`, `CreateResponse`). The assembly is not registered by default and the approach is to either reference the package or bind to `HttpRequest` instead.
 
-Additional issues currently tracked may be found here: https://github.com/Azure/azure-webjobs-sdk-script/issues?q=is%3Aopen+is%3Aissue+label%3A2.0
+Additional issues currently tracked may be found [here](https://github.com/Azure/azure-webjobs-sdk-script/issues?q=is%3Aopen+is%3Aissue+label%3A2.0)
