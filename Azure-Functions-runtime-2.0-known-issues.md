@@ -23,5 +23,7 @@ Some of the key issues are:
 - First request to function endpoint may result in a 404 ([#1944](https://github.com/Azure/azure-webjobs-sdk-script/issues/1944))
 - Package restore not fully functional and not yet supporting the correct framework target (package references will move from away the legacy `project.json` format. Please follow [this issue](https://github.com/Azure/azure-webjobs-sdk-script/issues/1928) to track this item)
 - Missing `HttpRequestMessage` extension methods from WebApi client packages (e.g. `GetQueryNameValuePairs`, `CreateResponse`). The assembly is not registered by default and the approach is to either reference the package or bind to `HttpRequest` instead.
+- Official support for Node.js version >= 8.4.0 only
+- azure-functions-core-tools may require `sudo npm i --unsafe-perm` for installation
 
 Additional issues currently tracked may be found [here](https://github.com/Azure/azure-webjobs-sdk-script/issues?q=is%3Aopen+is%3Aissue+label%3A2.0)
