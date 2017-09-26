@@ -25,5 +25,6 @@ Some of the key issues are:
 - Missing `HttpRequestMessage` extension methods from WebApi client packages (e.g. `GetQueryNameValuePairs`, `CreateResponse`). The assembly is not registered by default and the approach is to either reference the package or bind to `HttpRequest` instead.
 - Official support for Node.js version >= 8.4.0 only
 - azure-functions-core-tools may require `sudo npm i --unsafe-perm` for installation on osx / linux
+- `LoaderExceptions` errors when running the host locally with precompiled functions. This indicates that the host can't find the necessary assemblies for your bindings. As a workaround, add `<CopyNugetImplementations>true</CopyNugetImplementations>` and `<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>` to a property group in your `csproj` in order to copy the assemblies to the output folder.
 
 Additional issues currently tracked may be found [here](https://github.com/Azure/azure-webjobs-sdk-script/issues?q=is%3Aopen+is%3Aissue+label%3A2.0)
