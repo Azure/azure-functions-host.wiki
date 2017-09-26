@@ -26,5 +26,6 @@ Some of the key issues are:
 - Official support for Node.js version >= 8.4.0 only
 - azure-functions-core-tools may require `sudo npm i --unsafe-perm` for installation on osx / linux
 - `LoaderExceptions` errors when running the host locally with precompiled functions. This indicates that the host can't find the necessary assemblies for your bindings. As a workaround, add `<CopyNugetImplementations>true</CopyNugetImplementations>` and `<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>` to a property group in your `csproj` in order to copy the assemblies to the output folder.
+- Throttling and the configuration options documented [here](https://github.com/Azure/azure-webjobs-sdk-script/wiki/Http-Functions#throttling) are not currently supported. ([#1953](https://github.com/Azure/azure-webjobs-sdk-script/issues/1953))
 
 Additional issues currently tracked may be found [here](https://github.com/Azure/azure-webjobs-sdk-script/issues?q=is%3Aopen+is%3Aissue+label%3A2.0)
