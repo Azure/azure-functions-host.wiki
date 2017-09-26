@@ -25,8 +25,8 @@ Some of the key issues are:
 - Missing `HttpRequestMessage` extension methods from WebApi client packages (e.g. `GetQueryNameValuePairs`, `CreateResponse`). The assembly is not registered by default and the approach is to either reference the package or bind to `HttpRequest` instead.
 - Official support for Node.js version >= 8.4.0 only
 - azure-functions-core-tools may require `sudo npm i --unsafe-perm` for installation on osx / linux
-- `LoaderExceptions` errors when running the host locally with precompiled functions. Add `<PackageReference Include="Microsoft.NET.Sdk.Functions" Version="1.0.4" />` to your csproj, see [#230](https://github.com/Azure/azure-functions-cli/issues/230#issuecomment-332333995)
+- `LoaderExceptions` errors when running the host locally with precompiled functions. Add `<PackageReference Include="Microsoft.NET.Sdk.Functions" Version="1.0.4" />` to your csproj, see ([#230](https://github.com/Azure/azure-functions-cli/issues/230#issuecomment-332333995))
 - Throttling and the configuration options documented [here](https://github.com/Azure/azure-webjobs-sdk-script/wiki/Http-Functions#throttling) are not currently supported. ([#1953](https://github.com/Azure/azure-webjobs-sdk-script/issues/1953))
-- 'unable to determine entry point' when using funcpack, see [#254](https://github.com/Azure/azure-functions-cli/issues/254)
+- 'unable to determine entry point' when using funcpack, see ([#254](https://github.com/Azure/azure-functions-cli/issues/254))
 
 Additional issues currently tracked may be found [here](https://github.com/Azure/azure-webjobs-sdk-script/issues?q=is%3Aopen+is%3Aissue+label%3A2.0)
