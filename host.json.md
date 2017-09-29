@@ -1,4 +1,4 @@
-> **Note: For the most complete and up-to-date information about host.json, see [the host.json reference on docs.microsoft.com](https://docs.microsoft.com/azure/azure-functions/functions-host-json).**
+> **Note: This page is no longer being updated, as it has been replaced by [the host.json page on docs.microsoft.com](https://docs.microsoft.com/azure/azure-functions/functions-host-json).**
 
 In the root script directory, there should be a **host.json** metadata file that contains the global configuration options affecting all functions. The Script runtime will map these settings into their corresponding WebHobs SDK JobHostConfiguration settings when initializing the host.
 
