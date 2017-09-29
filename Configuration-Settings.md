@@ -1,4 +1,4 @@
-> **Note: For the most complete and up-to-date information about app settings, see [the app settings reference on docs.microsoft.com](https://docs.microsoft.com/azure/azure-functions/functions-app-settings).**
+> **Note: This page is no longer being updated, as it has been replaced by [the app settings page on docs.microsoft.com](https://docs.microsoft.com/azure/azure-functions/functions-app-settings).**
 
 In addition to host level settings that are [configurable via host.json](https://github.com/Azure/azure-webjobs-sdk-script/wiki/host.json), there are also various things that you can configure via App Settings, which you can find on the Configure page in the Azure portal. When running locally, these same settings can be configured via environment variables.
 
