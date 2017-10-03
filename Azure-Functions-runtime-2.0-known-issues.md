@@ -28,5 +28,6 @@ Some of the key issues are:
 - `LoaderExceptions` errors when running the host locally with precompiled functions. Add `<PackageReference Include="Microsoft.NET.Sdk.Functions" Version="1.0.4" />` to your csproj, see ([#230](https://github.com/Azure/azure-functions-cli/issues/230#issuecomment-332333995))
 - Throttling and the configuration options documented [here](https://github.com/Azure/azure-webjobs-sdk-script/wiki/Http-Functions#throttling) are not currently supported. ([#1953](https://github.com/Azure/azure-webjobs-sdk-script/issues/1953))
 - 'unable to determine entry point' when using funcpack, see ([#254](https://github.com/Azure/azure-functions-cli/issues/254))
+- Path casing issue causes a failure to load the worker module on Linux. See [this issue](https://github.com/Azure/azure-functions-cli/issues/270) for a workaround.
 
 Additional issues currently tracked may be found [here](https://github.com/Azure/azure-webjobs-sdk-script/issues?q=is%3Aopen+is%3Aissue+label%3A2.0)
