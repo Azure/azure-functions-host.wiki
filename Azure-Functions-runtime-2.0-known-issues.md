@@ -12,6 +12,7 @@ Features that have not yet been migrated to Azure Functions 2.0
   - Timer trigger
   - Blob storage trigger, input and output bindings
   - Table storage input and output bindings
+  - Storage Queue trigger and output bindings
 - Supported languages limited to:
     - .NET Languages using the pre-compiled and scripted (C# and F#) models
     - JavaScript (Node.js, no automatic Typescript compilation)
