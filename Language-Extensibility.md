@@ -1,6 +1,10 @@
 ## Language Extensibility 
 In order to bring Language Extensibility to functions, we've split the functions runtime into the host (which manages function events), and language worker processes (which runs user functions for a given language). These two pieces communicate using `gRPC` as a messaging layer.
 
+### Language Worker Implementations
+  - https://github.com/Azure/azure-functions-nodejs-worker
+  - https://github.com/Azure/azure-functions-java-worker
+
 ### IWorkerProvider
 We require a small amount of C# code in order to create a language worker. In particular, the `IWorkerProvider` interface must be implemented by a language worker. This provides the host with:
 1. A static description of the worker (what language is supported, what file extensions are supported)
@@ -41,33 +45,10 @@ service FunctionRpc {
 }
 ```
 
-At it's core, the language worker needs to handle this event stream
-
-```js
-eventStream.on('data', (msg) => {
-      let event = <string>msg.content;
-      let eventHandler = (<any>this)[event];
-      if (eventHandler) {
-        eventHandler.apply(this, [msg.requestId, msg[event]]);
-      } else {
-        console.error(`Worker ${workerId} had no handler for message '${event}'`)
-      }
-    });
-...
-  public workerInitRequest(requestId: string, msg: rpc.WorkerInitRequest) {
-    this._eventStream.write({
-      requestId: requestId,
-      workerInitResponse: {
-        result: {
-          status: Status.Success
-        }
-      }
-    });
-  }
-```
-
 ### Protobuf Contract
 Every message that crosses the channel is a `StreamingMessage`, which contains a request id and a `content` union that contains one sub-message.
+
+This contract lives here: https://github.com/Azure/azure-webjobs-sdk-script/blob/dev/src/WebJobs.Script.Grpc/Proto/FunctionRpc.proto
 
 ```
 message StreamingMessage {
@@ -100,10 +81,43 @@ message StreamingMessage {
 }
 ```
 
-### Lifecycle
+### Implementing a Language Worker
 
-1. Host start
-2. If  discover which functions exist via `function.json`
-2. 
+At it's core, the language worker needs to provide event handlers for streaming messages. Here's an example in node:
+
+```js
+eventStream.on('data', (msg) => {
+      let event = <string>msg.content;       // find the type of streaming message
+      let eventHandler = (<any>this)[event]; // find the handler on the class for the streaming message type
+      if (eventHandler) {
+        eventHandler.apply(this, [msg.requestId, msg[event]]);  // invoke the handler with the id and message
+      } else {
+        console.error(`Worker ${workerId} had no handler for message '${event}'`)
+      }
+    });
+...
+  // example of a streaming message handler for workerInitRequest
+  public workerInitRequest(requestId: string, msg: rpc.WorkerInitRequest) {
+    // nothing to be done, so write the workerInitResponse back to the stream
+    this._eventStream.write({
+      requestId: requestId,
+      workerInitResponse: {
+        result: {
+          status: Status.Success
+        }
+      }
+    });
+  }
+```
+
+More message handler implementations here: https://github.com/Azure/azure-functions-nodejs-worker/blob/dev/src/WorkerChannel.ts
+
+### Host/Worker Lifecycle
+
+1. Start Host
 2. Start `gRPC` server
-3. 
+3. For each function, create a language worker process (via `IWorkerProvider`) if necessary. One process per language.
+4. `StartStream` - Worker connects to Host `gRPC` server
+5. `WorkerInitRequest`, `WorkerInitResponse` - Host and Worker exchange version info & capabilities
+6. `FunctionLoadRequest`, `FunctionLoadResponse` - Host sends Worker function metadata, Worker loads function
+7. `InvocationRequest`, `InvocationResponse` - Host sends function id, binding data, parameters, Worker response with function result
