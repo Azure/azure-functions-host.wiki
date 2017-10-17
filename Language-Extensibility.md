@@ -35,6 +35,25 @@ By convention, these artifacts are placed in `<functions-host-dir>/<output-dir>/
 
 Currently, these `IWorkerProviders` are built and deployed with the functions host. However, we would like to use the BYOB extensions mechanism to load custom language workers in order to decouple from the host.
 
+### Worker Configuration Conventions
+We are using `Microsoft.Extensions.Configuration` in order to handle the worker configuration.
+
+```
+{
+  workers: {
+    node: {
+      path:  <path to worker> // dist/src/nodejsWorker.js
+      debug: <debugging port> // 5858
+      ... other worker specific settings
+    }
+  }
+}
+```
+
+This allows the above json configuration, as well as:
+  - Command line, `/workers:node:debug=2020`
+  - Environment variable, `$env:WORKERS__NODE__PATH = "d:/git/worker/worker.js"`
+
 ### gRPC Contract
 For `gRPC`, we currently have one call which creates a duplex stream of `StreamingMessages`, which are the protobuf messages defined below. All messages between host and worker flow across this bi-directional stream. 
 The host runs the `gRPC` server, and the language worker processes act as clients.
