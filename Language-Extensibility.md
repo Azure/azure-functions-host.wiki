@@ -112,7 +112,7 @@ eventStream.on('data', (msg) => {
 
 More message handler implementations here: https://github.com/Azure/azure-functions-nodejs-worker/blob/dev/src/WorkerChannel.ts
 
-### Host/Worker Lifecycle
+### Basic Host/Worker Lifecycle
 
 1. Start Host
 2. Start `gRPC` server
