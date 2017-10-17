@@ -36,7 +36,7 @@ By convention, these artifacts are placed in `<functions-host-dir>/<output-dir>/
 Currently, these `IWorkerProviders` are built and deployed with the functions host. However, we would like to use the BYOB extensions mechanism to load custom language workers in order to decouple from the host.
 
 ### Worker Configuration Conventions
-We are using `Microsoft.Extensions.Configuration` in order to handle the worker configuration.
+We are using [`Microsoft.Extensions.Configuration`](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration?tabs=basicconfiguration) in order to handle the worker configuration. Here's some sample configuration for node.
 
 ```
 {
@@ -50,7 +50,7 @@ We are using `Microsoft.Extensions.Configuration` in order to handle the worker 
 }
 ```
 
-This allows the above json configuration, as well as:
+This allows the above json configuration, as well as configuration via:
   - Command line, `/workers:node:debug=2020`
   - Environment variable, `$env:WORKERS__NODE__PATH = "d:/git/worker/worker.js"`
 
