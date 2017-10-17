@@ -116,7 +116,7 @@ More message handler implementations here: https://github.com/Azure/azure-functi
 
 1. Start Host
 2. Start `gRPC` server
-3. For each function, Host creates a language worker process (via `IWorkerProvider`) if necessary. One process per language.
+3. For each function, Host creates a Worker (via `IWorkerProvider`) if necessary. One Worker process per language.
 4. `StartStream` - Worker connects to Host `gRPC` server
 5. `WorkerInitRequest`, `WorkerInitResponse` - Host and Worker exchange version info & capabilities
 6. `FunctionLoadRequest`, `FunctionLoadResponse` - Host sends Worker function metadata, Worker loads function
