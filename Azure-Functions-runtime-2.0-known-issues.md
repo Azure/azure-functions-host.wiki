@@ -19,6 +19,7 @@ Features that have not yet been migrated to Azure Functions 2.0
     - Java
 - Open API/Swagger for functions
 - Provider WebHooks support (e.g. first class GitHub, Slack, Azure Events)
+- Some bindings have not yet been updated: [Service Bus](https://github.com/azure/azure-webjobs-sdk/issues/1329)
 ### Known Issues
 Some of the key issues are:
 - First request to function endpoint may result in a 404 ([#1944](https://github.com/Azure/azure-webjobs-sdk-script/issues/1944))
