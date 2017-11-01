@@ -70,7 +70,7 @@ The general flow for making a change to the script host is:
 5. ⬆️ Push your changes to your fork (`git push me my-change`)
 6. 💌 Open a PR to the dev branch
 7. 📢 Address feedback and make sure tests pass (yes even if it's an "unrelated" test failure)
-8. 📦 [Rebase](https://git-scm.com/docs/git-rebase) your changes into a meaningful commits (`git rebase`)
+8. 📦 [Rebase](https://git-scm.com/docs/git-rebase) your changes into a meaningful commits (`git rebase -i HEAD~N` where `N` is commits you want to squash)
 9. :shipit: Rebase and merge (This will be done for you if you don't have contributor access)
 10. ✂️ Delete your branch (optional)
 
