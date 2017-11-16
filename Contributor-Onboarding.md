@@ -77,5 +77,5 @@ The general flow for making a change to the script host is:
 ## Getting help
 
  - Leave comments on your PR and @ people for attention
- - @azurefunctionsteam on twitter
+ - [@AzureFunctions](https://twitter.com/AzureFunctions) on twitter
  - (MSFT Internal only) Functions Dev teams channel & email
