@@ -35,7 +35,7 @@ First, here are the things you need to set up to run everything:
 * **EventHubs**  See https://github.com/Azure/azure-webjobs-sdk/wiki/EventHub-support for details on EventHub integration.   1) create an event hub. 2) create send and receive rules in the portal. This will produce connection strings.  3) Set environment variables **AzureWebJobsEventHubPath**, **AzureWebJobsEventHubSender** , and **AzureWebJobsEventHubReceiver** to point to the hub. 
 * **NotificationHub**: To run the NotificationHub samples, you'll need to create MobileApp and setup for push notifications following instructions at:  https://azure.microsoft.com/en-us/documentation/articles/app-service-mobile-windows-store-dotnet-get-started-push/, then add following environment variables 
     * **AzureWebJobsNotificationHubsConnectionString**: Environment variable with the connection string to your NotificationHubs. Same as **MS_NotificationHubConnectionString**. This can be found in the Azure portal MobileApp's Application settings. 
-    * **AzureWebJobsNotificationHubName**: Environment variable with the name of your NotificationHub. Same as **MS_NotificationHubName**. This can be found in the Azure portal MobileApp's Application settings.
+    * **AzureWebJobsNotificationHubName**: Environment variable with the name of your NotificationHub. Same as **MS_NotificationHubName**. This can be found in the Azure portal Mobile App's Application settings.
 * **Dropbox**: Add **AzureWebJobsDropBox** with `UseLocalFileSystem=true;Path=C:\Users\<user>\AppData\Local\Temp\DropBox`
 * **Dashboard**: Add **AzureWebJobsStorage** and **AzureWebJobsDashboard** with your storage account connection string
 * **ServiceBus**: Add **AzureWebJobsServiceBus** with your service bus connection string
