@@ -36,7 +36,6 @@ First, here are the things you need to set up to run everything:
     * **AzureWebJobsEventHubSender**: Environment variable with the connection string from your newly generated policy.
     * **AzureWebJobsEventHubReceiver**: Same as above.
     * **AzureWebJobsEventHubPath**: The name of your event hub entity (example: testhub).
-See https://github.com/Azure/azure-webjobs-sdk/wiki/EventHub-support for further details on EventHub integration.
 * **NotificationHub**: To run the NotificationHub samples, create an Azure Mobile App and set it up for push notifications following instructions at:  https://azure.microsoft.com/en-us/documentation/articles/app-service-mobile-windows-store-dotnet-get-started-push/, then add following environment variables 
     * **AzureWebJobsNotificationHubsConnectionString**: Environment variable with the connection string to your NotificationHubs. Same as **MS_NotificationHubConnectionString**. This can be found in the Azure portal MobileApp's Application settings. 
     * **AzureWebJobsNotificationHubName**: Environment variable with the name of your NotificationHub. Same as **MS_NotificationHubName**. This can be found in the Azure portal Mobile App's Application settings.
