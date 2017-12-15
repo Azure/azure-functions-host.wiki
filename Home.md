@@ -27,6 +27,7 @@ Since our test matrix if very large with all the various script languages we sup
 
 First, here are the things you need to set up to run everything:
 
+* **Dashboard**: Add **AzureWebJobsStorage** and **AzureWebJobsDashboard** with your storage account connection string
 * **BASH**: Add a system environment variable named **AzureWebJobs_BashPath** that points to the directory containing bash.exe. If you have [GitHub for Windows](https://desktop.github.com/) installed, it should be in that bin dir (**For reference**, the bash version on Azure is `4.3.42(5)-release` earlier version may not work)
 * **Python**: To run Python functions, install Python and add it to your PATH environment variable. You can install the latest 3.x from https://www.python.org/downloads/windows/
 * **PHP**: To run PHP functions, install PHP and add it to your PATH environment variable. Install the Thread-safe version of PHP from http://windows.php.net/download/
@@ -40,7 +41,6 @@ First, here are the things you need to set up to run everything:
     * **AzureWebJobsNotificationHubsConnectionString**: Environment variable with the connection string to your NotificationHubs. Same as **MS_NotificationHubConnectionString**. This can be found in the Azure portal MobileApp's Application settings. 
     * **AzureWebJobsNotificationHubName**: Environment variable with the name of your NotificationHub. Same as **MS_NotificationHubName**. This can be found in the Azure portal Mobile App's Application settings.
 * **Dropbox**: Add **AzureWebJobsDropBox** with `UseLocalFileSystem=true;Path=C:\Users\<user>\AppData\Local\Temp\DropBox`
-* **Dashboard**: Add **AzureWebJobsStorage** and **AzureWebJobsDashboard** with your storage account connection string
 * **ServiceBus**: Add **AzureWebJobsServiceBus** with your service bus connection string
 
 When running the samples you'll see output in the Console window, but it's recommended that you also open the WebJobs **Dashboard** to view your invocations. You can also use the Dashboard to replay/run functions, etc. To run the samples:
