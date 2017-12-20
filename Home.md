@@ -43,14 +43,18 @@ First, here are the things you need to set up to run everything:
 * **Dropbox**: Add **AzureWebJobsDropBox** with `UseLocalFileSystem=true;Path=C:\Users\<user>\AppData\Local\Temp\DropBox`
 * **ServiceBus**: Add **AzureWebJobsServiceBus** with your service bus connection string
 
-When running the samples you'll see output in the Console window, but it's recommended that you also open the WebJobs **Dashboard** to view your invocations. You can also use the Dashboard to replay/run functions, etc. To run the samples:
+When running the samples you'll see output in the Console window, but it's recommended that you also open the WebJobs **Dashboard** to view your invocations. You can also use the Dashboard to replay/run functions, etc. To run the samples, you can use **WebJobs.Script.Host** or **WebJobs.Script.WebHost**. WebJobs.Script.WebHost is useful if you want to test WebHook samples (more details below).
 
-* set **WebJobs.Script.Host** as the startup project
-* make sure you've set up your **AzureWebJobsStorage** and **AzureWebJobsDashboard** connection strings either as app.config connection strings, or as environment variables
-* the ServiceBus sample also requires you to configure your **AzureWebJobsServiceBus** connection string
-* Point the host to the sample script directory by opening the project settings and in the Debug\"Start Options" section add the command line argument **..\\..\\..\\..\\sample**
-* F5 to run
-* you can also use **WebJobs.Script.WebHost** project as the startup, for example if you want to test WebHook samples (more details below). In that case, you'll also need to set the **AzureWebJobsScriptRoot** environment variable to the full path to the function samples directory.
+* To use samples with **WebJobs.Script.Host** as the startup project:
+    * Make sure you've set up your **AzureWebJobsStorage** and **AzureWebJobsDashboard** connection strings either as app.config connection strings, or as environment variables
+    * The ServiceBus sample also requires you to configure your **AzureWebJobsServiceBus** connection string
+    * Point the host to the sample script directory by opening the project settings and in the Debug\"Start Options" section add the command line argument **..\\..\\..\\..\\sample**
+    * F5 to run
+
+* To use samples with **WebJobs.Script.WebHost** as the startup project:
+    * Set the **AzureWebJobsScriptRoot** environment variable to the full path to the function samples directory.
+    * Set any necessary environment variables to run your sample functions (see above).
+    * F5 to run
 
 If you don't want to set up all the languages, you can do one of the following:
 
