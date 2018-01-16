@@ -17,3 +17,8 @@ All built-in Azure Functions bindings have adopted this model and (with the exce
 
 Initially, JavaScript and Java are taking advantage of this new model. Azure Functions 1.0 experimental languages have been removed and will also use this model when support is added (based on demand and feasibility).
 
+Currently, the following languages are supported in version 2.0 of the runtime:
+* C# (pre-compiled and scripting)
+* F# (pre-compiled)
+* JavaScript
+* Java (preview)
