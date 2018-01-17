@@ -1,10 +1,10 @@
 The **Host Health Monitor** feature of the Functions Runtime monitors various VM [sandbox](https://github.com/projectkudu/kudu/wiki/Azure-Web-App-sandbox) imposed performance counters. The goal is to temporarily stop the host from doing more work when thresholds for any of the counters are about to be exceeded. This allows the host to avoid hitting hard sandbox limits which would cause a hard shutdown, and also allows the host to gracefully complete in-progress work while waiting for the counters to return to normal limits. The performance counters currently monitored are:
 
-- **Connections** : Number of outbound connections. Limit is 300.
-- **Threads** : Number of threads. Limit is 512.
-- **Processes**: Number of child processes. Limit is 32.
-- **NamedPipes**: Number of named pipes. Limit is 128.
-- **Sections**: Number of sections. Limit is 256.
+- **Connections** : Number of outbound connections (limit is 300).
+- **Threads** : Number of threads (limit is 512).
+- **Processes**: Number of child processes (limit is 32).
+- **NamedPipes**: Number of named pipes (limit is 128).
+- **Sections**: Number of sections (limit is 256).
 
 Note that the limits above are the hard limits enforced by the sandbox. The actual thresholds used by the monitor are a percentage of these maximums (default is 0.80). When one or more counters are nearing their thresholds, the host will be stopped until the counter values return to normal. The Web App continues to run, but internally the host has been stopped. If the Function App is scaled out to multiple instances, other instances will continue to run and pick up the workload. Once the counter values return to normal, the host will start processing work again automatically. If after waiting for a while the counter values do not recover, the App Domain will be recycled in an attempt to recover.
 
@@ -22,7 +22,7 @@ The feature is currently only active on **Consumption** plan, where these sandbo
 }
 ```
 
-If your Function App is hitting these thresholds, you'll see errors like "Host thresholds exceeded: [Connections]" being logged, where the brackets will show the set of counters exceeded. If this is happening often, the offending function(s) will need to be examined, to ensure that they're using resources appropriately and are throttled correctly.
+If your Function App is hitting these thresholds, you'll see errors like **"Host thresholds exceeded: [Connections]"** being logged, where the brackets will show the set of counters exceeded. If this is happening often, the offending function(s) will need to be examined, to ensure that they're using resources appropriately and are throttled correctly. E.g. is your function code opening up a large/unbounded number of outgoing connections?
 
 Description of settings:
 
