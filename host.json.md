@@ -122,6 +122,14 @@ In addition to the below configuration settings, some things are configurable vi
           "isEnabled": true,
           "maxTelemetryItemsPerSecond" : 5
         }
+    },
+    // See https://github.com/Azure/azure-webjobs-sdk-script/wiki/Host-Health-Monitor
+    "healthMonitor": {
+        "enabled": true,
+        "healthCheckInterval": "00:00:10",
+        "healthCheckWindow": "00:02:00",
+        "healthCheckThreshold": 6,
+        "counterThreshold": 0.80
     }
 }
 ```
