@@ -22,10 +22,12 @@ The feature is currently only active on **Consumption** plan, where these sandbo
 }
 ```
 
+If your Function App is hitting these thresholds, you'll see errors like "Host thresholds exceeded: [Connections]" being logged, where the brackets will show the set of counters exceeded. If this is happening often, the offending function(s) will need to be examined, to ensure that they're using resources appropriately and are throttled correctly.
+
 Description of settings:
 
-- **enabled**: Whether the feature is enabled. Default is `true`.
+- `enabled`: Whether the feature is enabled. Default is `true`.
 - `healthCheckInterval`: The time interval between the periodic background health checks. Default is 10 seconds.
-- healthCheckWindow: A sliding time window used in conjunction with the `healthCheckThreshold` setting (see below).
-- healthCheckThreshold: Maximum number of times the health check can fail before a host recycle is initiated.
-- counterThreshold: The threshold at which a performance counter will be considered unhealthy. Default is 0.80.
+- `healthCheckWindow`: A sliding time window used in conjunction with the `healthCheckThreshold` setting (see below).
+- `healthCheckThreshold`: Maximum number of times the health check can fail before a host recycle is initiated.
+- `counterThreshold`: The threshold at which a performance counter will be considered unhealthy. Default is 0.80.
