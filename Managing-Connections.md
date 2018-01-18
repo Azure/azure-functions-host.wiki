@@ -35,6 +35,8 @@ public static async Task Run(string input)
 The [DocumentClient perfomance tips](https://docs.microsoft.com/en-us/azure/cosmos-db/performance-tips#sdk-usage) includes the recommendation to:
 > Use a singleton Azure Cosmos DB client for the lifetime of your application.
 
+See also: [Azure Cosmos DB + Functions Cookbook— static client](https://medium.com/@Ealsur/azure-cosmos-db-functions-cookbook-static-client-874072aef28e)
+
 This `DocumentClient` example shows one pattern you can use for initializing your static client in a function.
 
 ```
