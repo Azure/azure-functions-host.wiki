@@ -68,8 +68,7 @@ TimerTrigger Example:
     {
       "type": "timerTrigger",
       "direction": "in",
-      "schedule": "*/15 * * * * *",
-      "runOnStartup": true
+      "schedule": "*/15 * * * * *"
     }
   ]
 }
@@ -154,8 +153,7 @@ In addition to binding level config, there is also **function level config** tha
     {
       "type": "timerTrigger",
       "direction": "in",
-      "schedule": "0 0 */5 * * *",
-      "runOnStartup": true
+      "schedule": "0 0 */5 * * *"
     }
   ]
 }
