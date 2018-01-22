@@ -51,10 +51,10 @@ In addition to the below configuration settings, some things are configurable vi
       "maxDequeueCount": 5,
       // The threshold at which a new batch of messages will be fetched.
       // The default is batchSize/2. Increasing this value will increase the
-      // level of concurrency and therefore throughput. E.g. if set to 80,
-      // new batches of messages will be pulled until the number of messages
-      // being processed is greater than this threshold. When the number dips
-      // below this threshold, new batches will be fetched.
+      // level of concurrency and therefore throughput. New batches of messages
+      // will be pulled until the number of messages being processed is greater
+      // than this threshold. When the number dips below this threshold, new
+      // batches will be fetched.
       "newBatchThreshold": 8
     },
     // Configuration settings for 'serviceBus' triggers. (Optional)
