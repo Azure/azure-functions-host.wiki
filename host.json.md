@@ -12,7 +12,7 @@ In addition to the below configuration settings, some things are configurable vi
 {
     // The unique ID for this job host. Can be a lower case GUID
     // with dashes removed. When running in Azure Functions, an explicit id
-    // should generally **NOT** be set, in which case one gets generated automatically.
+    // should generally NOT be set, in which case one gets generated automatically.
     "id": "9f4ea53c5136457d883d685e57164f08",
     // Value indicating the timeout duration for all functions.
     // In Dynamic SKUs, the valid range is from 1 second to 10 minutes and the default value is 5 minutes.
