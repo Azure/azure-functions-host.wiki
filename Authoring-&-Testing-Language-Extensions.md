@@ -52,9 +52,7 @@ To learn about how the worker should behave and initiate the gRPC connection, pl
 
 - [dotnet 2.1.2](https://github.com/dotnet/core/blob/master/release-notes/download-archives/2.1.2-sdk-download.md)
 - whatever framework you're using on `PATH` (i.e. python)
-- download latest "Functions.Private.xxx.zip" from `engineering/generic-language-worker` branch (should be [here](https://ci.appveyor.com/project/appsvc/azure-webjobs-sdk-script-y8o14/build/2.0.11497-hoyswall/artifacts))
-    - You can alternative run everything from source code. Instructions for that are [here](https://github.com/Azure/azure-webjobs-sdk-script/wiki/Contributor-Onboarding).
-    - be sure to unzip it somewhere you'll find it
+- download latest "Functions.Private.xxx.zip" from `dev`
 - your implementation of the language worker
 - a sample Function App project to run
 
