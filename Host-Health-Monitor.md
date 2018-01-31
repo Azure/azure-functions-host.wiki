@@ -4,7 +4,7 @@ The **Host Health Monitor** feature of the Functions Runtime monitors various VM
 - **Threads** : Number of threads (limit is 512).
 - **Processes**: Number of child processes (limit is 32).
 - **NamedPipes**: Number of named pipes (limit is 128).
-- **Sections**: Number of sections (limit is 256).
+- **Sections**: Related to file create operations. The underlying resource is [Named Shared Memory](https://msdn.microsoft.com/en-us/library/windows/desktop/aa366551(v=vs.85).aspx) sections created by [CreateFileMapping](https://msdn.microsoft.com/en-us/library/windows/desktop/aa366551(v=vs.85).aspx) calls. (limit is 256).
 
 Note that the limits above are the hard limits enforced by the sandbox. The actual thresholds used by the monitor are a percentage of these maximums (default is 0.80). When one or more counters are nearing their thresholds, the host will be stopped until the counter values return to normal. The Web App continues to run, but internally the host has been stopped, and no new functions will be run. If the Function App is scaled out to multiple instances, other instances will continue to run and pick up the workload. Once the counter values return to normal, the host will start processing work again automatically. If after waiting for a while the counter values do not recover, the App Domain will be recycled in an attempt to recover.
 
