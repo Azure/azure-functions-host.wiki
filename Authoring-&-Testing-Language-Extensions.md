@@ -67,6 +67,19 @@ Arguments is an array of strings that is can be used to specify additional argum
 
 ## Logs
 
-- Some logs will show up in your stdout, but most end up in log files that are under `$TEMP/Functions/`
+- Logs default to file system. To see them in stdout, set `host:logger:consoleLoggingMode` to `always`.
 - Host logs (which will tell you if there was a problem with your config/etc.) are under `Host`
 - worker logs are under `Worker` and your `Language` property in your config will determine the directory name
+- If you want full verbosity for the logs, be sure to use a `host.json` that looks something like:
+```json
+{
+    "logger": {
+        // Filtering for logs written by an ILogger object.
+        "defaultLevel": "Trace",
+        "categoryLevels": {
+            "Worker": "Trace"
+        },
+        "fileLoggingMode": "always"
+    }
+}
+```
