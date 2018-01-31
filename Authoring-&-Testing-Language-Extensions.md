@@ -44,6 +44,8 @@ Description has 4 arguments that are used to determine when to use your language
 
 Arguments is an array of strings that is can be used to specify additional arguments after the filename
 
+To learn about how the worker should behave and initiate the gRPC connection, please refer to [this](https://github.com/Azure/azure-webjobs-sdk-script/wiki/Language-Extensibility) document.
+
 # Testing
 
 ## Dependencies
