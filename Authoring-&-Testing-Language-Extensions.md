@@ -1,4 +1,4 @@
-🔥 🚧 This article is a work in progress. The instructions will change frequently, so please check back if you have any issues. 🚧 🔥 
+V2 only. This does not apply to V1.
 
 # Authoring config driven language provider
 
