@@ -4,6 +4,7 @@ In order to bring Language Extensibility to functions, we've split the functions
 ### Language Worker Implementations
   - https://github.com/Azure/azure-functions-nodejs-worker
   - https://github.com/Azure/azure-functions-java-worker
+  - https://github.com/Azure/azure-functions-python-worker
 
 ### IWorkerProvider
 We require a small amount of C# code in order to create a language worker. In particular, the `IWorkerProvider` interface must be implemented by a language worker. This provides the host with:
