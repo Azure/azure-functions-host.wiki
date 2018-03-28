@@ -16,7 +16,7 @@ In addition to the below configuration settings, some things are configurable vi
     "id": "9f4ea53c5136457d883d685e57164f08",
     // Value indicating the timeout duration for all functions.
     // In Dynamic SKUs, the valid range is from 1 second to 10 minutes and the default value is 5 minutes.
-    // In Paid SKUs there is no limit and the default value is null (indicating no timeout).
+    // In Paid SKUs there is no limit and the default is no timeout.
     "functionTimeout": "00:05:00",
     // Configuration settings for 'http' triggers. (Optional)
     "http": {
