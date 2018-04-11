@@ -11,6 +11,7 @@ With this additional parameter in place, the runtime will automatically provide 
 | InvocationId| Guid | Provides the invocation ID, uniquely identifying the current invocation|
 |FunctionName|  String    |Provides the name of the current function (e.g. HttpTrigger1)|
 |FunctionDirectory|String|Provides the current function directory (e.g. when running on Azure, `d:\home\site\wwwroot\HttpTrigger1`)|
+|FunctionAppDirectory|String|Points to the root directory of the function app (e.g. when running on Azure, `d:\home\site\wwwroot`)|
 
 Here's an example of a C# function that uses the `ExecutionContext` to return the Invocation ID when executed:
 
