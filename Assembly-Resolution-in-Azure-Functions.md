@@ -4,7 +4,7 @@ In the following sections, we dive into the details of how things work today
 <!-- TOC -->
 
 - [Assembly resolution and loading](#assembly-resolution-and-loading)
-    - [What the challenges when running on Azure Functions?](#what-the-challenges-when-running-on-azure-functions)
+    - [What are the challenges when running on Azure Functions?](#what-the-challenges-when-running-on-azure-functions)
 - [Assembly resolution in Azure Functions 1.0](#assembly-resolution-in-azure-functions-10)
     - [Pre-compiled functions](#pre-compiled-functions)
     - [Dynamically compiled code (C# Scripting)](#dynamically-compiled-code-c-scripting)
@@ -26,7 +26,7 @@ Things change a bit when running in a hosted environment, such as in Azure Funct
 
 In addition to processing trigger events, bindings, compilation, dispatching and other key tasks, the Azure Functions runtime acts as the hosting environment for .NET functions, and because of limitations with the underlying frameworks and infrastructure, today, the function assemblies (and their dependencies) are loaded in the same process and application domain as the runtime, which may lead to issues in scenarios where your function dependencies conflict with runtime dependencies, particularly when your function directly interacts with the runtime, usually through a binding type exchange.
 
-### What the challenges when running on Azure Functions?
+### What are the challenges when running on Azure Functions?
 
 Normally, when developing .NET solutions, one way to *attempt* to resolve assembly conflicts is by using assembly binding redirects, which are defined in the application's config file (Web.Config in the case of an ASP.NET web application) and perform assembly version unification. However, the Azure Functions runtime is a multi-tenant component that is deployed and managed by the App Service team, so we are unable to modify the runtime's (the Application) config file and define those binding redirect entries, and since the same application domain is used, the option to provide a config file for it is not available.
 
