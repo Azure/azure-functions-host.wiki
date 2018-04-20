@@ -25,3 +25,22 @@ POST /admin/host/status/
 
 Response: empty body
 
+## Logs API
+
+```
+POST /admin/host/logs/
+
+[
+  {
+    "Level": 2,
+    "FunctionName": "MyFunc",
+    "Source": "...",
+    "Message": "Some Message"
+  }
+]
+
+```
+
+Response: empty body
+
+
