@@ -34,7 +34,7 @@ POST /admin/host/logs/
   {
     "Level": 2,
     "FunctionName": "MyFunc",
-    "Source": "...",
+    "Source": "runtime",
     "Message": "Some Message"
   }
 ]
@@ -43,4 +43,12 @@ POST /admin/host/logs/
 
 Response: empty body
 
+
+## Sync function triggers
+
+```
+POST /admin/host/synctriggers/
+```
+
+Response: empty body
 
