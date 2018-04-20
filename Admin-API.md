@@ -1,0 +1,27 @@
+Since this API is exposed by the runtime, the base URL is: `https://<functionappname>.azurewebsites.net/`
+
+## Host status API
+
+```
+GET /admin/host/status/
+```
+
+Response:
+
+``` json
+{
+  "id": "bad1ecf31b47-2137340777",
+  "state": "Running",
+  "version": "2.0.1.0",
+  "versionDetails": "2.0.1.0-beta1 Commit hash: N/A"
+}
+```
+
+## Host ping API
+
+```
+POST /admin/host/status/
+```
+
+Response: empty body
+
