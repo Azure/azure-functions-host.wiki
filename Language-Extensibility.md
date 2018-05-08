@@ -53,7 +53,7 @@ We are using [`Microsoft.Extensions.Configuration`](https://docs.microsoft.com/e
 
 This allows the above json configuration, as well as configuration via:
   - Command line, `/workers:node:debug=2020`
-  - Environment variable, `$env:WORKERS__NODE__PATH = "d:/git/worker/nodejsWorker.js"`
+  - Environment variable, `workers:node:path = "d:/git/worker/nodejsWorker.js"`
 
 ### gRPC Contract
 For `gRPC`, we currently have one call which creates a duplex stream of `StreamingMessages`, which are the protobuf messages defined below. All messages between host and worker flow across this bi-directional stream. 
