@@ -1,6 +1,6 @@
 The **Host Health Monitor** feature of the Functions Runtime monitors various VM [sandbox](https://github.com/projectkudu/kudu/wiki/Azure-Web-App-sandbox) imposed performance counters. The goal is to temporarily stop the host from doing more work when thresholds for any of the counters are about to be exceeded. This allows the host to avoid hitting hard sandbox limits which could cause a hard shutdown, and also allows the host to gracefully complete in-progress work while waiting for the counters to return to normal limits. The performance counters currently monitored are:
 
-- **Connections** : Number of outbound connections (limit is 300). For information on handling connection limits, see [Managing Connections](https://github.com/Azure/azure-webjobs-sdk-script/wiki/Managing-Connections).
+- **Connections** : Number of outbound connections (limit is 300). For information on handling connection limits, see [Managing Connections](https://docs.microsoft.com/en-us/azure/azure-functions/manage-connections).
 - **Threads** : Number of threads (limit is 512).
 - **Processes**: Number of child processes (limit is 32).
 - **NamedPipes**: Number of named pipes (limit is 128).
