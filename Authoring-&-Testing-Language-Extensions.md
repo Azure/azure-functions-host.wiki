@@ -26,10 +26,10 @@ Example:
         "Language":"python",
         "Extension":".py",
         "DefaultExecutablePath":"python",
-        "DefaultWorkerPath":"worker.py"
-        
-    },
-    "Arguments":[]
+        "DefaultWorkerPath":"worker.py",
+        "Arguments":[]
+    }
+
 }
 ```
 
