@@ -10,7 +10,7 @@ In Consumption mode, there is no such thing as Always On. Instead, your Function
 - If you deploy your Function App using msdeploy, Kudu git deploy, or Kudu's zipdeploy (`/api/zipdeploy`)
 - If you click the little Refresh icon next to your Function App name in the Portal
 
-Note that triggers do not get sync if you:
+Note that triggers do not get synced if you:
 
 - Upload files using FTP
 - Manually change files using App Service Editor
