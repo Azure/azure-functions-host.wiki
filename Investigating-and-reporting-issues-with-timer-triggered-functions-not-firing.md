@@ -28,6 +28,7 @@ If you cannot figure out the problem, you can get help on StackOverflow or on th
 
 1. Are you using Consumption or App Service Plan
 1. If Consumption, how did you deploy? If App Service Plan, do you have Always On enabled?
+1. Are you using the v1 runtime, or the v2 (Preview) runtime?
 1. Are you setting `WEBSITE_TIME_ZONE`?
 1. What is your CRON expression set to, and what is your expectation about what it means. e.g. state "I expect it to fire every thursday at 14:17". In some cases, users just misunderstand the CRON syntax, and have incorrect expectations about the semantics of a particular expression.
 1. Give a specific UTC time at which you expected your function to get called, and found that it wasn't. Also, explain how you are determining that it is not getting called. If some cases, the function may get called, but it may not be obvious due to some logging issue.
