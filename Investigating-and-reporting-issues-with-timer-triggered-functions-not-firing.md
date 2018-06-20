@@ -16,6 +16,10 @@ Note that triggers **do not** get synced if you:
 - Manually change files using App Service Editor
 - Upload files using the zip API (`/api/zip`). **This is not a supported deployment API. Do not try to use it fr your function files!**
 
+Also note that if you are deploying from VSTS, it might be using one of the options mentioned above that do not sync. Check your deployment configuration - you might need to enable webdeploy (aka msdeploy):
+
+![image](https://user-images.githubusercontent.com/10663/37609308-03b052bc-2b5a-11e8-8d46-4f9aebb8c8f2.png)
+
 ### Be aware of the time zone
 
 By default, the schedule uses UTC time, so be aware of this when setting a daily schedule (it doesn't matter if it fires hourly).
