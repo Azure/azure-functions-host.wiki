@@ -26,7 +26,7 @@ By default, the schedule uses UTC time, so be aware of this when setting a daily
 
 You can change this to us a specific time zone by setting `WEBSITE_TIME_ZONE`. See [here](https://github.com/projectkudu/kudu/wiki/Configurable-settings#set-the-time-zone) for more info.
 
-### Troubleshooting
+### Additional Troubleshooting
 
 There are some additional troubleshooting details [here](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/TimerTrigger#troubleshooting).
 
