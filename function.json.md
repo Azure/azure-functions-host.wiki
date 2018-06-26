@@ -1,4 +1,4 @@
-In a script function directory, there should be a companion **function.json** file that contains the configuration metadata for the function. A function can only have a single trigger binding, and can have multiple input/output bindings. Below are examples for each of the trigger types.
+In a script function directory, there should be a companion **function.json** file that contains the configuration metadata for the function. A function can only have a single trigger binding, and can have multiple input/output bindings. Below are examples for each of the trigger types. The JSON schema is at http://json.schemastore.org/function.
 
 HttpTrigger Example:
 ```javascript
