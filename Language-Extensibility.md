@@ -12,10 +12,10 @@ We are using [`Microsoft.Extensions.Configuration`](https://docs.microsoft.com/e
 
 ```
 {
-  workers: {
+  languageWorkers: {
     node: {
-      path:  <path to worker> // dist/src/nodejsWorker.js
-      debug: <debugging port> // 5858
+      workerDirectoy:  <path to parent folder that has the worker> 
+      arguments: <debugging port> // --inspect=5858
       ... other worker specific settings
     }
   }
