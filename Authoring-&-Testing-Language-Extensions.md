@@ -60,7 +60,8 @@ To learn about how the worker should behave and initiate the gRPC connection, pl
 
 - Set your environment variables (either globally or in your terminal session)
    - `AzureWebJobsScriptRoot` is the path to your Function App project (i.e. your sample code you're testing with)
-   - `workers:config:path` is the path to your workers (i.e. "C:\temp\workers" which contains your worker "C:\temp\workers\python")
+   - `languageWorkers:workersDirectory` is the path to your workers directory for all the language workers (i.e. "C:\temp\workers" which contains your worker "C:\temp\workers\python", "C:\temp\workers\node")
+- `languageWorkers:language:workerDirectory` is the path to the specific language worker (i.e. "C:\temp\pythonWorker\python" which contains your worker "C:\temp\workers\python")
 - start the host
    - from the "Functions.Private..." directory you unzipped earlier, go to "SiteExtensions/Functions"
    - dotnet .\Microsoft.Azure.WebJobs.Script.WebHost.dll
