@@ -6,35 +6,6 @@ In order to bring Language Extensibility to functions, we've split the functions
   - https://github.com/Azure/azure-functions-java-worker
   - https://github.com/Azure/azure-functions-python-worker
 
-### IWorkerProvider
-We require a small amount of C# code in order to create a language worker. In particular, the `IWorkerProvider` interface must be implemented by a language worker. This provides the host with:
-1. A static description of the worker (what language is supported, what file extensions are supported)
-```c#
-        public WorkerDescription GetDescription() => new WorkerDescription
-        {
-            Language = "Node",
-            Extension = ".js",
-            DefaultExecutablePath = "node",
-            DefaultWorkerPath = Path.Combine("dist", "src", "nodejsWorker.js"),
-        };
-```
-2. A hook to configure arguments which will be used by the host in order to start the worker. Arguments are set to sensible defaults based on `DefaultExecutablePath` and `DefaultWorkerPath` before being passed to `TryConfigureArguments`.
-```c#
-        public bool TryConfigureArguments(ArgumentsDescription args, IConfiguration config, ILogger logger)
-        {
-            var options = new DefaultWorkerOptions();
-            config.GetSection("workers:node").Bind(options);
-            if (options.TryGetDebugPort(out int debugPort))
-            {
-                args.ExecutableArguments.Add($"--inspect={debugPort}");
-            }
-            return true;
-        }
-```
-The `IWorkerProvider` should be distributed via nuget, along with any artifacts that the runtime requires.
-By convention, these artifacts are placed in `<functions-host-dir>/<output-dir>/workers/<language>`
-
-Currently, these `IWorkerProviders` are built and deployed with the functions host. However, we would like to use the BYOB extensions mechanism to load custom language workers in order to decouple from the host.
 
 ### Worker Configuration Conventions
 We are using [`Microsoft.Extensions.Configuration`](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/configuration?tabs=basicconfiguration) in order to handle the worker configuration. Here's some sample configuration for node.
