@@ -1,3 +1,12 @@
+## Updating extension versions
+
+As the runtime gets updates, especially during preview, you may be prompted to update your extension versions. By clicking to update, a newer version of the extensions will be pulled into your app. Please verify that everything works as expected after updating, and if you have any issues follow the troubleshooting guide below.
+
+> IMPORTANT: A recent update to the v2 runtime moved some functionality into a new extension.  This means if you have apps which were using Blob, Queue, or Table triggers or bindings, you need to install this new extension.  To install, open the app and navigate to the **Integrate** section of the app.  You should be prompted to install the `Microsoft.Azure.WebJobs.Extensions.Storage` extension.  After installing the extension, the app should work as it did previously.
+
+## Troubleshooting guide
+Below has some steps to help troubleshoot function extensions in the portal and where/how to debug.
+
 ### Known issues
 - Installing more that one extension is not very consistent at the moment. A [runtime update](https://github.com/Azure/azure-functions-host/pull/3196) is going to address this.
 
