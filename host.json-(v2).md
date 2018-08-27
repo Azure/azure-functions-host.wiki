@@ -55,7 +55,7 @@ For example, the following will disable all logging except the logs coming from 
     },
     "functionTimeout": "00:05:00",
     "logging": {
-        "fileLoggingMode": "always"
+        "fileLoggingMode": "debugOnly"
     },
     "swagger": {
         "enabled": true
