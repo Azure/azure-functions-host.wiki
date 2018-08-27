@@ -71,9 +71,8 @@ For example, the following will disable all logging except the logs coming from 
             "maxDequeueCount": 3
         },
         "eventHubs": {
-            "maxBatchSize": 1000,
-            "prefetchCount": 1000,
-            "batchCheckpointFrequency": 1
+            "maxBatchSize": 256,
+            "prefetchCount": 512
         },
         "serviceBus": {
             "prefetchCount": 100,
