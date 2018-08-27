@@ -57,9 +57,6 @@ For example, the following will disable all logging except the logs coming from 
     "logging": {
         "fileLoggingMode": "debugOnly"
     },
-    "swagger": {
-        "enabled": true
-    },
     "extensions": {
         "sendGrid": {
             "from": "Azure Functions <samples@functions.com>"
