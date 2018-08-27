@@ -74,14 +74,10 @@ To learn about how the worker should behave and initiate the gRPC connection, pl
 - If you want full verbosity for the logs, be sure to use a `host.json` that looks something like:
 ```json
 {
-	"logger": {
-		"categoryFilter": {
-			"defaultLevel": "Trace",
-			"categoryLevels": {
-				"Worker": "Trace"
-			}
-		},
-		"fileLoggingMode": "always"
+	"Logging": {
+		"LogLevel": {
+			"Default": "Trace"
+		}
 	}
 }
 ```
