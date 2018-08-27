@@ -26,7 +26,10 @@ In the [sample](https://github.com/Azure/azure-webjobs-sdk-script/tree/master/sa
 Since our test matrix if very large with all the various script languages we support, it's unfortunately a chore to install all the things required to run all the end to end tests successfully. If you're going to be committing code you'll need to ultimately do this, but there are shortcuts (see below) if you just want to be able run a subset of the samples/languages.
 
 First, here are the things you need to set up to run everything:
-
+* **Select a language**: Add a system environment variable named **FUNCTIONS_WORKER_RUNTIME**
+  - Set value to **dotnet** to run CSharp/Fsharp/Precompiled samples
+  - Set value to **node** to run JavaScript samples
+  - Set value to **java** to run Java samples
 * **Dashboard**: Add **AzureWebJobsStorage** and **AzureWebJobsDashboard** with your storage account connection string
 * **BASH**: Add a system environment variable named **AzureWebJobs_BashPath** that points to the directory containing bash.exe. If you have [GitHub for Windows](https://desktop.github.com/) installed, it should be in that bin dir (**For reference**, the bash version on Azure is `4.3.42(5)-release` earlier version may not work)
 * **Python**: To run Python functions, install Python and add it to your PATH environment variable. Install the latest 3.x version (you can download from https://www.python.org/downloads/windows/).
