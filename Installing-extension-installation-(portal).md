@@ -21,14 +21,15 @@ Please refer NuGet.org for latest package versions.
 |NuGet Package | Version |
 | --- | --- |
 |Microsoft.NET.Sdk.Functions | 1.0.19 |
-|Microsoft.Azure.WebJobs.Extensions.CosmosDB | 3.0.0-beta8|
+|Microsoft.Azure.WebJobs.Extensions.CosmosDB | 3.0.1-beta1|
 |Microsoft.Azure.WebJobs.Extensions.DurableTask | 1.6.0|
-|Microsoft.Azure.WebJobs.Extensions.MicrosoftGraph| 1.0.0-beta3|
+|Microsoft.Azure.WebJobs.Extensions.MicrosoftGraph| 1.0.0-beta4|
 |Microsoft.Azure.WebJobs.ServiceBus | 3.0.0-beta8|
 |Microsoft.Azure.WebJobs.Extensions.EventHubs | 3.0.0-beta8|
 |Microsoft.Azure.WebJobs.Extensions.SendGrid | 3.0.0-beta8|
 |Microsoft.Azure.WebJobs.Extensions.EventGrid | 2.0.0-beta8|
 |Microsoft.Azure.WebJobs.Extensions.Storage | 3.0.0-beta8|
+|Microsoft.Azure.WebJobs.Script.ExtensionsMetadataGenerator | 1.0.0|
 
 ### Sample extensions.csproj
 ```
@@ -41,7 +42,7 @@ Please refer NuGet.org for latest package versions.
   <ItemGroup>
     <PackageReference Include="Microsoft.Azure.WebJobs.Extensions.CosmosDB" Version="3.0.0-beta8" />
     <PackageReference Include="Microsoft.Azure.WebJobs.Extensions.SendGrid" Version="3.0.0-beta8" />
-    <PackageReference Include="Microsoft.Azure.WebJobs.Script.ExtensionsMetadataGenerator" Version="1.0.0-beta3" />
+    <PackageReference Include="Microsoft.Azure.WebJobs.Script.ExtensionsMetadataGenerator" Version="1.0.0" />
   </ItemGroup>
 </Project>
 ```
