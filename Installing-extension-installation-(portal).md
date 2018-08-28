@@ -1,6 +1,6 @@
 ## Updating extension versions
 
-As the runtime gets updates, especially during preview, you may be prompted to update your extension versions. By clicking to update, a newer version of the extensions will be pulled into your app. Please verify that everything works as expected after updating, and if you have any issues follow the troubleshooting guide below.
+As the runtime gets updates, especially during preview, you may be prompted to update your extension versions. Please follow the guide below to update your extensions.
 
 > IMPORTANT: A recent update to the v2 runtime moved some functionality into a new extension.  This means if you have apps which were using Blob, Queue, or Table triggers or bindings, you need to install this new extension.  You can either create or edit the `extensions.csproj` file below (if it exists) to add a reference for the `Microsoft.Azure.WebJobs.Extensions.Storage` library, but it may be easier to just add a new function to the app that has a storage trigger and it will prompt you to install.  Once the extension has been installed you could delete the new function.
 
