@@ -47,7 +47,7 @@ Please refer NuGet.org for latest package versions.
 |Microsoft.Azure.WebJobs.ServiceBus | 3.0.0-beta8|
 |Microsoft.Azure.WebJobs.Extensions.EventHubs | 3.0.0-beta8|
 |Microsoft.Azure.WebJobs.Extensions.SendGrid | 3.0.0-beta8|
-|Microsoft.Azure.WebJobs.Extensions.EventGrid | 2.0.0-beta3|
+|Microsoft.Azure.WebJobs.Extensions.EventGrid | 2.0.0-beta4|
 |Microsoft.Azure.WebJobs.Extensions.Storage | 3.0.0-beta8|
 |Microsoft.Azure.WebJobs.Extensions.Twilio | 3.0.0-beta8|
 |Microsoft.Azure.WebJobs.Script.ExtensionsMetadataGenerator | 1.0.0|
