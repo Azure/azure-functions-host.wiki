@@ -1,19 +1,40 @@
-## Updating extension versions
+## Why did i get this alert?
+As the runtime gets updates, especially during preview, you may be prompted to update your app to accommodate the changes in the runtime. Please follow the guide below to make relevant changes to your app.
 
-As the runtime gets updates, especially during preview, you may be prompted to update your extension versions. Please follow the guide below to update your extensions.
+## What is changing?
+Refer to [this announcement](https://github.com/Azure/app-service-announcements/issues/129) for detailed information on the changes in the runtime.
 
-> IMPORTANT: A recent update to the v2 runtime moved some functionality into a new extension.  This means if you have apps which were using Blob, Queue, or Table triggers or bindings, you need to install this new extension.  You can either create or edit the `extensions.csproj` file below (if it exists) to add a reference for the `Microsoft.Azure.WebJobs.Extensions.Storage` library, but it may be easier to just add a new function to the app that has a storage trigger and it will prompt you to install.  Once the extension has been installed you could delete the new function.
+## What do i need to do?
 
-### How to update extensions
+### Select function langauge
+> The runtime update allows you to run functions from of a single selected language.
+
+Select a language by adding an App setting named **FUNCTIONS_WORKER_RUNTIME**
+  - Set value to **dotnet** for CSharp/Fsharp/Precompiled functions
+  - Set value to **node** for JavaScript functions
+  - Set value to **java** for  Java functions
+
+### Add version information to host.json
+> The "version": "2.0" setting is now required in host.json
+
+1. Go to the Function App Setting tab from portal
+2. Scroll down, locate the host.json section and add `"version": "2.0"` to your host.json
+
+### Update your extensions
+> Changes in the extension model requires an update your installed extensions, additionally if you are using blob, queue, and table triggers and bindings you would have to install storage extension (which was previously part of the runtime).
+
 1. Stop the function app.
 2. Access kudu console through Platform Features -> Advanced Tools -> Debug Console (cmd)
 3. Navigate to d:\home\site\wwwroot
 4. Delete the bin directory (click the circle icon next to folder)
 5. Edit extensions.csproj
-6. Add / Update with the extensions with the version you need to install ([See the table below](#what-nuget-packages-do-i-need))
-1. Save the changes
-1. Run `dotnet build extensions.csproj -o bin --no-incremental  --packages D:\home\.nuget`
-1. Start the function app
+6. If you are use blob, queue, and table bindings add the following line to extensions.csproj
+
+    `<PackageReference Include="Microsoft.Azure.WebJobs.Script.ExtensionsMetadataGenerator" Version="1.0.0" />`
+7. Update the extensions with the version you need to install ([See the table below](#what-nuget-packages-do-i-need))
+8. Save the changes
+9. Run `dotnet build extensions.csproj -o bin --no-incremental  --packages D:\home\.nuget`
+10. Start the function app
 
 ### What Nuget packages do I need?
 Please refer NuGet.org for latest package versions.
@@ -48,7 +69,7 @@ Please refer NuGet.org for latest package versions.
 </Project>
 ```
 
-## Troubleshooting guide
+## Having trouble installing extensions?
 Below has some steps to help troubleshoot function extensions in the portal and where/how to debug.
 
 ### Known issues
@@ -58,4 +79,3 @@ Below has some steps to help troubleshoot function extensions in the portal and 
 1. Access kudu console through Platform Features -> Advanced Tools -> Debug Console (cmd)
 2. Navigate to D:\home\data\Functions\extensions
 3. Each extension installation would generate a <Guid>.json file.
-
