@@ -1,4 +1,6 @@
-The schema for `host.json` has changed enough in Azure Functions v2 that the functions host will throw an exception if the file is missing the `"version": "2.0"` property. This page provides a migration guide for the sections that have changed. For full definitions of those sections, see https://docs.microsoft.com/en-us/azure/azure-functions/functions-host-json. The official documentation will be updated with the v2 schema soon.
+The schema for `host.json` has changed enough in Azure Functions v2 that the functions host will throw an exception if the file is missing the `"version": "2.0"` property. Please note that this requires the value as a string and `"version":2.0` will not work. 
+
+This page provides a migration guide for the sections that have changed. For full definitions of those sections, see https://docs.microsoft.com/en-us/azure/azure-functions/functions-host-json. The official documentation will be updated with the v2 schema soon.
 
 ## All application-level extension settings now live under "extensions"
 This means that the following settings that were in the root of the json object in v1, now live under `extensions` in v2:
