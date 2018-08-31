@@ -12,7 +12,8 @@ This means that the following settings that were in the root of the json object 
     "http": { },
     "queues": { },
     "sendGrid": { },
-    "serviceBus": { }
+    "serviceBus": { },
+    "durableTask": { }
   }
 }
 ```
