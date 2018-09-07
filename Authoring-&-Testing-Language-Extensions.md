@@ -70,8 +70,8 @@ To learn about how the worker should behave and initiate the gRPC connection, pl
 
 - Logs default to file system. To see them in stdout, set `AZURE_FUNCTIONS_ENVIRONMENT` to `Development`.
 - Prepend Language Worker Console logs with **LanguageWorkerConsoleLog** to differentiate user logs vs system logs. Any console logs wihtout **LanguageWorkerConsoleLog** prefix will be written to user logs only
-- Host logs (which will tell you if there was a problem with your config/etc.) are under `Host`
-- worker logs are under `Worker` and your `Language` property in your config will determine the directory name
+- Functions Host logs (which will tell you if there was a problem with your config/etc.) are under `Host` folder
+- Language Worker logs are under `Worker`folder and your `Language` property in your config will determine the directory name
 - If you want full verbosity for the logs, be sure to use a `host.json` that looks something like:
 ```json
 {
@@ -91,4 +91,4 @@ To learn about how the worker should behave and initiate the gRPC connection, pl
       "fileLoggingMode": "always"
  }
 ```
-On windows, logs are written to C:\Users\{username}\AppData\Local\Temp\Functions
+On windows, logs are written to C:\Users\username\AppData\Local\Temp\Functions
