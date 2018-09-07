@@ -82,3 +82,12 @@ To learn about how the worker should behave and initiate the gRPC connection, pl
 	}
 }
 ```
+- If you want full verbosity for the logs to console and files, add fileLoggingMode  to `host.json` that looks something like:
+```
+ "logging": {
+      "LogLevel": {
+        "Default": "Trace"
+      },
+      "fileLoggingMode": "always"
+ },
+```
