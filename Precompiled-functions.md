@@ -1,6 +1,3 @@
-> **NOTE:** The pre-compiled model documented here has been deprecated and will be removed in the next major version of Azure Functions (2.0). This model has been replaced by the direct load, attributed model used by Visual Studio by default.
-
- 
 Azure Functions supports precompiled functions, which enables the use of .NET assemblies containing the function 
 implementation, bypassing the dynamic compilation process.
 
