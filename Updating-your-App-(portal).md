@@ -29,7 +29,7 @@ Select a language by adding an App setting named **FUNCTIONS_WORKER_RUNTIME**
 5. Edit extensions.csproj
 6. If you are use blob, queue, and table bindings add the following line to extensions.csproj
 
-    `<PackageReference Include="Microsoft.Azure.WebJobs.Script.ExtensionsMetadataGenerator" Version="1.0.0" />`
+    `<PackageReference Include="Microsoft.Azure.WebJobs.Script.ExtensionsMetadataGenerator" Version="1.0.1" />`
 7. Update the extensions with the version you need to install ([See the table below](#what-nuget-packages-do-i-need))
 8. Save the changes
 9. Run `dotnet build extensions.csproj -o bin --no-incremental  --packages D:\home\.nuget`
