@@ -9,7 +9,7 @@ In functions V2, early builds had the same default of file system. This was chan
 
 This default behavior was changed because there are various scenarios that are problematic when secrets are stored in the file system of the application. For example, if you enable slots, each slot gets its own file system - this results in each slot getting its own keys and those keys swapping at the same time the content is swapped. The net effect is that keys change when the user does a swap, which is never the desired behavior.
 
-As part of the same release that changed the default, we implemented a temporary key migration code path that would automatically copy the app keys from the file system to blob storage. We implemented this to smooth the transition - otherwise every single function app would have had its keys changed when it was upgraded to 12050. However this code will not stay enabled in functions V2 for long as it is still somewhat error prone. So in the future, if you switch between the key storage mechanisms you should expect that the keys will change.
+As part of the same release that changed the default, we implemented a temporary key migration code path that would automatically copy the app keys from the file system to blob storage. We implemented this to smooth the transition - otherwise every single function app would have had its keys changed when it was upgraded to 12050. However this code is not enabled in version 2.0.12115 or newer as it was somewhat error prone. So if you are on that version or newer and you switch between the key storage mechanisms you should expect that the keys will change.
 
 ### ARM Impact
 
