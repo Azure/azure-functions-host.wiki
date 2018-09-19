@@ -36,21 +36,21 @@ Select a language by adding an App setting named **FUNCTIONS_WORKER_RUNTIME**
 10. Start the function app
 
 ### What Nuget packages do I need?
-Please refer NuGet.org for latest package versions.
+This table is up to date as of September 19 2018. Please refer to NuGet.org for latest package versions.
 
-|NuGet Package | Version |
-| --- | --- |
-|Microsoft.NET.Sdk.Functions | 1.0.19 |
-|Microsoft.Azure.WebJobs.Extensions.CosmosDB | 3.0.1-beta1|
-|Microsoft.Azure.WebJobs.Extensions.DurableTask | 1.6.0|
-|Microsoft.Azure.WebJobs.Extensions.MicrosoftGraph| 1.0.0-beta4|
-|Microsoft.Azure.WebJobs.ServiceBus | 3.0.0-beta8|
-|Microsoft.Azure.WebJobs.Extensions.EventHubs | 3.0.0-beta8|
-|Microsoft.Azure.WebJobs.Extensions.SendGrid | 3.0.0-beta8|
-|Microsoft.Azure.WebJobs.Extensions.EventGrid | 2.0.0-beta4|
-|Microsoft.Azure.WebJobs.Extensions.Storage | 3.0.0-beta8|
-|Microsoft.Azure.WebJobs.Extensions.Twilio | 3.0.0-beta8|
-|Microsoft.Azure.WebJobs.Script.ExtensionsMetadataGenerator | 1.0.0|
+|NuGet Package | Version | Notes |
+| --- | --- | --- |
+|Microsoft.NET.Sdk.Functions | 1.0.22 |
+|Microsoft.Azure.WebJobs.Extensions.CosmosDB | 3.0.1|
+|Microsoft.Azure.WebJobs.Extensions.DurableTask | 1.6.2|
+|Microsoft.Azure.WebJobs.Extensions.MicrosoftGraph| 1.0.0-beta6|
+|Microsoft.Azure.WebJobs.Extensions.ServiceBus | 3.0.0 | Please note this was renamed from Microsoft.Azure.WebJobs.ServiceBus
+|Microsoft.Azure.WebJobs.Extensions.EventHubs | 3.0.0|
+|Microsoft.Azure.WebJobs.Extensions.SendGrid | 3.0.0|
+|Microsoft.Azure.WebJobs.Extensions.EventGrid | 2.0.0|
+|Microsoft.Azure.WebJobs.Extensions.Storage | 3.0.0|
+|Microsoft.Azure.WebJobs.Extensions.Twilio | 3.0.0|
+|Microsoft.Azure.WebJobs.Script.ExtensionsMetadataGenerator | 1.0.1|
 
 ### Sample extensions.csproj
 ```
