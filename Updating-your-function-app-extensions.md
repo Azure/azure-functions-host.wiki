@@ -13,7 +13,7 @@ Follow the instructions in this section to update a function app which is create
 10. Start the function app
 
 ## Update your app via Visual Studio
-Simply update the NuGet packages referenced by your app ([See the table below](#what-nuget-packages-do-i-need)), and then publish.
+Simply update the NuGet packages referenced by your app ([See the table below](#what-nuget-packages-do-i-need)).
 
 ## Update your app via core tools (CLI)
 Follow the instructions in this section to update a function app which is created/managed from CLI.
