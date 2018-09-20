@@ -1,1 +1,3 @@
-For information about Azure Functions 2.0, please see [this documentation page](https://docs.microsoft.com/en-us/azure/azure-functions/functions-versions)
+Detailed information about Azure Functions 2.0 changes are coming soon.
+
+For the previous change details, please see the release history [here](https://github.com/Azure/azure-functions-host/releases)
