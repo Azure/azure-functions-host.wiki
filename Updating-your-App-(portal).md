@@ -5,7 +5,7 @@ As the runtime gets updates, especially during preview, you may be prompted to u
 Refer to [this announcement](https://github.com/Azure/app-service-announcements/issues/129) for detailed information on the changes in the runtime.
 
 ## What do i need to do?
-### Select function langauge
+### Select function language
 > The runtime update allows you to run functions from of a single selected language.
 
 Select a language by adding an App setting named **FUNCTIONS_WORKER_RUNTIME**
