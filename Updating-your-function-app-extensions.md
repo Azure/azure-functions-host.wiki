@@ -1,20 +1,34 @@
 ## Update your app from portal
 Follow the instructions in this section to update a function app which is created/managed from portal.
 
-> If you are using blob, queue, and table triggers and bindings you would have to install storage extension.
-
 1. Stop the function app.
 2. Access kudu console through Platform Features -> Advanced Tools -> Debug Console (cmd)
 3. Navigate to d:\home\site\wwwroot
 4. Delete the bin directory (click the circle icon next to folder)
 5. Edit extensions.csproj
-6. If you are use blob, queue, and table bindings add the following line to extensions.csproj
-
-    `<PackageReference Include="Microsoft.Azure.WebJobs.Extensions.Storage" Version="3.0.0" />`
-7. Update the extensions with the version you need to install ([See the table below](#what-nuget-packages-do-i-need))
+6. Update the extensions with the version you need to install ([See the table below](#what-nuget-packages-do-i-need))
+7. Note - if you use blob/queue/table bindings make sure you include `Microsoft.Azure.WebJobs.Extensions.Storage`
 8. Save the changes
 9. Run `dotnet build extensions.csproj -o bin --no-incremental  --packages D:\home\.nuget`
 10. Start the function app
+
+## Update your app via Visual Studio
+Simply update the NuGet packages referenced by your app ([See the table below](#what-nuget-packages-do-i-need)), and then publish.
+
+## Update your app via core tools (CLI)
+Follow the instructions in this section to update a function app which is created/managed from CLI.
+
+### Updating function app targeting JavaScript
+- Run `npm i -g azure-functions-core-tools@core --unsafe-perm true` to get the latest version of core tools
+- Navigate to the root of the function app (where extensions.csproj is located) 
+- Run `func extensions install -force`
+
+### Updating function app targeting Java
+- Run `npm i -g azure-functions-core-tools@core --unsafe-perm true` to get the latest version of core tools
+- Navigate to the root of the function app
+- Run `mvn clean package`
+- Navigate to `target\azure-functions\<your function app name>`
+- Run `func extensions install -c <your root folder with pom.xml> --force`
 
 ### What NuGet packages do i need?
 This table is up to date as of September 19 2018. Please refer to NuGet.org for latest package versions.
@@ -34,18 +48,3 @@ This table is up to date as of September 19 2018. Please refer to NuGet.org for 
 |Microsoft.Azure.WebJobs.Script.ExtensionsMetadataGenerator | 1.0.1|
 
 `*` Please note that Microsoft.Azure.WebJobs.Extensions.ServiceBus is a new package (the previous one, used for functions V1 and earlier V2 previews was named Microsoft.Azure.WebJobs.ServiceBus)
-
-## Update your app via core tools (CLI)
-Follow the instructions in this section to update a function app which is created/managed from CLI.
-
-### Updating function app targeting JavaScript
-- Run `npm i -g azure-functions-core-tools@core --unsafe-perm true` to get the latest version of core tools
-- Navigate to the root of the function app (where extensions.csproj is located) 
-- Run `func extensions install -force`
-
-### Updating function app targeting Java
-- Run `npm i -g azure-functions-core-tools@core --unsafe-perm true` to get the latest version of core tools
-- Navigate to the root of the function app
-- Run `mvn clean package`
-- Navigate to `target\azure-functions\<your function app name>`
-- Run `func extensions install -c <your root folder with pom.xml> --force`
