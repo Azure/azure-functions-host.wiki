@@ -12,3 +12,4 @@ In addition to host level settings that are [configurable via host.json](https:/
 |<sub>APPINSIGHTS_INSTRUMENTATIONKEY</sub>|   |<sub>Specifies the Application Insights key if you're using App Insights</sub>|
 |<sub>WEBSITE_MAX_DYNAMIC_APPLICATION_SCALE_OUT</sub>|   |<sub>Set a maximum number of instances that a function app can scale to. This limit is not yet fully supported - it does work to limit your scale out, but there are some cases where it might not be completely foolproof. We're working on improving this.</sub>|
 |<sub>AzureWebJobsFeatureFlags</sub>|   |<sub>Set to a comma delimited list of beta features to enable. Beta features enabled by these flags are not production ready, but can be enabled for experimental use before they go live.</sub>|
+|<sub>WEBSITE_USE_PLACEHOLDER</sub>|   |<sub>Set to 0 to disable placeholders.</sub>|
