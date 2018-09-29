@@ -36,15 +36,16 @@ This table is up to date as of September 19 2018. Please refer to NuGet.org for 
 |NuGet Package | Version | Notes |
 | --- | --- | --- |
 |Microsoft.NET.Sdk.Functions | 1.0.22 |
+|Microsoft.Azure.WebJobs.Script.ExtensionsMetadataGenerator | 1.0.1|
 |Microsoft.Azure.WebJobs.Extensions.CosmosDB | 3.0.1|
 |Microsoft.Azure.WebJobs.Extensions.DurableTask | 1.6.2|
-|Microsoft.Azure.WebJobs.Extensions.MicrosoftGraph| 1.0.0-beta6|
 |Microsoft.Azure.WebJobs.Extensions.ServiceBus | 3.0.0 | * see below
 |Microsoft.Azure.WebJobs.Extensions.EventHubs | 3.0.0|
 |Microsoft.Azure.WebJobs.Extensions.SendGrid | 3.0.0|
 |Microsoft.Azure.WebJobs.Extensions.EventGrid | 2.0.0|
 |Microsoft.Azure.WebJobs.Extensions.Storage | 3.0.0|
 |Microsoft.Azure.WebJobs.Extensions.Twilio | 3.0.0|
-|Microsoft.Azure.WebJobs.Script.ExtensionsMetadataGenerator | 1.0.1|
+|Microsoft.Azure.WebJobs.Extensions.MicrosoftGraph| 1.0.0-beta6|
+|Microsoft.Azure.WebJobs.Extensions.SignalRService |1.0.0-preview1-10002|
 
 `*` Please note that Microsoft.Azure.WebJobs.Extensions.ServiceBus is a new package (the previous one, used for functions V1 and earlier V2 previews was named Microsoft.Azure.WebJobs.ServiceBus)
