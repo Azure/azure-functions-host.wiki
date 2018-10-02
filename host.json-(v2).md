@@ -61,6 +61,13 @@ For example, the following will disable all logging except the logs coming from 
         "fileLoggingMode": "debugOnly"
     },
     "extensions": {
+        "cosmosDB" {
+            "connectionMode": "Gateway",
+            "protocol": "Https",
+            "leaseOptions": {
+                "leasePrefix": "prefix1"
+            }
+        },
         "sendGrid": {
             "from": "Azure Functions <samples@functions.com>"
         },
@@ -74,13 +81,17 @@ For example, the following will disable all logging except the logs coming from 
             "maxDequeueCount": 3
         },
         "eventHubs": {
-            "maxBatchSize": 256,
-            "prefetchCount": 512
+            "batchCheckpointFrequency": 5,
+            "eventProcessorOptions": {
+                "maxBatchSize": 256,
+                "prefetchCount": 512
+            }
         },
         "serviceBus": {
             "prefetchCount": 100,
             "messageHandlerOptions": {
-                "maxConcurrentCalls": 32
+                "maxConcurrentCalls": 32,
+                "maxAutoRenewDuration": "00:55:00"
             }
         }
     }
