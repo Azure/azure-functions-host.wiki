@@ -111,8 +111,6 @@ These settings need to go inside an "http" section, and are:
 - **maxConcurrentRequests** - the maximum number of http functions that will be executed in parallel. This allows you to control concurrency, which can help manage resource utilization. For example, you might have an http function that uses a lot of system resources (memory/cpu/sockets) such that it causes issues when concurrency is too high. Or you might have a function that makes outbound requests to a 3rd party service, and those calls need to be rate limited. In these cases, applying a throttle here can help. 
 - **dynamicThrottlesEnabled** - When enabled, this setting will cause the request processing pipeline to periodically check system performance counters like connections/threads/processes/memory/cpu/etc. and if any of those counters are over a built in high threshold (80%), requests will be rejected with a 429 "Too Busy" response until the counter(s) return to normal levels. 
 
-Note that these configuration settings apply at the Function App instance level (i.e. a single running host instance), not across host instances. 
-
 #### Default Throttles
 The default values for these settings depend on whether you are using functions V1 or V2 and whether you are running on a dedicated App Service plan or the consumption plan. See the following table:
 
