@@ -66,7 +66,10 @@ In addition to the below configuration settings, some things are configurable vi
       // The default PrefetchCount that will be used by the underlying MessageReceiver.
       "prefetchCount": 100,
       // the maximum duration within which the message lock will be renewed automatically.
-      "autoRenewTimeout": "00:05:00"
+      "autoRenewTimeout": "00:05:00",
+      // whether messages should be completed automatically after the function finishes (true), or whether
+      // the function will handle this (false). The default is true.
+      "autoComplete": true
     },
     // Configuration settings for 'eventHub' triggers. (Optional)
     "eventHub": {
