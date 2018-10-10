@@ -61,7 +61,7 @@ For example, the following will disable all logging except the logs coming from 
         "fileLoggingMode": "debugOnly"
     },
     "extensions": {
-        "cosmosDB" {
+        "cosmosDB": {
             "connectionMode": "Gateway",
             "protocol": "Https",
             "leaseOptions": {
