@@ -39,7 +39,7 @@ service FunctionRpc {
 ### Protobuf Contract
 Every message that crosses the channel is a `StreamingMessage`, which contains a request id and a `content` union that contains one sub-message.
 
-This contract lives here: https://github.com/Azure/azure-webjobs-sdk-script/blob/dev/src/WebJobs.Script.Grpc/Proto/FunctionRpc.proto
+This contract lives here: https://github.com/Azure/azure-functions-language-worker-protobuf/blob/dev/src/proto/FunctionRpc.proto
 
 ```
 message StreamingMessage {
