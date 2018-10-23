@@ -3,9 +3,13 @@ If you already have a Function App, you can use the following steps to deploy yo
 - First you need a **Functions.Private.zip** site extension package in the proper format
   - you can get one from our CI machine output for a particular build, e.g. https://ci.appveyor.com/project/appsvc/azure-webjobs-sdk-script-y8o14/build/1.0.10650/artifacts
   - or you can build the private package yourself:
-    - In VS, right click the WebJobs.Script.WebHost project and choose Publish
-    - Select the existing **FolderProfile** profile and click Publish. This will create the bits under `.\src\WebJobs.Script.WebHost\bin\Release\SiteExtensions`
-    - Zip up the SiteExtensions folder to produce a Functions.Private.zip file (Right-click > Send to Zip on the SiteExtensions folder - you can double check it looks like the zip from AppVeyor if you're unsure)
+    - *V1*:
+       - In VS, right click the WebJobs.Script.WebHost project and choose Publish
+       - Select the existing **FolderProfile** profile and click Publish. This will create the bits under `.\src\WebJobs.Script.WebHost\bin\Release\SiteExtensions`
+       - Zip up the SiteExtensions folder to produce a Functions.Private.zip file (Right-click > Send to Zip on the SiteExtensions folder - you can double check it looks like the zip from AppVeyor if you're unsure)
+     - *V2*:
+        - From root, run build.ps1
+        - Use `./buildoutput/Functions.Private.2.0.0.win-x32.inproc.zip`
 - Go to the [Kudu Console](https://github.com/projectkudu/kudu/wiki/Kudu-console) for the Function App that you want to use your bits on. **Make sure you use a Function App on a regular App Service Plan (i.e. not Consumption), or it will not work.**  (You can determine this by looking at the WEBSITE_SKU environment variable in kudu. It should be "standard", not "dynamic". The functions.azure.com portal creates dynamic skus. You can create a standard sku via the Ibiza portal)
 - Drag and drop the Functions.Private.zip into the root of your Kudu Console. i.e. this should create `d:\home\SiteExtensions\Functions`
 - In the Functions Portal, restart the Function App so that it picks up the new version
