@@ -26,6 +26,10 @@ By default, the schedule uses UTC time, so be aware of this when setting a daily
 
 You can change this to us a specific time zone by setting `WEBSITE_TIME_ZONE`. See [here](https://github.com/projectkudu/kudu/wiki/Configurable-settings#set-the-time-zone) for more info.
 
+### Be aware of sampling
+
+By default, logs to app insights (what drives the **Monitor** tab in the portal) has [sampling enabled](https://docs.microsoft.com/en-us/azure/application-insights/app-insights-sampling).  It's very possible your function is triggering but the logs are being sampled. You can always [configure sampling](https://docs.microsoft.com/en-us/azure/azure-functions/functions-monitoring#configure-sampling) for your app, or use the **customMetrics** table which has [aggregations that will be accurate of executions regardless of sampling](https://docs.microsoft.com/en-us/azure/azure-functions/functions-monitoring#category-hostaggregator).
+
 ### Additional Troubleshooting
 
 There are some additional troubleshooting details [here](https://github.com/Azure/azure-webjobs-sdk-extensions/wiki/TimerTrigger#troubleshooting).
