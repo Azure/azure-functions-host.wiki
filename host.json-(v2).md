@@ -78,6 +78,7 @@ For example, the following will disable all logging except the logs coming from 
         },
         "queues": {
             "visibilityTimeout": "00:00:10",
+            "maxPollingInterval": "00:00:15",
             "maxDequeueCount": 3
         },
         "eventHubs": {
