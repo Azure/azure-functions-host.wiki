@@ -77,7 +77,7 @@ To learn about how the worker should behave and initiate the gRPC connection, pl
 {
 	"Logging": {
 		"LogLevel": {
-			"Default": "Trace"
+			"Default": "Debug"
 		}
 	}
 }
@@ -86,7 +86,7 @@ To learn about how the worker should behave and initiate the gRPC connection, pl
 ```
  "logging": {
       "LogLevel": {
-        "Default": "Trace"
+        "Default": "Debug"
       },
       "fileLoggingMode": "always"
  }
