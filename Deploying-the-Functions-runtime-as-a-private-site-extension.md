@@ -9,7 +9,7 @@ If you already have a Function App, you can use the following steps to deploy yo
        - Zip up the SiteExtensions folder to produce a Functions.Private.zip file (Right-click > Send to Zip on the SiteExtensions folder - you can double check it looks like the zip from AppVeyor if you're unsure)
      - *V2*:
         - From root, run build.ps1
-        - Use `./buildoutput/Functions.Private.2.0.0.no-runtime.zip`
+        - Use `./buildoutput/Functions.Private.2.0.0-prerelease.no-runtime.zip`
         - Note, if you're a functions team member, you probably want to use the `win-x32.inproc` build. See the internal instructions for private site extensions for more details on using that.
 - Go to the [Kudu Console](https://github.com/projectkudu/kudu/wiki/Kudu-console) for the Function App that you want to use your bits on. **Make sure you use a Function App on a regular App Service Plan (i.e. not Consumption), or it will not work.**  (You can determine this by looking at the WEBSITE_SKU environment variable in kudu. It should be "standard", not "dynamic". The functions.azure.com portal creates dynamic skus. You can create a standard sku via the Ibiza portal)
 - Drag and drop the Functions.Private.zip into the root of your Kudu Console. i.e. this should create `d:\home\SiteExtensions\Functions`
