@@ -28,6 +28,10 @@
 ### Node.js Functions
 * [Official JavaScript developer guide](https://docs.microsoft.com/azure/azure-functions/functions-reference-node)
 
+### Python Functions
+* [Using a custom version of Python](https://github.com/Azure/azure-functions-host/wiki/Using-a-custom-version-of-Python)
+* [Official Python developer guide](https://docs.microsoft.com/azure/azure-functions/functions-reference-python)
+
 ### Host API's
 * [Admin API](https://github.com/Azure/azure-functions-host/wiki/Admin-API)
 * [How do I check the functions runtime version?](https://github.com/Azure/azure-functions-host/wiki/How-do-I-check-the-functions-runtime-version%3F)
@@ -48,7 +52,6 @@
 * [Deploying the Functions runtime as a private site extension](https://github.com/Azure/azure-functions-host/wiki/Deploying-the-Functions-runtime-as-a-private-site-extension)
 * [Development Process](https://github.com/Azure/azure-functions-host/wiki/Development-Process)
 * [Language Extensibility](https://github.com/Azure/azure-functions-host/wiki/Language-Extensibility)
-* [Using a custom version of Python](https://github.com/Azure/azure-functions-host/wiki/Using-a-custom-version-of-Python)
 
 # Get Help
 * [Investigating and reporting issues with timer triggered functions not firing](https://github.com/Azure/azure-functions-host/wiki/Investigating-and-reporting-issues-with-timer-triggered-functions-not-firing)
