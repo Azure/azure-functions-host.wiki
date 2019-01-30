@@ -6,6 +6,7 @@
 * [host.json (v2)](https://github.com/Azure/azure-functions-host/wiki/host.json-(v2))
 * [Http Functions](https://github.com/Azure/azure-functions-host/wiki/Http-Functions)
 * [Function Runtime Versioning](https://github.com/Azure/azure-functions-host/wiki/Function-Runtime-Versioning)
+* [Official Functions developers guide](https://docs.microsoft.com/azure/azure-functions/functions-reference)
 
 ### Advanced Concepts
 * [Host Health Monitor](https://github.com/Azure/azure-functions-host/wiki/Host-Health-Monitor)
@@ -14,13 +15,18 @@
 * [Retrieving information about the currently running function](https://github.com/Azure/azure-functions-host/wiki/Retrieving-information-about-the-currently-running-function)
 * [Site Extension Resolution](https://github.com/Azure/azure-functions-host/wiki/Site-Extension-Resolution)
 
-### Java Functions
-* [Creating a Java Azure Function](https://github.com/Azure/azure-functions-host/wiki/Creating-a-Java-Azure-Function)
-
 ### Dotnet Functions
 * [Assembly Resolution in Azure Functions](https://github.com/Azure/azure-functions-host/wiki/Assembly-Resolution-in-Azure-Functions)
 * [ILogger](https://github.com/Azure/azure-functions-host/wiki/ILogger)
 * [Precompiled functions](https://github.com/Azure/azure-functions-host/wiki/Precompiled-functions)
+* [Official Functions C# developer reference](https://docs.microsoft.com/azure/azure-functions/functions-dotnet-class-library)
+
+### Java Functions
+* [Creating a Java Azure Function](https://github.com/Azure/azure-functions-host/wiki/Creating-a-Java-Azure-Function)
+* [Official Java developer guide](https://docs.microsoft.com/azure/azure-functions/functions-reference-java)
+
+### Node.js Functions
+* [Official JavaScript developer guide](https://docs.microsoft.com/azure/azure-functions/functions-reference-node)
 
 ### Host API's
 * [Admin API](https://github.com/Azure/azure-functions-host/wiki/Admin-API)
