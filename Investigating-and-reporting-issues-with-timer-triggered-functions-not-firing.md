@@ -14,7 +14,7 @@ Note that triggers **do not** get synced if you:
 
 - Upload files using FTP
 - Manually change files using App Service Editor
-- Upload files using the zip API (`/api/zip`). **This is not a supported deployment API. Do not try to use it fr your function files!**
+- Upload files using the zip API (`/api/zip`). **This is not a supported deployment API. Do not try to use it for your function files!**
 
 Also note that if you are deploying from VSTS, it might be using one of the options mentioned above that do not sync. Check your deployment configuration - you might need to enable webdeploy (aka msdeploy):
 
