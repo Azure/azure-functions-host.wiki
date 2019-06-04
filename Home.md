@@ -80,7 +80,7 @@ To build everything, run the tests, and produce the output packages (Nugets and 
 
 ### Deployment
 
-> Trying to deploy Azure Functions V1 and beyond? Follow instructions on [deploying the Functions runtime as a private site extension](#Deploying-the-Functions-runtime-as-a-private-site-extension) instead.
+> ⚠️ Trying to deploy Azure Functions V1 and beyond? Follow instructions on [deploying the Functions runtime as a private site extension](#Deploying-the-Functions-runtime-as-a-private-site-extension) instead.
 
 The Azure deployment model for ScriptHost is a work in progress. Eventually the ScriptHost will be installed automatically on all Azure WebApp workers, so you'll only need to deploy your scripts. However, for now, in addition to your scripts, you also have to deploy the ScriptHost binaries. There are **two options** for how you can deploy things, depending on whether you want HTTP function/WebHooks support, or just want to run standard WebJobs SDK type functions (e.g. Queue triggered functions, etc.) You can use [Kudu](https://github.com/projectkudu/kudu/wiki/Accessing-the-kudu-service) or FTP to do the below deploy operations. In both cases, you'll want to enable **AlwaysOn** on your site.
 
