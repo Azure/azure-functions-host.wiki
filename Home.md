@@ -79,6 +79,9 @@ Prerequisite: first go through the previous section about getting set up to run 
 To build everything, run the tests, and produce the output packages (Nugets and Zips), you can just use VS, or you can run `msbuild WebJobs.Script.proj` from the root (ideally from an admin VS Developer Command Prompt). Outputs will be copied to the **bin** dir. 
 
 ### Deployment
+
+> Trying to deploy Azure Functions V1 and beyond? Follow instructions on [deploying the Functions runtime as a private site extension](#Deploying-the-Functions-runtime-as-a-private-site-extension) instead.
+
 The Azure deployment model for ScriptHost is a work in progress. Eventually the ScriptHost will be installed automatically on all Azure WebApp workers, so you'll only need to deploy your scripts. However, for now, in addition to your scripts, you also have to deploy the ScriptHost binaries. There are **two options** for how you can deploy things, depending on whether you want HTTP function/WebHooks support, or just want to run standard WebJobs SDK type functions (e.g. Queue triggered functions, etc.) You can use [Kudu](https://github.com/projectkudu/kudu/wiki/Accessing-the-kudu-service) or FTP to do the below deploy operations. In both cases, you'll want to enable **AlwaysOn** on your site.
 
 You can get the `Functions.Private.zip`/`WebJobs.Script.Host.zip` packages referenced below from the latest release [here](https://github.com/Azure/azure-webjobs-sdk-script/releases).
