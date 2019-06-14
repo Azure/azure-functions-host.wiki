@@ -23,7 +23,7 @@ The ScriptHost expects a certain file layout. There should be an individual fold
 ### Samples
 In the [sample](https://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample) directory there are example functions that can be run to see things in action. For some of the script types, there is additional configuration needed if you want to be able to run them locally. In Azure, all of the script types will run automatically. 
 
-Since our test matrix if very large with all the various script languages we support, it's unfortunately a chore to install all the things required to run all the end to end tests successfully. If you're going to be committing code you'll need to ultimately do this, but there are shortcuts (see below) if you just want to be able run a subset of the samples/languages.
+Since our test matrix is very large with all the various script languages we support, it's unfortunately a chore to install all the things required to run all the end to end tests successfully. If you're going to be committing code you'll need to ultimately do this, but there are shortcuts (see below) if you just want to be able run a subset of the samples/languages.
 
 First, here are the things you need to set up to run everything:
 * **Select a language**: Add a system environment variable named **FUNCTIONS_WORKER_RUNTIME**
