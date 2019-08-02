@@ -45,7 +45,12 @@ First thing you'll want to try is to run the Function host locally.
       echo $PWD
       ```
       The output of $PWD is your current directory, use that full path
-4. Click debug - this should launch a new terminal and browser window. If you created a new http triggered function named "hello", you should be able to add "api/hello" to your base URL and see your Function's response and the `context.log` statement in the terminal.
+4. (optional) If you want to view logging output, set the following properties:
+   - WebJobs.Script.WebHost > Properties > Debug > Launch: Project
+   - Environment variables:
+       - `ASPNETCORE_ENVIRONMENT` = `Development`
+       - `AZURE_FUNCTIONS_ENVIRONMENT` = `Development`
+5. Click debug - this should launch a new terminal and browser window. If you created a new HTTP-triggered function named "hello", you should be able to add "api/hello" to your base URL and see your Function's response and the `context.log` statement in the terminal.
 
 If you want to test anything other than HTTP, it will require the `AzureWebJobsStorage` and `AzureWebJobsDashboard` settings get set to an Azure Storage Account connection string. You'll also need to add settings for any non-storage services you might want to connect to. You can do this via the same 3 methods described above.
 
