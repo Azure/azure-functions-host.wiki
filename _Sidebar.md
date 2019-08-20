@@ -14,6 +14,7 @@
 * [Renaming a Function](https://github.com/Azure/azure-functions-host/wiki/Renaming-a-Function)
 * [Retrieving information about the currently running function](https://github.com/Azure/azure-functions-host/wiki/Retrieving-information-about-the-currently-running-function)
 * [Site Extension Resolution](https://github.com/Azure/azure-functions-host/wiki/Site-Extension-Resolution)
+* [Linux Consumption Regions](https://github.com/Azure/azure-functions-host/wiki/Linux-Consumption-Regions)
 
 ### Dotnet Functions
 * [Assembly Resolution in Azure Functions](https://github.com/Azure/azure-functions-host/wiki/Assembly-Resolution-in-Azure-Functions)
