@@ -13,4 +13,4 @@ Linux Consumption is supported in the following regions -
 * West US
 
 
-New regions can be requested in the following issue: [Supporting Linux Consumption Regions](https://github.com/Azure/azure-functions-host/issues/4869) 
+New regions can be requested here: [Supporting Linux Consumption Regions](https://github.com/Azure/azure-functions-host/issues/4869) 
