@@ -112,3 +112,5 @@ More message handler implementations here: https://github.com/Azure/azure-functi
 5. `WorkerInitRequest`, `WorkerInitResponse` - Host and Worker exchange version info & capabilities
 6. `FunctionLoadRequest`, `FunctionLoadResponse` - Host sends Worker function metadata, Worker loads function
 7. `InvocationRequest`, `InvocationResponse` - Host sends function id, binding data, parameters, Worker response with function result
+
+More details on on the design here: https://github.com/Azure/azure-functions-powershell-worker/blob/dev/docs/designs/PowerShell-AzF-Overall-Design.md
