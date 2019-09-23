@@ -24,7 +24,7 @@ Follow the instructions in this section to update a function app which is create
 - Run `func extensions install -force`
 
 ### Updating function app targeting Java
-- Run `npm i -g azure-functions-core-tools@core --unsafe-perm true` to get the latest version of core tools
+- Run `npm i -g azure-functions-core-tools --unsafe-perm true` to get the latest version of core tools
 - Navigate to the root of the function app
 - Run `mvn clean package`
 - Navigate to `target\azure-functions\<your function app name>`
