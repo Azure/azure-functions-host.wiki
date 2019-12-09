@@ -1,3 +1,13 @@
+## Getting Started with 3.x Functions
+
+You can read how to quickly get started with 3.x functions [in this blog post](https://dev.to/azure/develop-azure-functions-using-net-core-3-0-gcm)
+
+## Migrated Apps to 3.x Functions
+
+You can see how to move existing apps to 3.x and modify local tools to target 3.x [in our documentation](https://docs.microsoft.com/en-us/azure/azure-functions/functions-versions#migrating-from-2x-to-3x).
+
+## Tracked gaps and path to GA
+
 Below are a few work items we are tracking before the January GA date.  You can begin using 3.x in production today.
 
 - PowerShell functions in 3.x are rolling out the week of Dec 9.
