@@ -1,6 +1,6 @@
 ## Getting Started with 3.x Functions
 
-You can read how to quickly get started with 3.x functions [in this blog post](https://dev.to/azure/develop-azure-functions-using-net-core-3-0-gcm)
+You can read how to quickly get started with 3.x functions [in this blog post](https://dev.to/azure/develop-azure-functions-using-net-core-3-0-gcm).
 
 ## Migrated Apps to 3.x Functions
 
