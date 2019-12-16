@@ -43,7 +43,29 @@ module.exports = function (context, req) {
 };
 ```
 
-### PowerShell, PHP, Python, Bash, Batch and other scripting languages
+### PowerShell on Functions V2 or Higher
+Function context information is exposed by the `$TriggerMetadata` variable in the `run.ps1` file. This variable contains the function name, directory, and invocation id. If you are using a template that does not have the `$TriggerMetadata` variable, you can get function directory via `$PSScriptRoot`. See example below:
+
+``` powershell
+using namespace System.Net
+
+# Input bindings are passed in via param block.
+param($Request, $TriggerMetadata)
+
+# Write to the Azure Functions log stream.
+Write-Host "PowerShell HTTP trigger function processed a request."
+
+write-output "Current directory:"
+write-output "PSScriptRoot: $PSScriptRoot"
+write-output "Directory: $($TriggerMetadata.FunctionDirectory)"
+
+write-output "FunctionName: $($TriggerMetadata.FunctionName)"
+write-output "InvocationId: $($TriggerMetadata.InvocationId)"
+
+# more code ...
+```
+
+### V1 Experimental Languages (PowerShell, PHP, Python, Bash, Batch and other scripting languages)
 
 Function context information is exposed by the following environment variables:
 
