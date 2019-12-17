@@ -43,6 +43,22 @@ module.exports = function (context, req) {
 };
 ```
 
+### Python
+The function context information can be exposed by introducing `context: func.Context` in the function parameter. This context contains **invocation_id**, **function_name** and **function_directory**. See example below:
+
+``` python
+import azure.functions as func
+
+
+def main(req: func.HttpRequest, context: func.Context) -> func.HttpResponse:
+    return func.HttpResponse(
+        f"invocation_id = {context.invocation_id}\n"
+        f"function_name = {context.function_name}\n"
+        f"function_directory = {context.function_directory}"
+    )
+
+```
+
 ### PowerShell on Functions V2 or Higher
 Function context information is exposed by the `$TriggerMetadata` variable in the `run.ps1` file. This variable contains the function name, directory, and invocation id. If you are using a template that does not have the `$TriggerMetadata` variable, you can get function directory via `$PSScriptRoot`. See example below:
 
