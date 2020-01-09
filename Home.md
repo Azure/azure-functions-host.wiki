@@ -30,6 +30,7 @@ First, here are the things you need to set up to run everything:
   - Set value to **dotnet** to run CSharp/Fsharp/Precompiled samples
   - Set value to **node** to run JavaScript samples
   - Set value to **java** to run Java samples
+  - Set value to **python** to run Python samples
 * **Dashboard**: Add **AzureWebJobsStorage** and **AzureWebJobsDashboard** with your storage account connection string
 * **BASH**: Add a system environment variable named **AzureWebJobs_BashPath** that points to the directory containing bash.exe. If you have [GitHub for Windows](https://desktop.github.com/) installed, it should be in that bin dir (**For reference**, the bash version on Azure is `4.3.42(5)-release` earlier version may not work)
 * **Python**: To run Python functions, install Python and add it to your PATH environment variable. Install the latest 3.x version (you can download from https://www.python.org/downloads/windows/).
