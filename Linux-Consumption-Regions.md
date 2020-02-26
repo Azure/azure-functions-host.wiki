@@ -4,24 +4,31 @@ Linux Consumption is supported in the following regions -
 * SouthEast Asia
 * East Asia
 * Central Korea
-* West India
 
-* East US2
-* East US
-* South Central US
-* West US2
-* West US
-* Central US
+## INDIA
+### West India
 
-* Central France
+## UNITED STATES
+### East US2
+### East US
+### South Central US
+### West US2
+### West US
+### Central US
 
-## Europe
+## FRANCE
+### Central France
+
+## EUROPE
 ### North Europe
 ### West Europe
+
+## UNITED KINGDOM
 ### South UK
 ### West UK
 
-* South Brazil
+## SOUTH AMERICA
+### South Brazil
 
 
 New regions can be requested here: [Supporting Linux Consumption Regions](https://github.com/Azure/azure-functions-host/issues/4869) 
