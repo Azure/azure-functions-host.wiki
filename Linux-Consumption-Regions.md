@@ -1,8 +1,13 @@
 Linux Consumption is supported in the following regions -
 
-* East Australia
-* SouthEast Asia
+### AUSTRALIA
+* Australia East
+
+### ASIA PACIFIC 
+* Southeast Asia
 * East Asia
+
+### KOREA
 * Central Korea
 
 ### INDIA
