@@ -14,25 +14,25 @@ Linux Consumption is supported in the following regions -
 * West India
 
 ### UNITED STATES
-* East US2
-* East US
-* South Central US
-* West US2
-* West US
 * Central US
+* East US
+* East US 2
+* South Central US
+* West US
+* West US 2
 
 ### FRANCE
 * Central France
 
-## EUROPE
+### EUROPE
 * North Europe
 * West Europe
 
-## UNITED KINGDOM
+### UNITED KINGDOM
 * UK South
 * UK West
 
-## BRAZIL
+### BRAZIL
 * Brazil South
 
 
