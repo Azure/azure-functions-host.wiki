@@ -14,6 +14,8 @@ Linux Consumption is supported in the following regions -
 * Central US
 
 * Central France
+
+** Europe
 * North Europe
 * West Europe
 * South UK
