@@ -15,11 +15,11 @@ Linux Consumption is supported in the following regions -
 
 * Central France
 
-** Europe
-* North Europe
-* West Europe
-* South UK
-* West UK
+## Europe
+### * North Europe
+### * West Europe
+### * South UK
+### * West UK
 
 * South Brazil
 
