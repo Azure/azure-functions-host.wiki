@@ -73,7 +73,17 @@ The sample includes a timer based scheduled job, so you will see the functions r
 * **QueueTrigger-Batch** - A Windows batch script that is triggered on queue messages written to `samples-batch` and writes the messages as output blobs to the `samples-output` container. It uses the same message format as above (expects an `id` property).
 * **ResizeImage** - A full end to end example demonstrating a Windows Batch script that is triggered when images are added to blob container `images-original`. The function resizes the image (using a companion exe), and writes the resulting resized image to blob container `images-resized`. The output binding binds to the `name` of the input blob and uses the same name for the resized image blob.
 
-### Build / Test
+### Build / Test Locally
+
+You can run and test Azure Functions locally by running the WebJobs.Script.WebHost project. It is recommended that you use Visual Studio and add the following environment variables (or properties): 
+- **AZURE_FUNCTIONS_ENVIRONMENT**
+  - Value: _Development_
+  - Meaning: Shows console logging
+- **AzureWebJobsScriptRoot**
+  - Value: Path to directory with the targeted Function App (the directory with host.json)
+  - Meaning: This is the Function App that you want to run
+
+### Build / Test in Azure
 
 Prerequisite: first go through the previous section about getting set up to run samples.
 
