@@ -3,7 +3,7 @@ Please see the [ReadMe](https://github.com/Azure/azure-webjobs-sdk-script/blob/m
 
 The main concept in this library is the **ScriptHost**. The ScriptHost is responsible for loading one or more function script files (either Node.js or C# files) along with a companion [function.json](https://github.com/Azure/azure-webjobs-sdk-script/wiki/function.json) metadata file, and bootstrapping those functions into a running [Azure WebJobs SDK](https://github.com/Azure/azure-webjobs-sdk) **JobHost**. Global host configuration options are specified in a [host.json](http://github.com/Azure/azure-webjobs-sdk-script/wiki/host.json) metadata file in the root of the scripts directory.
 
-If you're familiar with **JobHost** and its use in a continuous WebJob console app, the hosting model for ScriptHost will very familiar (ScriptHost is a subclass of JobHost):
+If you're familiar with **JobHost** and its use in a continuous WebJob console app, the hosting model for ScriptHost will be very familiar (ScriptHost is a subclass of JobHost):
 
 ```csharp
 static void Main(string[] args)
@@ -101,7 +101,7 @@ You can get the `Functions.Private.zip`/`WebJobs.Script.Host.zip` packages refer
 
 If you want HTTP function support (in addition to other triggered functions) then follow these steps. The high level here is that you'll be adding the ScriptHost runtime as a **private site extension** to your site. This site extension is an HTTP head that will accept and authenticate incoming requests before dispatching them to your functions. It maintains a ScriptHost instance internally which it keeps alive to process non HTTP functions. Your Function script files will be deployed to your **WWWW root**.
 
-1. Add your `AzureWebJobsStorage`/`AzureWebJobsDashboard` connection strings in the Ibiza portal AppSettings section of your WebApp host
+1. Add your `AzureWebJobsStorage`/`AzureWebJobsDashboard` connection strings in the Azure portal AppSettings section of your WebApp host
 2. Create a new folder `D:\HOME\SiteExtensions` in your site
 3. Use Kudu Drag/Drop (or FTP) to deploy the `Functions.Private.zip` package to that directory. In Kudu, drag the zip into D:\HOME and it will unzip things properly. You should be left with a folder `D:\HOME\SiteExtensions\Functions`
 4. Restart the site so the site extension is picked up
