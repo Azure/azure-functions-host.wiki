@@ -85,11 +85,6 @@ You can run and test Azure Functions locally by running the WebJobs.Script.WebHo
 
 ### Build / Test in Azure
 
-Prerequisite: first go through the previous section about getting set up to run samples.
-
-To build everything, run the tests, and produce the output packages (Nugets and Zips), you can just use VS, or you can run `msbuild WebJobs.Script.proj` from the root (ideally from an admin VS Developer Command Prompt). Outputs will be copied to the **bin** dir. 
-
-### Deployment
 Follow instructions on [deploying the Functions runtime as a private site extension](../wiki/Deploying-the-Functions-runtime-as-a-private-site-extension).
 
 ### Getting Help
