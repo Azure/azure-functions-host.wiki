@@ -90,49 +90,7 @@ Prerequisite: first go through the previous section about getting set up to run 
 To build everything, run the tests, and produce the output packages (Nugets and Zips), you can just use VS, or you can run `msbuild WebJobs.Script.proj` from the root (ideally from an admin VS Developer Command Prompt). Outputs will be copied to the **bin** dir. 
 
 ### Deployment
-
-> ⚠️ Trying to deploy Azure Functions V1 and beyond? Follow instructions on [deploying the Functions runtime as a private site extension](../wiki/Deploying-the-Functions-runtime-as-a-private-site-extension) instead.
-
-The Azure deployment model for ScriptHost is a work in progress. Eventually the ScriptHost will be installed automatically on all Azure WebApp workers, so you'll only need to deploy your scripts. However, for now, in addition to your scripts, you also have to deploy the ScriptHost binaries. There are **two options** for how you can deploy things, depending on whether you want HTTP function/WebHooks support, or just want to run standard WebJobs SDK type functions (e.g. Queue triggered functions, etc.) You can use [Kudu](https://github.com/projectkudu/kudu/wiki/Accessing-the-kudu-service) or FTP to do the below deploy operations. In both cases, you'll want to enable **AlwaysOn** on your site.
-
-You can get the `Functions.Private.zip`/`WebJobs.Script.Host.zip` packages referenced below from the latest release [here](https://github.com/Azure/azure-webjobs-sdk-script/releases).
-
-#### Option 1 (HTTP Function/WebHook support)
-
-If you want HTTP function support (in addition to other triggered functions) then follow these steps. The high level here is that you'll be adding the ScriptHost runtime as a **private site extension** to your site. This site extension is an HTTP head that will accept and authenticate incoming requests before dispatching them to your functions. It maintains a ScriptHost instance internally which it keeps alive to process non HTTP functions. Your Function script files will be deployed to your **WWWW root**.
-
-1. Add your `AzureWebJobsStorage`/`AzureWebJobsDashboard` connection strings in the Azure portal AppSettings section of your WebApp host
-2. Create a new folder `D:\HOME\SiteExtensions` in your site
-3. Use Kudu Drag/Drop (or FTP) to deploy the `Functions.Private.zip` package to that directory. In Kudu, drag the zip into D:\HOME and it will unzip things properly. You should be left with a folder `D:\HOME\SiteExtensions\Functions`
-4. Restart the site so the site extension is picked up
-5. In your wwww root (`D:\HOME\SITE\WWWROOT`) add your `host.json` and Function folders. Your script layout should follow the pattern shown in [the sample](http://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample)
-6. For HTTP functions, you'll need to add **secret files** (containing security keys used for securing your functions) to `D:\home\data\Functions\secrets`. See the example [here](https://github.com/Azure/azure-webjobs-sdk-script/tree/master/src/WebJobs.Script.WebHost/App_Data/secrets) in the repo. See the HTTP function example below which shows how a key is passed as a query string param.
-7. Now that you've configured everything, to test it out you can deploy the HttpTrigger sample to your site. Just copy it in to the live site. You'll then be able to invoke your function via a URL like: `http://<your-site>.azurewebsites.net/api/httptrigger?key=9b70f4005c5c7fda292c138fba8cb8a4b3072acc`
-
-The following image shows an example of what your directory should look like (this is a screen shot of my `D:\home\site\wwwroot` dir):
-
-![WWWRoot](https://cloud.githubusercontent.com/assets/1056548/13377653/c2deb30c-dd98-11e5-8d11-ef969542c2ff.png)
-
-#### Option 2 (No HTTP Function/WebHook Support)
-
-If you don't want HTTP function support, then you can deploy the ScriptHost as a **regular continuous WebJob** as you would for a normal WebJobs SDK job. Here are the steps:
-
-1. Add your `AzureWebJobsStorage`/`AzureWebJobsDashboard` connection strings in the Ibiza portal AppSettings section of your WebApp host
-2. In your continuous WebJob folder (e.g. `D:\home\site\wwwroot\app_data\jobs\continuous\ScriptHost`) add your `host.json` and Function folders. Your script layout should follow the pattern shown in [the sample](http://github.com/Azure/azure-webjobs-sdk-script/tree/master/sample)
-3. To the same continuous WebJob folder above, add a **bin** directory containing the **WebJobs.Script.Host** binaries. These binaries are in the `WebJobs.Script.Host.zip` file.
-4. A **run.cmd** file in the WebJob folder (peer to the bin dir) that invokes WebJobs.Script.Host.exe. The run file should contain the line `.\bin\Microsoft.Azure.WebJobs.Script.Host.exe`. When the WebJob starts, this will be the entry point, the ScriptHost will start up, load all the function scripts and begin running your functions. After this, if you look at the Process explorer in Kudu you should see something like this (notice the cmd process labeled "webjob"):
-5. (Optional) If your functions only include script files and no binary files that might get loaded/locked, you can increase your startup performance by **disabling shadow copy**. More on this in the notes below.
-
-![Process Explorer](https://cloud.githubusercontent.com/assets/1056548/22492537/2d8f8a04-e7df-11e6-9dcc-953890761665.PNG)
-
-The following image shows an example of what your directory should look like (this is a screen shot of my `D:\home\site\wwwroot\app_data\jobs\continuous\ScriptHost` dir):
-
-![ScriptDir](https://cloud.githubusercontent.com/assets/1056548/13377631/b5552974-dd97-11e5-9467-a3e58da0b681.png)
-
-Notes:
-
-* After constructing a job directory as above, you can **run it locally** before deploying it to Azure. If you start the ScriptHost locally, it will open a Console window showing the normal WebJobs SDK output.
-* If you are running Node.js functions and you have large NPM trees, or in general if your function content is all just script files (i.e. no binaries that might get loaded and locked), you can increase startup performance by **disabling shadow copy** of the job files. You can do this by placing a **settings.job** file next to your run.cmd file, with the content: `{ "is_in_place": true }`. More details on this in the Kudu wiki [here](https://github.com/projectkudu/kudu/wiki/WebJobs#settingsjobs-reference).
+Follow instructions on [deploying the Functions runtime as a private site extension](../wiki/Deploying-the-Functions-runtime-as-a-private-site-extension).
 
 ### Getting Help
 
