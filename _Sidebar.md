@@ -48,10 +48,15 @@
 * [Changes to Key Management in Functions V2](https://github.com/Azure/azure-functions-host/wiki/Changes-to-Key-Management-in-Functions-V2)
 
 # Contribute
-* [Authoring & Testing Language Extensions](https://github.com/Azure/azure-functions-host/wiki/Authoring-&-Testing-Language-Extensions)
+
+### Functions host
 * [Contributor Onboarding](https://github.com/Azure/azure-functions-host/wiki/Contributor-Onboarding)
-* [Deploying the Functions runtime as a private site extension](https://github.com/Azure/azure-functions-host/wiki/Deploying-the-Functions-runtime-as-a-private-site-extension)
 * [Development Process](https://github.com/Azure/azure-functions-host/wiki/Development-Process)
+* [Deploying the Functions runtime as a private site extension](https://github.com/Azure/azure-functions-host/wiki/Deploying-the-Functions-runtime-as-a-private-site-extension)
+
+### Language workers
+* [Authoring & Testing Language Extensions](https://github.com/Azure/azure-functions-host/wiki/Authoring-&-Testing-Language-Extensions)
+* [Bindings in out-of-proc](https://github.com/Azure/azure-functions-host/wiki/Bindings-in-out-of-proc-execution-model)
 * [Language Extensibility](https://github.com/Azure/azure-functions-host/wiki/Language-Extensibility)
 
 # Get Help
