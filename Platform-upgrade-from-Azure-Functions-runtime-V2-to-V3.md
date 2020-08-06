@@ -4,14 +4,16 @@ For more information on the upgrade, please refer to the [GitHub announcement](h
 
 Azure Functions V2 apps will be upgraded to run on the V3 runtime. Azure Functions V3 is highly compatible with V2 and the vast majority of apps will be upgraded seamlessly.
 
-Some .NET apps currently running in Azure Functions runtime V2 may be incompatible with V3. For each affected app, you can either choose to opt-out of the platform upgrade, meaning the underlying runtime for your app will continue to run but no longer receive security updates, or make changes to your app to be compatible with the changes.
+Some .NET apps currently running in Azure Functions runtime V2 may be incompatible with an optimized .NET Core 3.1 host. For each affected app, you can either choose to opt-out of the platform upgrade, meaning the underlying runtime for your app will continue to run on as-is but no longer receive security updates, or make changes to your app to be compatible with the changes.  
+
+Azure Functions V2 apps target .NET Core 2.1 (by default) or 2.2, and V3 apps target .NET Core 3.1. If you are using any APIs that have [changed in .NET Core 3.1](https://docs.microsoft.com/dotnet/core/compatibility/2.2-3.1), you will need to make modifications to your app.  We have been running analysis over the past few weeks and will send a direct notification to subscription owners if we detect your app has incompatible changes.  We will also make an effort to automatically opt these apps out of the upgrade.  If you are currently running a V2 app that is not using one of the impacted .NET APIs, no action is required.  Your app will continue to run on V2 and receive security and platform upgrades.
 
 ## Upgrading a .NET function app from runtime V2 to V3
 
-Azure Functions V2 apps target .NET Core 2.1 or 2.2, and V3 apps target .NET Core 3.1. If you are using any APIs that have [changed in .NET Core 3.1](https://docs.microsoft.com/dotnet/core/compatibility/2.2-3.1), you will need to make modifications to your app. The steps required to upgrade your application can be found in [our documentation](https://docs.microsoft.com/azure/azure-functions/functions-versions#migrating-from-2x-to-3x).
+If your V2 app is using one of these APIs, we recommend upgrading to V3. The steps required to upgrade your application can be found in [our documentation](https://docs.microsoft.com/azure/azure-functions/functions-versions#migrating-from-2x-to-3x).
 
-## Opting out of the upgrade (remain on Azure Functions V2)
+## Opting out of the upgrade
 
-If you do not upgrade your app to Azure Functions runtime V3, you may “pin” your app to Azure Functions V2.
+If you do not upgrade your app to Azure Functions runtime V3, you may “pin” your app to the version of Azure Functions v2 before the platform upgrade that will impact these APIs.
 
 To pin your app to Azure Functions V2, update the application setting `FUNCTIONS_EXTENSION_VERSION` to `~2.0`.
