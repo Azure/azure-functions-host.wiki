@@ -1,4 +1,4 @@
-Since this API is exposed by the runtime, the base URL is: `https://<functionappname>.azurewebsites.net/`
+Since this API is exposed by the runtime, the base URL is: `https://<functionappname>.azurewebsites.net/`. Hitting the URLs require the [functions' master key](https://docs.microsoft.com/en-us/azure/azure-functions/functions-manually-run-non-http#get-the-functions-master-key) to be passed in the header as `x-functions-key`.
 
 ## Host status API
 
