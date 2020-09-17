@@ -83,6 +83,24 @@ You can run and test Azure Functions locally by running the WebJobs.Script.WebHo
   - Value: Path to directory with the targeted Function App (the directory with host.json)
   - Meaning: This is the Function App that you want to run
 
+#### Extension bundle configuration
+If the function app being used as part of the debugging setup is configured to used extension bundles. You would need to configured the following 2 things.
+1. Environment variable: 
+      - Name: FUNCTIONS_CORETOOLS_ENVIRONMENT
+      - Value: true
+      - Meaning: Configured to let function runtime know that it is running in the context of local development environment.
+2. Host.json configuration:
+      ```
+         {
+            "version": "2.0",
+            "extensionBundle": {
+               "id": "Microsoft.Azure.Functions.ExtensionBundle",
+               "version": "[1.*, 2.0.0)", 
+               "downloadPath": "<newDirectory>"
+              }
+          }
+      ```
+
 ### Build / Test in Azure
 
 Follow instructions on [deploying the Functions runtime as a private site extension](../wiki/Deploying-the-Functions-runtime-as-a-private-site-extension).
