@@ -17,3 +17,5 @@ If your V2 app is using one of these APIs, we recommend upgrading to V3. The ste
 If you do not upgrade your app to Azure Functions runtime V3, you may “pin” your app to the version of Azure Functions v2 before the platform upgrade that will impact these APIs.
 
 To pin your app to Azure Functions V2, update the application setting `FUNCTIONS_EXTENSION_VERSION` to `~2.0`.
+
+UPDATE (Oct 5 2020): To prevent existing applications from being impacted, we will begin the process of automatically opting out apps that are still at risk for breaking that have not either upgraded to v3 or opted out already.  We will opt the apps out by changing the `FUNCTIONS_EXTENSION_VERSION` to `~2.0`.  It is worth noting by redeploying from something like an ARM template users may inadvertently opt back in if they change that setting.
