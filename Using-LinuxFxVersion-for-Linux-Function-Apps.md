@@ -8,7 +8,7 @@ Upgrading the language version of an existing function app can be done by updati
 
 ## Host Versions
 
-When an app has linuxfxversion set in the '<language>|<language version>' format specified above, it means that the app is set to the latest functions host version. If for any reason, a function app does not want to use the latest functions host version, then the app can be pinned to a particular host version. This is done by directly specifying the image url in 'LinuxFxVersion' field. For example: if we want to pin a node 10 function app to say host version 3.0.13142 - 
+When an app has linuxfxversion set in the 'language|language version' format specified above, it means that the app is set to the latest functions host version. If for any reason, a function app does not want to use the latest functions host version, then the app can be pinned to a particular host version. This is done by directly specifying the image url in 'LinuxFxVersion' field. For example: if we want to pin a node 10 function app to say host version 3.0.13142 - 
 
 ### For linux app service/elastic premium apps -
 Set LinuxFxVersion to 'DOCKER|mcr.microsoft.com/azure-functions/node:3.0.13142-node10-appservice'.
