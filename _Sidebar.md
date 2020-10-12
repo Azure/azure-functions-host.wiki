@@ -15,7 +15,7 @@
 * [Retrieving information about the currently running function](https://github.com/Azure/azure-functions-host/wiki/Retrieving-information-about-the-currently-running-function)
 * [Site Extension Resolution](https://github.com/Azure/azure-functions-host/wiki/Site-Extension-Resolution)
 * [Linux Consumption Regions](https://github.com/Azure/azure-functions-host/wiki/Linux-Consumption-Regions)
-
+* [Using LinuxFxVersion for Linux Function apps](https://github.com/Azure/azure-functions-host/wiki/Using-LinuxFxVersion-for-Linux-Function-Apps)
 ### Dotnet Functions
 * [Assembly Resolution in Azure Functions](https://github.com/Azure/azure-functions-host/wiki/Assembly-Resolution-in-Azure-Functions)
 * [ILogger](https://github.com/Azure/azure-functions-host/wiki/ILogger)
