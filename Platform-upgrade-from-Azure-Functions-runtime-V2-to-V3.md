@@ -12,6 +12,10 @@ Azure Functions V2 apps target .NET Core 2.1 (by default) or 2.2, and V3 apps ta
 
 If your V2 app is using one of these APIs, we recommend upgrading to V3. The steps required to upgrade your application can be found in [our documentation](https://docs.microsoft.com/azure/azure-functions/functions-versions#migrating-from-2x-to-3x).
 
+## Upgrading core tools
+
+We recommend for anyone staying with the 2.x supported version upgrades to the 3.x version of core tools once the upgrade has completed.  If you are opting out of the upgrade, you should remain on the 2.x version of the core tools.
+
 ## Opting out of the upgrade
 
 If you do not upgrade your app to Azure Functions runtime V3, you may “pin” your app to the version of Azure Functions v2 before the platform upgrade that will impact these APIs.
