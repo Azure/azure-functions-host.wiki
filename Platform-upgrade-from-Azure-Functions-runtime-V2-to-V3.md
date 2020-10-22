@@ -18,4 +18,10 @@ If you do not upgrade your app to Azure Functions runtime V3, you may “pin” 
 
 To pin your app to Azure Functions V2, update the application setting `FUNCTIONS_EXTENSION_VERSION` to `~2.0`.
 
+### Opting out for Linux apps
+
+If you are running functions on the Linux Consumption plan, to opt out you will need to update the application for `linuxFxVersion` to `DOCKER|mcr.microsoft.com/azure-functions/mesh:2.0.14786`.
+
+If you are running functions in a Linux Functions Premium or Linux App Service, to opt out you will need to update the application setting for `linuxFxVersion` to `DOCKER|mcr.microsoft.com/azure-functions/dotnet:2.0.14786-appservice`.
+
 UPDATE (Oct 5 2020): To prevent existing applications from being impacted, we will begin the process of automatically opting out apps that are still at risk for breaking that have not either upgraded to v3 or opted out already.  We will opt the apps out by changing the `FUNCTIONS_EXTENSION_VERSION` to `~2.0`.  It is worth noting by redeploying from something like an ARM template users may inadvertently opt back in if they change that setting.
