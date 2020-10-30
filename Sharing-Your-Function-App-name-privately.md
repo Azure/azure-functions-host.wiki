@@ -7,7 +7,9 @@ However, if you prefer not to share it publicly on the forum or in a Github issu
 
 ![](https://cloud.githubusercontent.com/assets/1056548/23677333/9439c7cc-0334-11e7-875b-17e69b1b4a77.PNG)
 
-Note: If for some reason the above steps do not work (may be because the app is broken completely / portal inaccessible etc) you can do the following
+# Option 2
+
+If for some reason the above steps do not work (may be because the app is broken completely / portal inaccessible etc) you can do the following
 - Generate a new guid Ex: e620ba98-aca6-435f-adec-d9055ab9451c
 - Send a request to [Function app name].azurewebsites.net/api/[GUID]
 Ex: myfunctions.azurewebsites.net/api/e620ba98-aca6-435f-adec-d9055ab9451c
