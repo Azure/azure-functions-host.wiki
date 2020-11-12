@@ -1,4 +1,11 @@
-## Language Extensibility 
+## Language Extensibility Options
+There are two main options for language extensibility in Azure Functions.
+* **Custom handler** - Recommended for most scenarios when you want to write Azure Functions in any language. Communicates with the Azure Functions host over HTTP. To learn more, see [Azure Functions custom handlers documentation](https://docs.microsoft.com/en-us/azure/azure-functions/functions-custom-handlers).
+* **gRPC language worker** - Recommended if you want to build a custom Azure Functions language worker. Communicates with the Azure Functions host using gRPC.
+
+The rest of this article describes the gRPC language worker.
+
+## gRPC Language Extensibility 
 In order to bring Language Extensibility to functions, we've split the functions runtime into the host (which manages function events), and language worker processes (which runs user functions for a given language). These two pieces communicate using `gRPC` as a messaging layer.
 
 ### Language Worker Implementations
