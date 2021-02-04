@@ -16,6 +16,8 @@ If your V2 app is using one of these APIs, we recommend upgrading to V3. The ste
 
 We recommend for anyone staying with the 2.x supported version upgrades to the 3.x version of core tools once the upgrade has completed.  If you are opting out of the upgrade, you should remain on the 2.x version of the core tools.
 
+For instructions on how to upgrade to the 3.x version of core tools, please refer to [this page](https://docs.microsoft.com/en-us/azure/azure-functions/functions-run-local?tabs=windows%2Ccsharp%2Cbash#v2).
+
 ## Opting out of the upgrade
 
 If you do not upgrade your app to Azure Functions runtime V3, you may “pin” your app to the version of Azure Functions v2 before the platform upgrade that will impact these APIs.
