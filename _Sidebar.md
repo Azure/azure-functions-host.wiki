@@ -58,6 +58,7 @@
 * [Authoring & Testing Language Extensions](https://github.com/Azure/azure-functions-host/wiki/Authoring-&-Testing-Language-Extensions)
 * [Bindings in out-of-proc](https://github.com/Azure/azure-functions-host/wiki/Bindings-in-out-of-proc-execution-model)
 * [Language Extensibility](https://github.com/Azure/azure-functions-host/wiki/Language-Extensibility)
+* [Worker Capabilities](https://github.com/Azure/azure-functions-host/wiki/Out-of-Proc-Worker-Capabilities)
 
 # Get Help
 * [Investigating and reporting issues with timer triggered functions not firing](https://github.com/Azure/azure-functions-host/wiki/Investigating-and-reporting-issues-with-timer-triggered-functions-not-firing)
