@@ -10,7 +10,7 @@ Always serialize HTTP body as raw bytes.
 [Relevant code.](https://github.com/Azure/azure-functions-host/blob/9ac904e34b744d95a6f746921556235d4b2b3f0f/src/WebJobs.Script.Grpc/MessageExtensions/GrpcMessageConversionExtensions.cs#L233)
 
 ### TypedDataCollection
-Knows how to handle TypedData collections [like this](https://github.com/Azure/azure-functions-language-worker-protobuf/blob/dev/src/proto/FunctionRpc.proto#L329-L332). (Supports string[], byte[][], long[], double[] - change prompted from Java worker.)
+Knows how to handle TypedData collections [like this](https://github.com/Azure/azure-functions-language-worker-protobuf/blob/dev/src/proto/FunctionRpc.proto#L329-L332). For example, with EventHub Cardinality=Many, we want to support an array of binary data and not a char[]. Supports string[], byte[][], long[], double[].
 
 [Introduced here.](https://github.com/Azure/azure-functions-host/commit/79752f28226953e74c336b6310a2828422fd9aa3)
 [Relevant code.](https://github.com/Azure/azure-functions-host/blob/9ac904e34b744d95a6f746921556235d4b2b3f0f/src/WebJobs.Script.Grpc/MessageExtensions/GrpcMessageConversionExtensions.cs#L72)
