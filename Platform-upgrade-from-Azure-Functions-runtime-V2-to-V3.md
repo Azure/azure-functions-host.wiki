@@ -26,7 +26,7 @@ To pin your app to Azure Functions V2, update the application setting `FUNCTIONS
 
 ### Opting out for Linux apps
 
-If you are running functions on the Linux Consumption plan, to opt out you will need to update update the application setting `FUNCTIONS_EXTENSION_VERSION` to `~2.0`.
+If you are running functions on the Linux Consumption plan, to opt out you will need to update update the application setting `FUNCTIONS_EXTENSION_VERSION` to `~2.0`. If your LinuxFxVersion is empty, then please set that to your runtime and runtime version as well (Ex: For a Node 8 app, you can set LinuxFxVersion to NODE|8)
 
 If you are running functions in a Linux Functions Premium or Linux App Service, to opt out you will need to update the site config: `linuxFxVersion` to `DOCKER|mcr.microsoft.com/azure-functions/dotnet:2.0.14786-appservice`.
 
