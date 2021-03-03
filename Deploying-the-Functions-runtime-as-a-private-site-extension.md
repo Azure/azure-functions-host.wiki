@@ -1,7 +1,7 @@
 If you already have a Function App, you can use the following steps to deploy your own Functions runtime as a private site extension. **Note: these steps only work on Functions Apps on a regular App Service Plan and not on Function Apps on a Consumption Plan.**
 
 - First you need a **Functions.Private.zip** site extension package in the proper format
-  - you can get one from the release assets of the specific version on github, e.g. https://github.com/Azure/azure-functions-host/releases/tag/v3.0.14916 and Functions.Private.3.0.14916.win-x32.inproc.zip is the specific asset in this case.
+  - you can get one from the release assets of the specific version on github, e.g. https://github.com/Azure/azure-functions-host/releases/tag/v3.0.14916 and `Functions.Private.3.0.14916.win-x32.inproc.zip` is the specific asset in this case.
   - or you can build the private package yourself:
     - *V1*:
        - In VS, right click the WebJobs.Script.WebHost project and choose Publish
