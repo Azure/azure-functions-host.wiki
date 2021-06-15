@@ -1,1 +1,1 @@
-Contents TBD.
+- If your app is using consumption plan, ensure **WEBSITE_USE_PLACEHOLDER** it not set to 0.
