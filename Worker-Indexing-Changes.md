@@ -30,6 +30,6 @@
 
     > `WorkerMetadataResponse` includes a list of `WorkerFunctionIndexingResponse` messages and an overall `StatusResult` attribute.
 
-- **Added new initialization code path to `RpcFunctionInvocationDispatcher`:** new functions break up the original `InitializeAsync` logic to allow the host to send the `WorkerMetadataRequest` in the middle of the channel initialization process.
+- **Added new initialization code path to `RpcFunctionInvocationDispatcher`:** new functions break up the original `InitializeAsync` logic to allow the host to send the `WorkerMetadataRequest` in the middle of the channel initialization process. The logic also needed to be broken up because the invocation buffers and invocation requests can only be made once the host has metadata to operate with.
 
 - **Added feature flag, `FeatureFlagEnableWorkerIndexing`, in front of new worker indexing code path**
