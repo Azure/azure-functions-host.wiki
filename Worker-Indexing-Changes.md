@@ -11,7 +11,7 @@
 ## New host flow with worker indexing:
 
 ### At `ScriptHost` startup, the host requests for the worker to index the functions and send back the function metadata through `WorkerFunctionMetadataProvider`.
-<img src="https://user-images.githubusercontent.com/44328061/125210840-35b1ee80-e270-11eb-9666-6565e81822dc.png" alt="Worker Indexing Host Flow" width="1200"/>
+<img src="https://user-images.githubusercontent.com/44328061/125210840-35b1ee80-e270-11eb-9666-6565e81822dc.png" alt="Worker Indexing Host Flow" width="1400"/>
 
 ***
 
