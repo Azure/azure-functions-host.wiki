@@ -23,7 +23,7 @@
 
 - **Edited `FunctionMetadataManager` constructor:** added the metadata provider factory to the constructor for later use in `LoadFunctionMetadata` (getting the appropriate provider and calling `GetFunctionMetadata` on it).
 
-- **New GRPC message types:** `WorkerMetadataRequest`, `WorkerMetadataResponse`, `WorkerFunctionIndexingResponse`
+- **New GRPC message types:** `WorkerFunctionMetadataRequest`, `WorkerFunctionMetadataResponse`, `WorkerFunctionMetadata`
     > `WorkerFunctionMetadata` includes all information necessary to populate `FunctionMetadata` and convey the indexing status for each function (ie. success, failure, etc.). Each of these messages corresponds to a single function.
 
     > `WorkerFunctionMetadataRequest` sends the function app directory to the worker.
