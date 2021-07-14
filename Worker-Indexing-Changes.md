@@ -24,11 +24,11 @@
 - **Edited `FunctionMetadataManager` constructor:** added the metadata provider factory to the constructor for later use in `LoadFunctionMetadata` (getting the appropriate provider and calling `GetFunctionMetadata` on it).
 
 - **New GRPC message types:** `WorkerMetadataRequest`, `WorkerMetadataResponse`, `WorkerFunctionIndexingResponse`
-    > `WorkerFunctionIndexingResponse` includes all information necessary to populate `FunctionMetadata` and convey the indexing status for each function (ie. success, failure, etc.). Each of these messages corresponds to a single function.
+    > `WorkerFunctionMetadata` includes all information necessary to populate `FunctionMetadata` and convey the indexing status for each function (ie. success, failure, etc.). Each of these messages corresponds to a single function.
 
-    > `WorkerMetadataRequest` sends the function app directory to the worker.
+    > `WorkerFunctionMetadataRequest` sends the function app directory to the worker.
 
-    > `WorkerMetadataResponse` includes a list of `WorkerFunctionIndexingResponse` messages and an overall `StatusResult` attribute.
+    > `WorkerFunctionMetadataResponse` includes a list of `WorkerFunctionMetadata` messages and an overall `StatusResult` attribute.
 
 - **Added new initialization code path to `RpcFunctionInvocationDispatcher`:** new functions break up the original `InitializeAsync` logic to allow the host to send the `WorkerMetadataRequest` in the middle of the channel initialization process. The logic also needed to be broken up because the invocation buffers and invocation requests can only be made once the host has metadata to operate with.
 
