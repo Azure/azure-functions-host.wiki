@@ -24,12 +24,15 @@
 - **Edited `FunctionMetadataManager` constructor:** added the metadata provider factory to the constructor for later use in `LoadFunctionMetadata` (getting the appropriate provider and calling `GetFunctionMetadata` on it).
 
 - **New GRPC message types:** `WorkerFunctionMetadataRequest`, `WorkerFunctionMetadataResponse`, `WorkerFunctionMetadata`
-    > `WorkerFunctionMetadata` includes all information necessary to populate `FunctionMetadata` and convey the indexing status for each function (ie. success, failure, etc.). Each of these messages corresponds to a single function.
-
     > `WorkerFunctionMetadataRequest` sends the function app directory to the worker.
 
     > `WorkerFunctionMetadataResponse` includes a list of `WorkerFunctionMetadata` messages and an overall `StatusResult` attribute.
 
+    > `WorkerFunctionMetadata` includes all information necessary to populate `FunctionMetadata` and convey the indexing status for each function (ie. 
+    success, failure, etc.). Each of these messages corresponds to a single function.
+
 - **Added new initialization code path to `RpcFunctionInvocationDispatcher`:** new functions break up the original `InitializeAsync` logic to allow the host to send the `WorkerMetadataRequest` in the middle of the channel initialization process. The logic also needed to be broken up because the invocation buffers and invocation requests can only be made once the host has metadata to operate with.
 
 - **Added feature flag, `FeatureFlagEnableWorkerIndexing`, in front of new worker indexing code path**
+
+- **Added `WorkerCapabilities` service to store capabilities for each worker runtime in a central structure. Every time a new worker channel sends its capabilities to the host, we update the _workerCapabilities structure in `WorkerCapabilities` that can later be queried through `GetCapabilityValue(runtimeLanguage, capabilityName)`**
