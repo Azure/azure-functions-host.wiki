@@ -26,7 +26,7 @@
 - **New GRPC message types:** `FunctionsMetadataRequest`, `FunctionMetadataResponses`
     > `FunctionsMetadataRequest` sends the function app directory to the worker.
 
-    > `FunctionMetadataResponses` includes a list of `FunctionLoadResponse` messages and an overall `StatusResult` attribute. Each of these `FunctionLoadResponse` messages contains the function ID and corresponding `RpcFunctionMetadata` message.
+    > `FunctionMetadataResponses` includes a list of `FunctionLoadRequest` messages and an overall `StatusResult` attribute. Each of these `FunctionLoadRequest` messages contains the function ID and corresponding `RpcFunctionMetadata` message.
 
 - **Added new initialization code path to `RpcFunctionInvocationDispatcher`:** new functions break up the original `InitializeAsync` logic to allow the host to send the `WorkerMetadataRequest` in the middle of the channel initialization process. The logic also needed to be broken up because the invocation buffers and invocation requests can only be made once the host has metadata to operate with.
 
