@@ -2,7 +2,7 @@
 
 ## Current host flow without worker indexing:
 
-### At `ScriptHost` startup, the host requests for `HostFunctionMetadataProvider` to index the functions.
+#### At `ScriptHost` startup, the host requests for `HostFunctionMetadataProvider` to index the functions.
 
 <img src="https://user-images.githubusercontent.com/44328061/125210548-6d1f9b80-e26e-11eb-9858-51d14b7d9d3e.png" alt="Original Host Flow" width="800"/>
 
@@ -10,18 +10,16 @@
 
 ## New host flow with worker indexing:
 
-### At `ScriptHost` startup, the host requests for the worker to index the functions and send back the function metadata through `WorkerFunctionMetadataProvider`.
+#### At `ScriptHost` startup, the host requests for the worker to index the functions and send back the function metadata through `WorkerFunctionMetadataProvider`.
 <img src="https://user-images.githubusercontent.com/44328061/126363750-48984a44-5e23-41c1-9261-d088a04e55bc.png" alt="Worker Indexing Host Flow" width="1400"/>
 
 ***
 
 ## Changes that were made
 
-- **New metadata provider:** `WorkerFunctionMetadataProvider` communicates with the worker to get the function metadata. It also validates the received metadata before sending it back to `FunctionMetadataManager`
+- **New metadata provider:** `WorkerFunctionMetadataProvider` communicates with the worker to get the function metadata. It also validates the received metadata before sending it back to `FunctionMetadataManager`.
 
-- **New metadata provider factory:** `FunctionMetadataProviderFactory` was created to provide a specific metadata provider to `FunctionMetadataManager` depending on if the host was indexing or if the worker was indexing. Also, to make the distinction between each type of metadata provider more clear, the original `FunctionMetadataProvider.cs` file was renamed to `HostFunctionMetadataProvider`.
-
-- **Edited `FunctionMetadataManager` constructor:** added the metadata provider factory to the constructor for later use in `LoadFunctionMetadata` (getting the appropriate provider and calling `GetFunctionMetadata` on it).
+- **`FunctionMetadataManager.LoadFunctionMetadata`:** now checks to see if worker can index or not. Based on this result, either a new `WorkerFunctionMetadatProvider `is created or the DI `HostFunctionMetadataProvider `is used.
 
 - **New GRPC message types:** `FunctionsMetadataRequest`, `FunctionMetadataResponses`
     > `FunctionsMetadataRequest` sends the function app directory to the worker.
@@ -32,4 +30,4 @@
 
 - **Added feature flag, `FeatureFlagEnableWorkerIndexing`, in front of new worker indexing code path**
 
-- **Added utility function `Utility.CanWorkerIndex(RpcWorkerConfig workerConfig)` to check to see if the worker can index or not. It returns true if the feature flag is enabled and the `worker.config.json` file states that the worker can index. Otherwise, it returns false.**
+- **Added utility function `Utility.CanWorkerIndex(RpcWorkerConfig workerConfig, IEnvironment environment)` to check to see if the worker can index or not.** It returns true if the feature flag is enabled and the `worker.config.json` file states that the worker can index. Otherwise, it returns false.
