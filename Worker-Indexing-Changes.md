@@ -31,3 +31,12 @@
 - **Added feature flag, `FeatureFlagEnableWorkerIndexing`, in front of new worker indexing code path**
 
 - **Added utility function `Utility.CanWorkerIndex(RpcWorkerConfig workerConfig, IEnvironment environment)` to check to see if the worker can index or not.** It returns true if the feature flag is enabled and the `worker.config.json` file states that the worker can index. Otherwise, it returns false.
+
+---
+
+## How to Set Up Local Worker Indexing Environment (feat. Python Worker)
+
+1. Pull the latest version of _dev_ locally.
+2. Then, set the `AzureWebJobsFeatureFlags `environment variable to have this value: `EnableWorkerIndexing`. 
+3. To set up the worker, [follow these instructions](https://github.com/Azure/azure-functions-python-worker/wiki/Debug-Python-Worker-with-Azure-Functions-Host). 
+4. Set a `"workerIndexing" : "true"` property within the Python worker's `worker.config.json` file. 
