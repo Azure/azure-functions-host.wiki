@@ -52,3 +52,11 @@ POST /admin/host/synctriggers/
 
 Response: empty body
 
+
+## PUT function API
+
+```
+PUT /admin/function/{function_name}
+```
+
+Response: 201 (Created) if successful, 400 for bad requests (function name invalid or app in read-only mode), 500 if failed to create
