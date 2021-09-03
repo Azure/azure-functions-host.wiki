@@ -53,7 +53,7 @@ POST /admin/host/synctriggers/
 Response: empty body
 
 
-## PUT function API
+## Create function API
 
 ```
 PUT /admin/function/{function_name}
