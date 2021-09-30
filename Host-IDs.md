@@ -1,6 +1,6 @@
 ### Overview
 
-The Functions Host uses a Host ID to uniquely identify a particular Function App. By default, the ID is auto-generated from the Function App name. In advanced scenarios, the ID can also be specified manually via App Settings (see below).
+The Functions Host uses a Host ID to uniquely identify a particular Function App. By default, the ID is auto-generated from the Function App name, by taking the first 32 characters. In advanced scenarios, the ID can also be specified manually via App Settings (see below). This ID is used by the system to correlate and store per-app information in storage.
 
 ### Host ID Collisions
 
