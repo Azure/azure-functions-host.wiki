@@ -13,7 +13,7 @@ In **Functions v3** we added detection for this situation and a warning will be 
 Options for addressing collisions:
 
 1. Point your app at a different storage account.
-2. Rename your app so something less than 32 characters in length. This will change the computed Host ID for the app and remove the collision.
+2. Rename your app to something less than 32 characters in length. This will change the computed Host ID for the app and remove the collision.
 3. Provide an explicit Host ID for your app(s) so they don't conflict anymore (see [below](https://github.com/Azure/azure-functions-host/wiki/Host-IDs#host-id-override)).
 4. In the case of v4 hard failure, you can disable this error via the `FUNCTIONS_HOSTID_CHECK_LEVEL` app setting. Only do this if none of the options above are possible for you. Possible values for this setting are "Warning" and "Error".
 
