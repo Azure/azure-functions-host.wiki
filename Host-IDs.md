@@ -11,7 +11,7 @@ Options for addressing this error:
 1. Point your app at a different storage account.
 2. Rename your app so something less than 32 characters in length. This will change the computed HostID for the app and remove the collision.
 3. Add an app setting AzureFunctionsWebHost:hostId to your app to override the computed HostID with the one you specify.
-4. Disable this error via the FUNCTIONS_HOSTID_CHECK_LEVEL. Only do this if none of the options above are possible for you.
+4. Disable this error via the FUNCTIONS_HOSTID_CHECK_LEVEL app setting. Only do this if none of the options above are possible for you. Possible values for this setting are "Warning" and "Error".
 
 Keep in mind that pointing an existing app to a new storage account, or changing the HostID or name of the function app can impact function processing. For example, BlobTrigger tracks whether it's processed individual blobs by writing "receipts" under a HostID path in storage. If the HostID changes or you point to a new storage account, that can lead to blobs being reprocessed. For a new app that hasn't processed work yet, this won't be a problem.
 
