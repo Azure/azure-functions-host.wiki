@@ -1,6 +1,6 @@
 ### Overview
 
-The Functions Host uses a Host ID to uniquely identify a particular Function App. By default, the ID is auto-generated from the Function App name.
+The Functions Host uses a Host ID to uniquely identify a particular Function App. By default, the ID is auto-generated from the Function App name. In advanced scenarios, the ID can also be specified manually via App Settings (see below).
 
 ### Host ID Collisions
 
@@ -11,8 +11,16 @@ Options for addressing this error:
 1. Point your app at a different storage account.
 2. Rename your app so something less than 32 characters in length. This will change the computed HostID for the app and remove the collision.
 3. Add an app setting AzureFunctionsWebHost:hostId to your app to override the computed HostID with the one you specify.
-4. Disable this error via the FUNCTIONS_HOSTID_CHECK_LEVEL app setting. Only do this if none of the options above are possible for you. Possible values for this setting are "Warning" and "Error".
+4. You can disable this error via the `FUNCTIONS_HOSTID_CHECK_LEVEL` app setting. Only do this if none of the options above are possible for you. Possible values for this setting are "Warning" and "Error".
 
 Keep in mind that pointing an existing app to a new storage account, or changing the HostID or name of the function app can impact function processing. For example, BlobTrigger tracks whether it's processed individual blobs by writing "receipts" under a HostID path in storage. If the HostID changes or you point to a new storage account, that can lead to blobs being reprocessed. For a new app that hasn't processed work yet, this won't be a problem.
 
+### Host ID Override
+
+You can specify an explicit Host ID for your app via app settings:
+
+* `AzureFunctionsWebHost__hostId` (Windows and Linux)
+* `AzureFunctionsWebHost:hostId` (Windows only)
+
+The value for the ID must be are under 32 characters in length. Other restrictions the value must satisfy are [here](https://github.com/Azure/azure-webjobs-sdk/blob/dev/src/Microsoft.Azure.WebJobs.Host/Executors/HostIdValidator.cs#L8). An easy way to generate an ID would be to take a GUID, remove the dashes and make it lower case, e.g. 1835D7B5-5C98-4790-815D-072CC94C6F71 => 1835d7b55c984790815d072cc94c6f71
 
