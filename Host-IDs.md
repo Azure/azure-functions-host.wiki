@@ -1,6 +1,6 @@
 ### Overview
 
-The Functions Host uses a Host ID to uniquely identify a particular Function App. By default, the ID is auto-generated from the Function App name, by taking the first 32 characters. In advanced scenarios, the ID can also be specified manually via App Settings (see below). This Host ID is used by the platform to store per-app correlated control/tracking information in the storage account.
+The Functions Host uses a Host ID to uniquely identify a particular Function App. By default, the ID is auto-generated from the Function App name, by taking the first 32 characters. In advanced scenarios, the ID can also be specified manually via App Settings (see [below](https://github.com/Azure/azure-functions-host/wiki/Host-IDs#host-id-override)). This Host ID is used by the platform to store per-app correlated control/tracking information in the storage account.
 
 ### Host ID Collisions
 
