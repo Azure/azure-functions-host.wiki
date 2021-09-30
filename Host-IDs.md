@@ -4,7 +4,7 @@ The Functions Host uses a Host ID to uniquely identify a particular Function App
 
 ### Host ID Collisions
 
-If you have multiple Function Apps sharing a single storage account and they're each using the same Host ID (generated or explicit), that can result in a Host ID collision. For example, if you have multiple apps with names longer than 32 characters their computed IDs may be the same. For example, assume two Function Apps with names **myfunctionappwithareallylongname-eastus-production** and **myfunctionappwithareallylongname-westus-production** are sharing the same storage account. The first 32 characters of these names are the same, resulting in the same Host ID **myfunctionappwithareallylongname** for being generated for each.
+If you have multiple Function Apps sharing a single storage account and they're each using the same Host ID (generated or explicit), that can result in a Host ID collision. For example, if you have multiple apps with names longer than 32 characters their computed IDs may be the same. Consider two Function Apps with names **myfunctionappwithareallylongname-eastus-production** and **myfunctionappwithareallylongname-westus-production** that are sharing the same storage account. The first 32 characters of these names are the same, resulting in the same Host ID **myfunctionappwithareallylongname** being generated for each.
 
 When multiple apps are using the same Host ID (a collision), this can result incorrect behaviors. For example, some triggers like TimerTrigger/BlobTrigger store tracking info by Host ID and can behave incorrectly when multiple apps use the same ID.
 
