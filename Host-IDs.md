@@ -1,21 +1,25 @@
 ### Overview
 
-The Functions Host uses a Host ID to uniquely identify a particular Function App. By default, the ID is auto-generated from the Function App name, by taking the first 32 characters. In advanced scenarios, the ID can also be specified manually via App Settings (see [below](https://github.com/Azure/azure-functions-host/wiki/Host-IDs#host-id-override)). This Host ID is used by the platform to store per-app correlated control/tracking information in the storage account.
+The Functions Host uses a Host ID to uniquely identify a particular Function App. By default, the ID is auto-generated from the Function App name, by taking the first 32 characters. In advanced scenarios, the ID can also be specified manually via App Settings (see [below](https://github.com/Azure/azure-functions-host/wiki/Host-IDs#host-id-override)). This ID is used by the platform to store per-app correlated control/tracking information in the storage account.
 
 ### Host ID Collisions
 
-If you have multiple Function Apps sharing a single storage account and they're each using the same Host ID, that can result in a Host ID collision.  When multiple apps are using the same Host ID (a collision), this can result incorrect behaviors. For example, some triggers like TimerTrigger/BlobTrigger store tracking info by HostID and can behave incorrectly when multiple apps use the same ID.
+If you have multiple Function Apps sharing a single storage account and they're each using the same Host ID (generated or explicit), that can result in a Host ID collision. For example, if you have multiple apps with names longer than 32 characters their computed IDs may be the same. For example, assume two Function Apps with names **myfunctionappwithareallylongname-eastus-production** and **myfunctionappwithareallylongname-westus-production** are sharing the same storage account. The first 32 characters of these names are the same, resulting in the same Host ID **myfunctionappwithareallylongname** for being generated for each.
 
-In **Functions v3** we added detection for this situation and a warning will be logged. In **Functions v4** when this situation is detected an error will be logged, and the host will shut down (hard failure).
+When multiple apps are using the same Host ID (a collision), this can result incorrect behaviors. For example, some triggers like TimerTrigger/BlobTrigger store tracking info by Host ID and can behave incorrectly when multiple apps use the same ID.
+
+In **Functions v3** we added detection for this situation and a warning will be logged. In **Functions v4** when this situation is detected an error will be logged, and the host will shut down (**hard failure**).
 
 Options for addressing collisions:
 
 1. Point your app at a different storage account.
 2. Rename your app so something less than 32 characters in length. This will change the computed Host ID for the app and remove the collision.
-3. Provide an explicit Host ID for your app(s) so they don't conflict anymore (see below).
-4. You can disable this error via the `FUNCTIONS_HOSTID_CHECK_LEVEL` app setting. Only do this if none of the options above are possible for you. Possible values for this setting are "Warning" and "Error".
+3. Provide an explicit Host ID for your app(s) so they don't conflict anymore (see [below](https://github.com/Azure/azure-functions-host/wiki/Host-IDs#host-id-override)).
+4. In the case of v4 hard failure, you can disable this error via the `FUNCTIONS_HOSTID_CHECK_LEVEL` app setting. Only do this if none of the options above are possible for you. Possible values for this setting are "Warning" and "Error".
 
 **Note:** Pointing an existing Function App to a new storage account or changing its Host ID can impact function processing. For example, BlobTrigger tracks whether it's processed individual blobs by writing "receipts" under a Host ID path in storage. If the Host ID changes or you point to a new storage account, that can lead to blobs being reprocessed. For a new app that hasn't processed work yet, this won't be a problem.
+
+More details on this general issue can be found [here](https://github.com/Azure/azure-functions-host/issues/2015).
 
 ### Host ID Override
 
