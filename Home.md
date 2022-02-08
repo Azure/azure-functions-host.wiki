@@ -95,7 +95,7 @@ If the function app being used as part of the debugging setup is configured to u
             "version": "2.0",
             "extensionBundle": {
                "id": "Microsoft.Azure.Functions.ExtensionBundle",
-               "version": "[1.*, 2.0.0)", 
+               "version": "[2.*, 3.0.0)", 
                "downloadPath": "<newDirectory>"
               }
           }
