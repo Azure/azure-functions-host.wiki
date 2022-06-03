@@ -25,8 +25,8 @@ More details on this general issue can be found [here](https://github.com/Azure/
 
 You can specify an explicit Host ID for your app via app settings:
 
-* `AzureFunctionsWebHost__hostId` (Windows and Linux)
-* `AzureFunctionsWebHost:hostId` (Windows only)
+* `AzureFunctionsWebHost__hostid` (Windows and Linux)
+* `AzureFunctionsWebHost:hostid` (Windows only)
 
-The value for the ID must be are under 32 characters in length. Other restrictions the value must satisfy are [here](https://github.com/Azure/azure-webjobs-sdk/blob/dev/src/Microsoft.Azure.WebJobs.Host/Executors/HostIdValidator.cs#L8). An easy way to generate an ID would be to take a GUID, remove the dashes and make it lower case, e.g. 1835D7B5-5C98-4790-815D-072CC94C6F71 => 1835d7b55c984790815d072cc94c6f71
+The value for the ID must be are under 32 characters in length. Other restrictions the value must satisfy are [here](https://github.com/Azure/azure-webjobs-sdk/blob/dev/src/Microsoft.Azure.WebJobs.Host/Executors/HostIdValidator.cs#L8). An easy way to generate an ID would be to take a GUID, remove the dashes and make it lower case, e.g. 1835D7B5-5C98-4790-815D-072CC94C6F71 => 1835d7b55c984790815d072cc94c6f71. More documentation [here](https://docs.microsoft.com/en-us/azure/azure-functions/functions-app-settings#azurefunctionswebhost__hostid) on this.
 
