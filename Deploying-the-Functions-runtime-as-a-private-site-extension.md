@@ -1,3 +1,5 @@
+# ⚠️ If you're on the Azure Functions team, please to refer to these [docs](https://eng.ms/docs/cloud-ai-platform/devdiv/serverless-paas-balam/serverless-paas-benbyrd/app-service-web-apps/antares-team-documents/functionteamdocs/engineeringhowtos/privatesiteextension)
+
 If you already have a Function App, you can use the following steps to deploy your own Functions runtime as a private site extension. **Note: these steps only work on Functions Apps on a regular App Service Plan and not on Function Apps on a Consumption Plan.**
 
 - First you need a **Functions.Private.zip** site extension package in the proper format
