@@ -8,17 +8,29 @@ Upgrading the language version of an existing function app can be done by updati
 
 ## Configuring Host Version
 
-When an app has linuxfxversion set in the 'language|language version' format specified above, it means that the app is set to the latest functions host version. If for any reason, a function app does not want to use the latest functions host version, then the app can be pinned to a particular host version. This is done by directly specifying the image url in 'LinuxFxVersion' field. For example: if we want to pin a node 10 function app to say host version 3.0.13142 - 
+When an app has `LinuxFxVersion` set in the 'language|language version' format specified above, it means that the app is set to the latest functions host version. If for any reason, a function app does not want to use the latest functions host version, then the app can be pinned to a particular host version. This is done by directly specifying the image URL in `LinuxFxVersion` field. For example: if we want to pin a node 10 function app to say host version 3.0.13142 - 
 
-### For linux app service/elastic premium apps -
+### For Linux app service/elastic premium apps -
 Set LinuxFxVersion to 'DOCKER|mcr.microsoft.com/azure-functions/node:3.0.13142-node10-appservice' using Az CLI-
 
-`az functionapp config set -g <resource_group> -n <function_app_name> --subscription <subscription_id> --linux-fx-version "DOCKER|mcr.microsoft.com/azure-functions/node:3.0.14916-node12-appservice"`
+```bash
+az functionapp config set \
+ -g <resource_group> \
+ -n <function_app_name> \
+ --subscription <subscription_id> \
+ --linux-fx-version "DOCKER|mcr.microsoft.com/azure-functions/node:4.8.0-python3.9-appservice"
+```
 
 ### For linux consumption apps - 
 Set LinuxFxVersion to 'DOCKER|mcr.microsoft.com/azure-functions/mesh:3.0.13142-node10' using Az CLI-
 
-`az functionapp config set -g <resource_group> -n <function_app_name> --subscription <subscription_id> --linux-fx-version "DOCKER|mcr.microsoft.com/azure-functions/mesh:3.0.13142-node10"`
+```bash
+az functionapp config set \
+ -g <resource_group> \
+ -n <function_app_name> \
+ --subscription <subscription_id> \
+ --linux-fx-version "DOCKER|mcr.microsoft.com/azure-functions/mesh:4.8.0-python3.9"
+```
 
-Note that setting linuxfxversion to image url directly for consumption apps will opt them out of placeholders and other cold start optimizations. So apps should only be pinned to an older host version in case of a regression in the latest functions host version.
+Note that setting `linuxfxversion` to image URL directly for consumption apps will opt them out of placeholders and other cold start optimizations. So apps should only be pinned to an older host version in case of a regression in the latest functions host version.
 
