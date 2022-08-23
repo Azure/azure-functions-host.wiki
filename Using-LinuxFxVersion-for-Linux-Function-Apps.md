@@ -21,7 +21,7 @@ az functionapp config set \
  --linux-fx-version "DOCKER|mcr.microsoft.com/azure-functions/node:4.8.0-python3.9-appservice"
 ```
 
-### For linux consumption apps - 
+### For Linux consumption apps - 
 Set LinuxFxVersion to 'DOCKER|mcr.microsoft.com/azure-functions/mesh:3.0.13142-node10' using Az CLI-
 
 ```bash
