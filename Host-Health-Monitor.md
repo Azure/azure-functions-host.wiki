@@ -10,6 +10,8 @@ Note that the limits above are the hard limits enforced by the sandbox. The actu
 
 If your Function App is hitting these thresholds, you'll see errors like **"Host thresholds exceeded: [Connections]"** being logged, where the brackets will show the set of counters exceeded. If this is happening often, the offending function(s) will need to be examined, to ensure that they're using resources appropriately and are throttled correctly. E.g. is your function code opening up a large/unbounded number of outgoing connections?
 
+For the `Sections` threshold you may see this if you have the Snapshot Debugger enabled on a Function App running on the Windows Consumption plan. This is enabled by using the **SnapshotDebugger_EXTENSION_VERSION** setting and is not supported for the Windows Consumption plan.  The docs on this are at [Enable Snapshot Debugger for .NET and .NET Core apps in Azure Functions](https://learn.microsoft.com/en-us/azure/azure-monitor/snapshot-debugger/snapshot-debugger-function-app).
+
 The feature is currently only active on **Consumption** plan, where these sandbox limits exist. The feature is enabled by default, but can be disabled/configured via the `healthMonitor` section of `host.json`, e.g.
 
 ```javascript
