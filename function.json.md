@@ -159,5 +159,5 @@ In addition to binding level config, there is also **function level config** tha
 }
 ```
 
-When marked as `disabled`, a function will not run. A timer function will not fire, a queue function will trigger on new queue messages, etc.
+When marked as `disabled`, a function will not run. A timer function will not fire, a queue function will not trigger on new queue messages, etc.
 When `scriptFile` is specified a function uses that file as the function entry point
